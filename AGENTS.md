@@ -28,3 +28,39 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+# Project-Specific Information
+
+## SEO Configuration
+- Images are set to `unoptimized: true` in next.config.ts to avoid Vercel optimization limits
+- Structured data includes: Organization, LocalBusiness, WebSite, FAQ schemas
+- SEO utilities available in `lib/seo.ts` for generating schemas
+- Image files should be in `public/` folder for proper loading
+- Sitemap dynamically generates all routes including blog and insights
+
+## Build Commands
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+
+## Environment Variables
+Required env variables in `.env.local`:
+- `NEXT_PUBLIC_GEMINI_API_KEY` - For AI chatbot
+- `NEXT_PUBLIC_EMAILJS_SERVICE_ID` - For contact forms
+- `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` - For contact forms
+- `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` - For contact forms
+
+## Key Components
+- Navbar: `app/components/layout/Navbar.tsx`
+- Footer: `app/components/layout/Footer.tsx`
+- AI Assistant: `app/components/layout/AiAssistantWidget.tsx`
+- Contact Form: `app/components/contact/ContactFormPanel.tsx`
+- Brand Logo: `app/components/layout/BrandLogo.tsx`
+
+## Content Management
+- Navigation: `lib/content/navigation.ts`
+- Clients: `lib/content/clients.ts`
+- Blog: `lib/content/blog.ts`
+- Articles: `lib/content/articles.ts`
+- AI Assistant knowledge: `lib/content/ai-assistant.ts`
