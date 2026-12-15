@@ -94,7 +94,7 @@ export default function ContactSection() {
 
     if (!isEmailJsConfigured()) {
       setFeedback(
-        "The enquiry service is temporarily unavailable. Please book a call via Calendly or contact our team by email or WhatsApp."
+        "The enquiry service is temporarily unavailable. Please BOOK A CALL via Calendly or contact our team by email or WhatsApp."
       );
       return;
     }
@@ -401,7 +401,7 @@ export default function ContactSection() {
                 }`}
               >
                 <Calendar className="h-4 w-4 shrink-0" />
-                <span>Book A Call (Calendly)</span>
+                <span>BOOK A CALL (Calendly)</span>
               </button>
             </div>
 

@@ -76,7 +76,7 @@ export default function ContactFormPanel({
 
     if (!isEmailJsConfigured()) {
       setError(
-        "Email service is not configured. Please book a call via Calendly or contact us through WhatsApp or phone."
+        "Email service is not configured. Please BOOK A CALL via Calendly or contact us through WhatsApp or phone."
       );
       return;
     }

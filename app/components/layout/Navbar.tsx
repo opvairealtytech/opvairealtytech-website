@@ -360,7 +360,7 @@ export default function Navbar() {
 
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           <CalendlyButton
-            label="Book A Call"
+            label="BOOK A CALL"
             variant="nav"
             showExternalArrow={false}
             className="hidden xl:inline-flex"

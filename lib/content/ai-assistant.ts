@@ -648,7 +648,7 @@ const TOPIC_ENTRIES: TopicEntry[] = [
       "get a quote",
       "how much does it cost",
       "request demo",
-      "book a call",
+      "BOOK A CALL",
       "schedule a meeting",
       "book consultation",
     ],
