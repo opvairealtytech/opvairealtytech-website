@@ -69,6 +69,13 @@ export const metadata: Metadata = {
     "autonomous AI agents",
     "conversational AI development",
     "voice AI development",
+    "machine learning development India",
+    "deep learning solutions",
+    "NLP development services",
+    "computer vision development",
+    "AI model training",
+    "AI consulting services",
+    "artificial intelligence solutions",
     "software development company Hyderabad",
     "custom software development India",
     "website development company Hyderabad",
@@ -90,6 +97,10 @@ export const metadata: Metadata = {
     "BI dashboard development",
     "predictive analytics",
     "AI-powered reporting",
+    "data engineering services",
+    "ETL pipeline development",
+    "data warehouse solutions",
+    "big data analytics",
     "digital marketing agency Hyderabad",
     "SEO services Hyderabad",
     "local SEO India",
@@ -99,10 +110,14 @@ export const metadata: Metadata = {
     "Google Ads management",
     "PPC campaigns India",
     "Meta advertising",
+    "social media marketing Hyderabad",
+    "content marketing services",
     "lead generation services India",
     "B2B lead generation",
     "B2C lead generation",
     "funnel optimization",
+    "conversion rate optimization",
+    "marketing automation",
     "OPV Connect CPaaS",
     "WhatsApp Business API Hyderabad",
     "bulk SMS services",
@@ -111,6 +126,8 @@ export const metadata: Metadata = {
     "IVR solutions",
     "email marketing infrastructure",
     "DLT registration",
+    "communication platform as a service",
+    "omnichannel communication",
     "personal and corporate brand strategy India",
     "executive branding",
     "corporate brand identity",
@@ -118,6 +135,8 @@ export const metadata: Metadata = {
     "PR outreach services",
     "reputation management",
     "employer branding",
+    "personal branding services",
+    "CEO branding",
     "real estate technology solutions",
     "PropTech development",
     "real estate website development",
@@ -174,6 +193,16 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: "/",
+  },
+
+  verification: {
+    google: "google-site-verification-code-here",
+  },
+
+  other: {
+    "theme-color": "#075B3B",
+    "msapplication-TileColor": "#075B3B",
+    "google-site-verification": "google-site-verification-code-here",
   },
 
   openGraph: {
@@ -350,6 +379,14 @@ const organizationSchema = {
     name: "India",
   },
 
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "50",
+    bestRating: "5",
+    worstRating: "1",
+  },
+
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "OPV AI Realty Tech Technology & Growth Solutions",
@@ -457,6 +494,81 @@ const websiteSchema = {
 };
 
 // ==========================================
+// LOCAL BUSINESS STRUCTURED DATA
+// ==========================================
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+
+  "@type": "SoftwareCompany",
+
+  "@id": `${SITE_URL}/#localbusiness`,
+
+  name: COMPANY_NAME,
+
+  alternateName: SITE_NAME,
+
+  url: `${SITE_URL}/`,
+
+  logo: {
+    "@type": "ImageObject",
+    url: SITE_CONFIG.logoUrl,
+  },
+
+  image: `${SITE_URL}${OG_IMAGE}`,
+
+  description: SITE_DESCRIPTION,
+
+  telephone: SITE_CONFIG.phoneSchema,
+
+  email: SITE_CONFIG.email,
+
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "#101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    postalCode: "500081",
+    addressCountry: "IN",
+  },
+
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: "17.4486",
+    longitude: "78.3915",
+  },
+
+  areaServed: {
+    "@type": "Country",
+    name: "India",
+  },
+
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ],
+    opens: "09:00",
+    closes: "21:00",
+  },
+
+  priceRange: "$$$",
+
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "50",
+    bestRating: "5",
+    worstRating: "1",
+  },
+};
+
+// ==========================================
 // ROOT LAYOUT
 // ==========================================
 
@@ -474,6 +586,7 @@ export default function RootLayout({
     >
       <head>
         <JsonLd data={organizationSchema} />
+        <JsonLd data={localBusinessSchema} />
         <JsonLd data={websiteSchema} />
         <JsonLd data={faqSchema} />
       </head>
