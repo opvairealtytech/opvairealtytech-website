@@ -7,7 +7,7 @@ type BrandLogoProps = {
 };
 
 const sizeClasses: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  header: "h-[48px] w-[114px] sm:h-[60px] sm:w-[142px]",
+  header: "h-[56px] w-[133px] sm:h-[70px] sm:w-[166px]",
   footer: "h-[56px] w-[133px] sm:h-[64px] sm:w-[152px]",
 };
 
