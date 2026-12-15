@@ -199,12 +199,6 @@ export const metadata: Metadata = {
     google: "google-site-verification-code-here",
   },
 
-  other: {
-    "theme-color": "#075B3B",
-    "msapplication-TileColor": "#075B3B",
-    "google-site-verification": "google-site-verification-code-here",
-  },
-
   openGraph: {
     type: "website",
 

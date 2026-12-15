@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, CheckCircle2, Send, ShieldCheck, X } from "lucide-react";
+import { ArrowUpRight, Calendar, CheckCircle2, Send, X } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
 import {
   CONTACT_SERVICES,
