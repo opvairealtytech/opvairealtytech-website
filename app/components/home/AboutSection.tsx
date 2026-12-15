@@ -1,5 +1,5 @@
-
 import Link from "next/link";
+import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,14 +19,16 @@ import {
 } from "lucide-react";
 
 const capabilities = [
-  "Artificial Intelligence & Intelligent Automation",
-  "AI Agents, Chatbots & Generative AI Development",
-  "Custom Software & SaaS Development",
-  "Website & Mobile Application Development",
-  "CRM, ERP & Business Management Systems",
-  "Cloud, Data & Business Intelligence",
-  "Workflow & WhatsApp Automation",
-  "Digital Marketing, SEO, AEO & Lead Generation",
+  "AI & Intelligent Automation (Agents, Chatbots, Voice AI)",
+  "Software & Product Engineering (MVPs, APIs, Modernization)",
+  "SaaS Platforms, Cloud Architecture & DevOps Automation",
+  "CRM, ERP & Integrated Business Operations Systems",
+  "Data Engineering, Predictive Analytics & Business Intelligence",
+  "Websites, Web Applications, PWAs & Mobile App Development",
+  "Cybersecurity, Application Security & IT Infrastructure",
+  "Digital Marketing, SEO, AEO, GEO & Lead Growth",
+  "OPV Connect — WhatsApp API, SMS, Smart OTP, Voice & Email CPaaS",
+  "Personal & Corporate Brand Strategy, PR & Reputation",
 ];
 
 const principles = [
@@ -85,7 +87,7 @@ export default function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative isolate overflow-hidden bg-white py-8 text-[#263C50] sm:py-8 lg:py-8"
+      className="relative isolate overflow-hidden bg-white py-16 text-[#263C50] sm:py-20 lg:py-20"
     >
       {/* BACKGROUND ACCENTS */}
       <div
@@ -272,7 +274,7 @@ export default function AboutSection() {
         </div>
 
         {/* MISSION & VISION */}
-        <div className="mt-24 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
 
           {/* MISSION */}
           <div className="group rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-7 transition hover:border-[#075B3B]/30 hover:shadow-md sm:p-9">
@@ -324,7 +326,7 @@ export default function AboutSection() {
         </div>
 
         {/* CORE PRINCIPLES */}
-        <div className="mt-24">
+        <div className="mt-16">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#075B3B]">
               What Drives Us
@@ -374,7 +376,7 @@ export default function AboutSection() {
         </div>
 
         {/* INDUSTRIES */}
-        <div className="mt-24 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-7 sm:p-10 lg:p-12">
+        <div className="mt-16 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-7 sm:p-10 lg:p-12">
           <div className="grid gap-9 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
 
             <div>
@@ -431,13 +433,20 @@ export default function AboutSection() {
             Let&apos;s explore the right digital solution together.
           </p>
 
-          <Link
-            href="#contact"
-            className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-          >
-            Start a Conversation
-            <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="#contact"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+            >
+              Start a Conversation
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="pill-outline"
+            />
+          </div>
         </div>
       </div>
     </section>

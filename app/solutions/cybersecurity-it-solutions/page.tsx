@@ -1,7 +1,11 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
+  Activity,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
@@ -11,6 +15,7 @@ import {
   Database,
   FileSearch,
   Fingerprint,
+  Headset,
   LockKeyhole,
   MapPin,
   Network,
@@ -27,7 +32,7 @@ import {
 // SEO CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 
 const PAGE_PATH =
   "/solutions/cybersecurity-it-solutions";
@@ -35,10 +40,10 @@ const PAGE_PATH =
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const PAGE_TITLE =
-  "Cybersecurity & IT Solutions in Hyderabad | OPV AI Realty Tech";
+  "Cybersecurity & IT Infrastructure Services in Hyderabad | OPV AI Realty Tech";
 
 const PAGE_DESCRIPTION =
-  "Explore cybersecurity and IT solutions in Hyderabad, including application security, cloud security, access management, IT assessments and backup planning.";
+  "Protect business applications, information and digital infrastructure — application & API security, cloud security, network security, vulnerability assessments, IAM, data privacy, database security, backup & disaster recovery, security monitoring, and IT support.";
 
 export const metadata: Metadata = {
   title: {
@@ -46,20 +51,20 @@ export const metadata: Metadata = {
   },
   description: PAGE_DESCRIPTION,
   keywords: [
+    "Cybersecurity & IT Infrastructure",
     "Cybersecurity company in Hyderabad",
     "Cybersecurity services Hyderabad",
-    "IT security solutions Hyderabad",
-    "Application security services",
+    "IT infrastructure solutions Hyderabad",
+    "Application and API security",
     "Cloud security services Hyderabad",
-    "IT security assessment",
-    "Website security review",
+    "Network and infrastructure security",
+    "Vulnerability assessments",
     "Identity and access management",
-    "Network security solutions",
-    "IT infrastructure security",
+    "Data privacy and protection",
     "Database security services",
-    "Backup and disaster recovery planning",
-    "Secure software development",
-    "Business cybersecurity solutions",
+    "Backup and disaster recovery",
+    "Security monitoring",
+    "IT consulting and managed support",
     "Cybersecurity consulting India",
     "OPV AI Realty Tech",
   ],
@@ -91,40 +96,74 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    icon: FileSearch,
-    title: "Security Reviews & Assessments",
-    description:
-      "Review applications, business systems and technology environments to identify potential security gaps, configuration concerns and improvement opportunities.",
-  },
-  {
+    number: "01",
     icon: Code2,
-    title: "Application Security",
+    title: "Application & API Security",
     description:
-      "Incorporate secure coding considerations, authentication, input validation and application security reviews into the software development lifecycle.",
+      "Protect web, mobile, and enterprise applications alongside internal and external interfaces through secure engineering, authentication controls, and input validation.",
   },
   {
+    number: "02",
     icon: Cloud,
     title: "Cloud Security",
     description:
-      "Assess cloud configurations, identity permissions, storage access and infrastructure security considerations for cloud-based applications.",
+      "Harden cloud configurations, storage access policies, workload permissions, and environment isolation for cloud-hosted applications and infrastructure.",
   },
   {
-    icon: Fingerprint,
-    title: "Identity & Access Management",
-    description:
-      "Plan authentication, user roles, permissions and access controls around organizational responsibilities and application requirements.",
-  },
-  {
+    number: "03",
     icon: Network,
     title: "Network & Infrastructure Security",
     description:
-      "Review network exposure, server configurations and infrastructure security requirements to support more controlled technology environments.",
+      "Strengthen network segmentation, server hardening, perimeter controls, and digital infrastructure resilience across business environments.",
   },
   {
-    icon: RefreshCw,
-    title: "Backup & Recovery Planning",
+    number: "04",
+    icon: FileSearch,
+    title: "Vulnerability Assessments",
     description:
-      "Evaluate backup requirements, recovery objectives and continuity considerations for important business applications and information.",
+      "Conduct structured vulnerability assessments, configuration reviews, and security posture audits to surface potential weaknesses early.",
+  },
+  {
+    number: "05",
+    icon: Fingerprint,
+    title: "Identity & Access Management",
+    description:
+      "Implement role-based access control, least-privilege permissions, authentication policies, and centralized identity governance across systems.",
+  },
+  {
+    number: "06",
+    icon: LockKeyhole,
+    title: "Data Privacy & Protection",
+    description:
+      "Establish structured data privacy controls, encrypted storage and transmission practices, and safeguard standards for sensitive organizational information.",
+  },
+  {
+    number: "07",
+    icon: Database,
+    title: "Database Security",
+    description:
+      "Protect core operational databases through strict access governance, privilege separation, activity auditing, and secure storage safeguards.",
+  },
+  {
+    number: "08",
+    icon: RefreshCw,
+    title: "Backup & Disaster Recovery",
+    description:
+      "Design resilient backup procedures, recovery playbooks, and business continuity plans so critical systems recover reliably after disruptions.",
+  },
+  {
+    number: "09",
+    icon: Activity,
+    title: "Security Monitoring",
+    description:
+      "Maintain ongoing visibility into system health, anomalous access patterns, and configuration changes through structured monitoring and alerting.",
+  },
+  {
+    number: "10",
+    icon: Headset,
+    title: "IT Consulting & Managed Support",
+    description:
+      "Provide dependable IT advisory, infrastructure planning, security roadmap execution, and proactive ongoing infrastructure support.",
   },
 ];
 
@@ -164,18 +203,18 @@ const securityAreas = [
 // ==========================================
 
 const capabilities = [
-  "Application security considerations",
-  "Website and platform security reviews",
-  "Cloud configuration reviews",
-  "Identity and access management planning",
-  "User permissions and access controls",
-  "Database security considerations",
-  "Infrastructure security reviews",
-  "Backup and recovery planning",
-  "Security-aware software development",
-  "IT environment assessment",
-  "Technology risk identification",
-  "Security improvement recommendations",
+  "Application and API security",
+  "Cloud environment security",
+  "Network & infrastructure hardening",
+  "Structured vulnerability assessments",
+  "Identity & access management (IAM)",
+  "Data privacy & protection controls",
+  "Database access & integrity protection",
+  "Backup & disaster recovery readiness",
+  "Continuous security monitoring",
+  "IT consulting & advisory planning",
+  "Managed infrastructure support",
+  "Security-focused engineering reviews",
 ];
 
 // ==========================================
@@ -289,7 +328,19 @@ const faqs = [
   },
   {
     question:
-      "How much do cybersecurity and IT services cost in Hyderabad?",
+      "How do vulnerability assessments and security monitoring work together?",
+    answer:
+      "Vulnerability assessments evaluate applications, interfaces, and infrastructure configurations at a point in time to uncover weaknesses, while security monitoring tracks ongoing operational activity and configuration changes so teams can respond promptly.",
+  },
+  {
+    question:
+      "What does IT consulting and managed support include?",
+    answer:
+      "IT consulting and managed support help organizations plan reliable infrastructure, maintain day-to-day system stability, coordinate security updates, and align IT operations with business growth.",
+  },
+  {
+    question:
+      "How much do cybersecurity and IT infrastructure services cost in Hyderabad?",
     answer:
       "Pricing depends on the number and complexity of applications, infrastructure scope, assessment requirements, implementation work and ongoing support needs. A defined project scope is required for an accurate estimate.",
   },
@@ -301,8 +352,12 @@ const faqs = [
 
 const relatedSolutions = [
   {
-    title: "AI & Intelligent Automation",
-    href: "/solutions/ai-intelligent-automation",
+    title: "SaaS, Cloud & DevOps",
+    href: "/solutions/saas-cloud-devops",
+  },
+  {
+    title: "Software & Product Engineering",
+    href: "/solutions/software-engineering",
   },
   {
     title: "CRM, ERP & Business Systems",
@@ -317,19 +372,6 @@ const relatedSolutions = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "OPV AI Realty Tech Private Limited",
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
     {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
@@ -347,8 +389,8 @@ const structuredData = {
     {
       "@type": "Service",
       "@id": `${PAGE_URL}#service`,
-      name: "Cybersecurity & IT Solutions",
-      serviceType: "Cybersecurity and IT Security Services",
+      name: "Cybersecurity & IT Infrastructure",
+      serviceType: "Cybersecurity and IT Infrastructure Services",
       description: PAGE_DESCRIPTION,
       url: PAGE_URL,
       provider: {
@@ -367,10 +409,11 @@ const structuredData = {
           "@type": "Country",
           name: "India",
         },
+        buildFaqSchema(faqs),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Cybersecurity and IT Services",
+        name: "Cybersecurity and IT Infrastructure Services",
         itemListElement: services.map((service) => ({
           "@type": "OfferCatalog",
           name: service.title,
@@ -397,7 +440,7 @@ const structuredData = {
         {
           "@type": "ListItem",
           position: 3,
-          name: "Cybersecurity & IT Solutions",
+          name: "Cybersecurity & IT Infrastructure",
           item: PAGE_URL,
         },
       ],
@@ -412,15 +455,7 @@ const structuredData = {
 export default function CybersecurityITSolutionsPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* ====================================
           HERO SECTION
@@ -453,7 +488,7 @@ export default function CybersecurityITSolutionsPage() {
                 aria-current="page"
                 className="font-semibold text-[#075B3B]"
               >
-                Cybersecurity & IT Solutions
+                Cybersecurity &amp; IT Infrastructure
               </li>
             </ol>
           </nav>
@@ -462,32 +497,32 @@ export default function CybersecurityITSolutionsPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <ShieldCheck className="h-4 w-4" />
-                Cybersecurity & IT Solutions
+                Service 07 · Cybersecurity &amp; IT Infrastructure
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
-                Cybersecurity & IT Solutions
+                Cybersecurity &amp; IT Infrastructure
                 <span className="mt-3 block text-[#075B3B]">
-                  in Hyderabad
+                  Secure Technology. Stronger Business.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
-                Strengthen your approach to application
-                security, cloud infrastructure, access
-                management and business technology risk.
+                Protect business applications, information and digital
+                infrastructure through security-focused engineering and
+                dependable IT solutions.
               </p>
 
               <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                OPV AI Realty Tech helps organizations
-                review technology environments, assess
-                security requirements and plan practical
-                improvements aligned with business needs.
+                From application, API, cloud, and database security to
+                vulnerability assessments, identity management, data privacy,
+                disaster recovery, monitoring, and managed IT support, OPV AI
+                Realty Tech helps build resilient digital environments.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your Security Requirements
@@ -643,22 +678,21 @@ export default function CybersecurityITSolutionsPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
-              Our Cybersecurity Capabilities
+              Key Capabilities
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Cybersecurity & IT Security Services
+              Cybersecurity &amp; IT Infrastructure Capabilities
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Explore security and IT capabilities
-              designed to help businesses review
-              their technology environments and
-              plan appropriate improvements.
+              Protect business applications, information and digital
+              infrastructure through security-focused engineering and
+              dependable IT solutions.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
@@ -667,8 +701,13 @@ export default function CybersecurityITSolutionsPage() {
                   key={service.title}
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
-                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {service.number}
+                    </span>
                   </div>
 
                   <h3 className="mt-6 text-xl font-extrabold">
@@ -758,7 +797,7 @@ export default function CybersecurityITSolutionsPage() {
             </p>
 
             <Link
-              href="/#contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Security Requirements
@@ -955,13 +994,13 @@ export default function CybersecurityITSolutionsPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Cybersecurity & IT Solutions FAQs
+              Cybersecurity &amp; IT Infrastructure FAQs
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Common questions about application
-              security, cloud protection, access
-              management and IT security planning.
+              Common questions about application and API security, cloud and
+              network protection, IAM, database safeguards, disaster recovery,
+              and managed IT support.
             </p>
           </div>
 
@@ -1002,12 +1041,12 @@ export default function CybersecurityITSolutionsPage() {
           </h2>
 
           <p className="mt-4 max-w-3xl leading-8 text-[#526577]">
-            Explore how cybersecurity considerations
-            connect with AI development, business
-            automation and integrated enterprise systems.
+            Explore how cybersecurity and IT infrastructure connect with
+            cloud platforms, software engineering, and enterprise business
+            systems.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -1048,19 +1087,24 @@ export default function CybersecurityITSolutionsPage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your Requirements
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

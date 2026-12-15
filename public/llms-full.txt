@@ -1,0 +1,69 @@
+# OPV AI Realty Tech Private Limited — Complete Reference (llms-full.txt)
+
+> Tagline: Build Smarter • Automate Better • Grow Faster
+> Positioning: Your End-to-End AI, Technology, Communication & Business Growth Partner
+
+## 1. Company Identity & Location
+- **Legal Entity**: OPV AI Realty Tech Private Limited
+- **Headquarters**: #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur, Hyderabad, Telangana 500081, India
+- **Primary Service Region**: Hyderabad, Telangana, and clients across India
+- **Website**: https://www.opvairealtytech.com
+- **Email**: info@opvairealtytech.com
+- **Telephone**: +91-9963513939 / 040-4563-5052
+- **Schedule Consultation (Calendly)**: https://calendly.com/opvairealtytech/30min (Mon – Sat, 9:00 AM – 9:00 PM IST, 30-min call)
+- **Sitemap**: https://www.opvairealtytech.com/sitemap.xml
+
+## 2. Three Strategic Divisions & Ten Capabilities
+
+### Division I — Technology & Intelligence
+1. **AI & Intelligent Automation** (`/solutions/ai-intelligent-automation`)
+   - Generative AI development, autonomous AI agents, website/WhatsApp chatbots, AI voice calling agents, multilingual conversational AI, LLM & RAG knowledge systems, intelligent document processing, and workflow automation.
+2. **Software & Product Engineering** (`/solutions/software-engineering`)
+   - Custom enterprise software, digital product engineering, startup MVPs, software architecture, API integrations, legacy software modernization, QA testing, and maintenance.
+3. **SaaS, Cloud & DevOps** (`/solutions/saas-cloud-devops`)
+   - Multi-tenant SaaS platforms, cloud-native application engineering, cloud migration, serverless workflows, CI/CD automation, container orchestration, and cloud cost/performance optimization.
+4. **CRM, ERP & Business Systems** (`/solutions/crm-erp-business-systems`)
+   - Custom CRM, ERP, sales/lead pipelines, channel partner portals, HRMS, workforce/attendance systems, inventory & procurement, customer support, and finance workflows.
+5. **Data, Analytics & Business Intelligence** (`/solutions/data-business-intelligence`)
+   - Data engineering, BI dashboards, predictive & prescriptive analytics, customer behavior insights, revenue forecasting, AI reporting, and data governance.
+6. **Web & Mobile Development** (`/solutions/web-mobile-experiences`)
+   - Corporate websites, e-commerce stores, dynamic web applications, Progressive Web Apps (PWAs), Android & iOS mobile apps, UI/UX design, and Core Web Vitals optimization.
+7. **Cybersecurity & IT Infrastructure** (`/solutions/cybersecurity-it-solutions`)
+   - Application & API security, cloud security, vulnerability assessments, identity & access management, data privacy, database hardening, disaster recovery, and managed IT support.
+
+### Division II — Communication & Connectivity
+8. **OPV Connect — Multi-Tenant CPaaS** (`/solutions/opv-connect`)
+   - WhatsApp Business API integration & marketing broadcasts, bulk/transactional SMS gateway, mobile OTP & Smart WhatsApp OTP fallback, Email API infrastructure, Voice API / IVR / cloud telephony, multi-tenant agency workspaces, webhooks, SDKs, DLT onboarding support, and delivery analytics.
+
+### Division III — Branding & Business Growth
+9. **Digital Marketing & Revenue Growth** (`/solutions/digital-growth-marketing`) and **SEO Services** (`/services/seo-services`)
+   - Technical SEO, Local SEO & Google Business Profile optimization, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), Google Ads/PPC, Meta Ads, B2B/B2C lead generation, and conversion funnel optimization.
+10. **Personal & Corporate Brand Strategy** (`/solutions/exclusive-branding`)
+    - 7-stage strategic framework (`Discover -> Strategize -> Build -> Communicate -> Amplify -> Protect -> Evolve`) across Executive & Leadership Branding, Personal Branding, Corporate Brand Identity, Thought Leadership, PR & Media Positioning, Reputation Management & Brand Intelligence, Creative Media Production, Partnerships, and Employer Branding.
+
+## 3. Product Ecosystem (`/products`)
+- **Open Plots & Villas** (`https://www.openplotsandvillas.com`): AI-powered real estate discovery portal connecting property buyers, sellers, tenants, promoters, agents, builders, and developers across India.
+- **AARNA GrowthOS** (`https://www.aarnainfradevelopers.in/`): Real estate CRM, operations management, channel partner tracking, workflow automation, and business intelligence platform.
+- **OPV AI Solutions** (`/solutions/ai-intelligent-automation`): Custom autonomous AI sales agents, conversational chatbots, and automated business workflows.
+- **OPV Connect — CPaaS** (`/solutions/opv-connect`): Multi-tenant omnichannel communication and Smart OTP authentication platform.
+
+## 4. Trusted Client Partnerships & Portfolio (`/#valued-clients`, `/case-studies`)
+- **Open Plots and Villas (OPV)**: App Development, AI Agent Calling, Social Integrations, Lead Management and CRM.
+- **Aarna Infra Developers**: Responsive real estate website & mobile application with location-based property discovery and integrated AARNA GrowthOS.
+- **Win Ridge**: Website Development, Social Media Creations & Management, SEO, AEO, GEO, Mobile App Development.
+- **Sanjeevani Projects**: Digital Marketing, Social Media and Brand Promotion, Lead Generation & Project Promotion, Website Development.
+
+## 5. 8-Stage Technology Delivery Methodology (`/approach`)
+01 Discover → 02 Strategise → 03 Design → 04 Develop → 05 Integrate → 06 Automate → 07 Optimise → 08 Grow.
+
+## 6. Product & Technology Knowledge Hub (`/insights`, `/blog`)
+- `/insights/open-plots-and-villas-property-discovery`: How AI Property Discovery Is Simplifying Real Estate Across India
+- `/insights/aarna-growthos-operations-crm`: Inside AARNA GrowthOS: Unifying Real Estate CRM & Operations
+- `/insights/opv-connect-omnichannel-cpaas`: OPV Connect CPaaS: Unifying WhatsApp, Smart OTP, SMS & Voice
+- `/insights/seo-aeo-geo`: Understanding SEO, AEO and GEO
+- `/insights/ai-agents-for-business`: AI Agents for Business
+- `/insights/scalable-saas-development`: Scalable SaaS Development
+- `/insights/crm-business-automation`: CRM and Business Automation
+- `/insights/cloud-business-intelligence`: Cloud Business Intelligence
+- `/insights/business-cybersecurity`: Business Cybersecurity
+- `/blog`: In-depth articles on AI in modern business, real estate technology, workflow automation, scalable software, and SEO/AEO/GEO growth.

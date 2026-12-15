@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,10 +11,10 @@ import {
   Bot,
   CheckCircle2,
   ChevronRight,
-  FileText,
   Globe2,
   MapPin,
   Megaphone,
+  MousePointerClick,
   Phone,
   Rocket,
   Search,
@@ -23,19 +26,18 @@ import {
 } from "lucide-react";
 
 // =============================================
-// OPV AI REALTY TECH - DIGITAL GROWTH & MARKETING
-// Next.js App Router + TypeScript + Tailwind CSS
+// OPV AI REALTY TECH - DIGITAL MARKETING & REVENUE GROWTH
 // =============================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 const PAGE_PATH = "/solutions/digital-growth-marketing";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const PAGE_TITLE =
-  "Digital Marketing, SEO, AEO & GEO in Hyderabad | OPV AI";
+  "Digital Marketing & Revenue Growth Services in Hyderabad | OPV AI";
 
 const PAGE_DESCRIPTION =
-  "Explore digital marketing services in Hyderabad, including SEO, AEO, GEO, content marketing, lead generation and analytics with OPV AI Realty Tech.";
+  "Accelerate business growth through data-driven marketing, intelligent customer acquisition and search visibility — SEO, AEO, GEO, Local SEO, Google Ads, Meta Ads, social media marketing, lead generation, funnel CRO, and ROI analytics.";
 
 export const metadata: Metadata = {
   title: {
@@ -43,26 +45,19 @@ export const metadata: Metadata = {
   },
   description: PAGE_DESCRIPTION,
   keywords: [
+    "Digital Marketing & Revenue Growth",
     "Digital marketing company in Hyderabad",
-    "Digital marketing services Hyderabad",
-    "SEO company in Hyderabad",
-    "SEO services Hyderabad",
-    "Answer Engine Optimization services",
-    "AEO services Hyderabad",
-    "Generative Engine Optimization services",
-    "GEO services Hyderabad",
-    "AI search optimization",
-    "AI SEO services India",
-    "Lead generation company Hyderabad",
-    "B2B lead generation services",
-    "Content marketing services Hyderabad",
-    "Website SEO optimization",
-    "Technical SEO services",
-    "On-page SEO services",
-    "Local SEO services Hyderabad",
-    "Digital marketing analytics",
-    "Conversion rate optimization",
-    "Digital growth strategy",
+    "Search Engine Optimization (SEO)",
+    "Answer Engine Optimization (AEO)",
+    "Generative Engine Optimization (GEO)",
+    "Local SEO and Google Business Profile",
+    "Google Ads and PPC management",
+    "Meta Ads and performance marketing",
+    "Social media marketing Hyderabad",
+    "B2B and B2C lead generation",
+    "Marketing funnel and conversion optimization",
+    "Marketing analytics and ROI optimization",
+    "Digital growth strategy India",
     "OPV AI Realty Tech",
   ],
   alternates: {
@@ -93,40 +88,74 @@ export const metadata: Metadata = {
 
 const services = [
   {
+    number: "01",
     icon: Search,
     title: "Search Engine Optimization (SEO)",
     description:
-      "Improve website discoverability through technical SEO, on-page optimization, website architecture, internal linking and useful search-focused content.",
+      "Strengthen technical search foundations, information architecture, internal linking, and intent-aligned content for sustained organic visibility.",
   },
   {
+    number: "02",
     icon: Sparkles,
     title: "Answer Engine Optimization (AEO)",
     description:
-      "Organize direct, useful answers and structured website content to improve clarity for answer-focused search experiences.",
+      "Structure clear direct answers, organized schema markup, and FAQ-ready content designed for answer-driven search and voice discovery.",
   },
   {
+    number: "03",
     icon: Bot,
     title: "Generative Engine Optimization (GEO)",
     description:
-      "Develop clear, relevant and trustworthy content that supports brand discoverability across generative AI and AI-assisted search experiences.",
+      "Improve entity clarity, factual consistency, and authoritative brand context so generative AI discovery platforms interpret your offerings accurately.",
   },
   {
-    icon: FileText,
-    title: "Content Strategy & Marketing",
+    number: "04",
+    icon: MapPin,
+    title: "Local SEO & Google Business Profile",
     description:
-      "Plan service pages, landing pages, articles and educational content around audience needs, business goals and relevant search topics.",
+      "Optimize regional search signals, location landing experiences, citations, and Google Business Profile visibility for nearby high-intent enquiries.",
   },
   {
+    number: "05",
     icon: Target,
-    title: "Lead Generation Strategy",
+    title: "Google Ads & PPC Management",
     description:
-      "Develop landing pages, enquiry pathways, conversion-focused content and customer journeys designed to engage relevant prospects.",
+      "Plan, launch, and refine search and display pay-per-click campaigns focused on qualified buyer intent and measurable acquisition efficiency.",
   },
   {
-    icon: BarChart3,
-    title: "Digital Marketing Analytics",
+    number: "06",
+    icon: Megaphone,
+    title: "Meta Ads & Performance Marketing",
     description:
-      "Review website activity, campaign results, engagement and conversion indicators to support more informed marketing decisions.",
+      "Run audience-segmented paid social campaigns with structured creative testing and conversion tracking tailored for scalable pipeline growth.",
+  },
+  {
+    number: "07",
+    icon: Share2,
+    title: "Social Media Marketing",
+    description:
+      "Build consistent brand communication, content calendars, and active community engagement across relevant social platforms.",
+  },
+  {
+    number: "08",
+    icon: Users,
+    title: "B2B & B2C Lead Generation",
+    description:
+      "Design structured customer acquisition workflows tailored for enterprise buyers and retail audiences with friction-free enquiry capture.",
+  },
+  {
+    number: "09",
+    icon: MousePointerClick,
+    title: "Marketing Funnel & Conversion Optimization",
+    description:
+      "Refine landing page journeys, lead capture forms, messaging hierarchy, and user pathways to convert traffic into qualified conversations.",
+  },
+  {
+    number: "10",
+    icon: BarChart3,
+    title: "Marketing Analytics & ROI Optimization",
+    description:
+      "Connect traffic, campaign spend, and enquiry outcomes into clear reporting so budgets focus on the highest-return growth channels.",
   },
 ];
 
@@ -194,18 +223,18 @@ const searchStrategies = [
 // =============================================
 
 const capabilities = [
-  "Technical SEO assessments",
-  "On-page SEO optimization",
-  "Website architecture and internal linking",
-  "Keyword research and search intent mapping",
-  "Local SEO planning",
+  "Search Engine Optimization (SEO)",
   "Answer Engine Optimization (AEO)",
   "Generative Engine Optimization (GEO)",
-  "Content planning and optimization",
-  "Business and service landing pages",
-  "Lead generation journeys",
-  "Conversion optimization considerations",
-  "Digital marketing analytics and reporting",
+  "Local SEO & Google Business Profile",
+  "Google Ads & PPC campaign management",
+  "Meta Ads & performance marketing",
+  "Social media marketing & content",
+  "B2B & B2C lead generation",
+  "Marketing funnel architecture",
+  "Landing page & conversion optimization",
+  "Campaign attribution & tracking",
+  "Marketing analytics & ROI optimization",
 ];
 
 // =============================================
@@ -285,7 +314,7 @@ const faqs = [
   {
     question: "Does OPV AI Realty Tech offer digital marketing services in Hyderabad?",
     answer:
-      "OPV AI Realty Tech is based in Hyderabad and offers digital growth solutions including SEO, AEO, GEO, content strategy, lead generation planning and marketing analytics.",
+      "OPV AI Realty Tech is based in Hyderabad and delivers Digital Marketing & Revenue Growth capabilities spanning SEO, AEO, GEO, Local SEO & Google Business Profile, Google Ads, Meta Ads, social media marketing, lead generation, funnel conversion optimization, and ROI analytics.",
   },
   {
     question: "What is the difference between SEO, AEO and GEO?",
@@ -313,6 +342,16 @@ const faqs = [
       "SEO results vary according to competition, website condition, search demand, content quality and implementation. Meaningful organic performance improvements often require sustained work over several months.",
   },
   {
+    question: "How do Google Ads and Meta Ads fit into a long-term growth plan?",
+    answer:
+      "Google Ads captures immediate high-intent search demand, while Meta Ads expands audience reach and retargets prospective buyers. Paired with organic SEO, AEO, and GEO, paid channels accelerate lead volume while organic visibility builds compounding equity.",
+  },
+  {
+    question: "Why focus on marketing funnel optimization and ROI analytics?",
+    answer:
+      "Traffic alone does not grow revenue. Optimizing landing pages, enquiry journeys, and attribution reporting ensures businesses measure true cost per qualified lead and scale the campaigns that deliver sustainable return.",
+  },
+  {
     question: "How much do digital marketing services cost in Hyderabad?",
     answer:
       "Pricing depends on website size, competition, service scope, content requirements, campaign activity and reporting needs. An assessment of business objectives is needed for an accurate proposal.",
@@ -326,19 +365,6 @@ const faqs = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "OPV AI Realty Tech Private Limited",
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
     {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
@@ -356,9 +382,9 @@ const structuredData = {
     {
       "@type": "Service",
       "@id": `${PAGE_URL}#service`,
-      name: "Digital Growth & Marketing Services",
+      name: "Digital Marketing & Revenue Growth",
       serviceType:
-        "Digital Marketing, SEO, AEO, GEO and Lead Generation",
+        "Digital Marketing, SEO, AEO, GEO, Paid Media, Lead Generation and ROI Analytics",
       url: PAGE_URL,
       description: PAGE_DESCRIPTION,
       provider: {
@@ -377,10 +403,11 @@ const structuredData = {
           "@type": "Country",
           name: "India",
         },
+        buildFaqSchema(faqs),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Digital Growth Services",
+        name: "Digital Marketing & Revenue Growth Services",
         itemListElement: services.map((service) => ({
           "@type": "OfferCatalog",
           name: service.title,
@@ -407,7 +434,7 @@ const structuredData = {
         {
           "@type": "ListItem",
           position: 3,
-          name: "Digital Growth & Marketing",
+          name: "Digital Marketing & Revenue Growth",
           item: PAGE_URL,
         },
       ],
@@ -422,15 +449,7 @@ const structuredData = {
 export default function DigitalGrowthMarketingPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* HERO */}
 
@@ -461,7 +480,7 @@ export default function DigitalGrowthMarketingPage() {
                 aria-current="page"
                 className="font-semibold text-[#075B3B]"
               >
-                Digital Growth & Marketing
+                Digital Marketing &amp; Revenue Growth
               </li>
             </ol>
           </nav>
@@ -470,35 +489,32 @@ export default function DigitalGrowthMarketingPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <TrendingUp className="h-4 w-4" />
-                Digital Growth & Marketing
+                Service 08 · Digital Marketing &amp; Revenue Growth
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
-                Digital Marketing,
-                <span className="block text-[#075B3B]">
-                  SEO, AEO & GEO
-                </span>
-                <span className="mt-3 block text-2xl font-bold text-[#526577] sm:text-3xl">
-                  Solutions in Hyderabad
+                Digital Marketing &amp; Revenue Growth
+                <span className="mt-3 block text-[#075B3B]">
+                  Greater Visibility. Better Leads. Sustainable Growth.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
-                Get discovered. Engage relevant audiences.
-                Create opportunities for business growth.
+                Accelerate business growth through data-driven marketing,
+                intelligent customer acquisition and search visibility
+                strategies.
               </p>
 
               <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                OPV AI Realty Tech helps businesses
-                improve digital discoverability through
-                SEO, AEO, GEO, useful content,
-                lead generation strategies and
-                marketing performance analytics.
+                From SEO, AEO, GEO, and Local SEO to Google Ads, Meta Ads,
+                social media marketing, B2B and B2C lead generation, funnel
+                conversion optimization, and ROI analytics, OPV AI Realty Tech
+                turns digital reach into measurable demand.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your Growth Strategy
@@ -662,21 +678,21 @@ export default function DigitalGrowthMarketingPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
-              Our Digital Marketing Services
+              Key Capabilities
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              SEO, AEO, GEO & Digital Growth Services
+              Digital Marketing &amp; Revenue Growth Capabilities
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Explore digital marketing capabilities
-              designed to support brand discoverability,
-              customer engagement and business goals.
+              Accelerate business growth through data-driven marketing,
+              intelligent customer acquisition and search visibility
+              strategies.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
@@ -685,8 +701,13 @@ export default function DigitalGrowthMarketingPage() {
                   key={service.title}
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
-                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {service.number}
+                    </span>
                   </div>
 
                   <h3 className="mt-6 text-xl font-extrabold">
@@ -832,7 +853,7 @@ export default function DigitalGrowthMarketingPage() {
             </p>
 
             <Link
-              href="/#contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Marketing Requirements
@@ -955,13 +976,12 @@ export default function DigitalGrowthMarketingPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Digital Marketing, SEO, AEO & GEO FAQs
+              Digital Marketing &amp; Revenue Growth FAQs
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Common questions about search
-              visibility, AI-era discoverability
-              and digital business growth.
+              Common questions about search visibility, AI-era discoverability,
+              paid performance campaigns, lead generation, and ROI optimization.
             </p>
           </div>
 
@@ -1005,14 +1025,14 @@ export default function DigitalGrowthMarketingPage() {
             and business intelligence.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               {
                 title: "AI & Intelligent Automation",
                 href: "/solutions/ai-intelligent-automation",
               },
               {
-                title: "Data & Business Intelligence",
+                title: "Data, Analytics & Business Intelligence",
                 href: "/solutions/data-business-intelligence",
               },
               {
@@ -1057,19 +1077,24 @@ export default function DigitalGrowthMarketingPage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your Growth Plan
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

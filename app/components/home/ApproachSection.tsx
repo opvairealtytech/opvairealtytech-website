@@ -1,5 +1,5 @@
-
 import Link from "next/link";
+import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -127,7 +127,7 @@ export default function ApproachSection() {
     <section
       id="approach"
       aria-labelledby="approach-heading"
-      className="scroll-mt-24 overflow-hidden bg-white py-20 text-[#263C50] sm:py-8 lg:py-8"
+      className="scroll-mt-24 overflow-hidden bg-white py-16 text-[#263C50] sm:py-20 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
@@ -307,14 +307,21 @@ export default function ApproachSection() {
             </p>
           </div>
 
-          <Link
-            href="/contact"
-            className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-          >
-            Start Your Project
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/contact"
+              className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+            >
+              Start Your Project
 
-            <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </Link>
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="pill-outline"
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -1,11 +1,12 @@
-
 import Link from "next/link";
+import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
   Building2,
   BrainCircuit,
   Layers3,
+  Smartphone,
   Workflow,
   CheckCircle2,
   ExternalLink,
@@ -16,57 +17,95 @@ import {
 const projects = [
   {
     number: "01",
-    category: "REAL ESTATE TECHNOLOGY",
-    title: "Open Plots & Villas",
-    subtitle: "AI-Powered Real Estate Discovery Portal",
+    category: "PROPTECH & DIGITAL PORTALS",
+    title: "Property Discovery Portals",
+    subtitle: "Interactive Search, Listings & Enquiry Flows",
     description:
-      "A digital real estate discovery platform connecting property seekers, owners, builders and developers through property listings, intelligent search and online real estate experiences.",
+      "Custom web and mobile portals engineered for real estate teams, featuring advanced property search filters, project showcases and real-time buyer lead capture.",
     icon: Building2,
-    status: "Live Platform",
+    status: "Live Capability",
     capabilities: [
-      "AI-Powered Property Discovery",
-      "Property Listings & Search",
-      "Buyer & Seller Connections",
-      "Real Estate Technology",
+      "Property Search & Map Filtering",
+      "Builder & Owner Onboarding",
+      "Automated Lead Capture & Routing",
+      "SEO-Ready Project Landing Pages",
     ],
-    href: "https://www.openplotsandvillas.com",
-    external: true,
+    href: "/solutions/web-mobile-experiences",
+    external: false,
   },
   {
     number: "02",
-    category: "BUSINESS TECHNOLOGY",
-    title: "AARNA GrowthOS",
-    subtitle: "Real Estate Business & Growth Management",
+    category: "ENTERPRISE CRM & ERP",
+    title: "Connected Operations Systems",
+    subtitle: "Unified Sales Pipelines & Channel Workflows",
     description:
-      "A real estate business management initiative designed around CRM software, lead management, sales workflows, channel partner operations and business intelligence.",
+      "End-to-end CRM, ERP and operations platforms integrating multi-branch teams, channel partners, billing pipelines and real-time analytics dashboards.",
     icon: Layers3,
-    status: "Product Initiative",
+    status: "Enterprise Suite",
     capabilities: [
-      "Lead & CRM Management",
-      "Sales Workflow Automation",
-      "Channel Partner Systems",
-      "Business Intelligence",
+      "Custom Sales & Lead Pipelines",
+      "Channel Partner & Inventory Portals",
+      "Role-Based Approvals & Billing",
+      "Executive Analytics Dashboards",
     ],
-    href: "/#contact",
+    href: "/solutions/crm-erp-business-systems",
     external: false,
   },
   {
     number: "03",
-    category: "ARTIFICIAL INTELLIGENCE",
-    title: "OPV AI Solutions",
-    subtitle: "AI Agents, Chatbots & Business Automation",
+    category: "AI & WORKFLOW AUTOMATION",
+    title: "Intelligent Business Automation",
+    subtitle: "AI Agents, Chatbots & Process Orchestration",
     description:
-      "Custom AI development capabilities supporting AI voice agents, chatbot development, intelligent lead qualification, AI business assistants and workflow automation.",
+      "AI-powered assistants and workflow automation connecting customer enquiries, document processing, CRM updates and WhatsApp notifications seamlessly.",
     icon: BrainCircuit,
     status: "Custom Solutions",
     capabilities: [
-      "AI Voice & Chat Agents",
-      "AI Business Assistants",
-      "Intelligent Lead Qualification",
-      "Workflow Automation",
+      "AI Voice & Chat Assistants",
+      "Automated Qualification & Follow-Ups",
+      "Document & Knowledge Workflows",
+      "API & System Integrations",
     ],
-    href: "/#contact",
+    href: "/solutions/ai-intelligent-automation",
     external: false,
+  },
+  {
+    number: "04",
+    category: "REAL ESTATE WEBSITE & PROPERTY DISCOVERY",
+    title: "Aarna Infra Developers",
+    subtitle: "Property Discovery & Buyer Enquiries",
+    description:
+      "A property website for exploring open plots, farm lands, villas and apartments around Hyderabad, with location guides, property information and direct enquiry options.",
+    icon: Building2,
+    status: "Live Platform",
+    capabilities: [
+      "Property Categories & Listings",
+      "Location-Based Discovery",
+      "Property Information & Enquiries",
+      "Responsive Web Experience",
+    ],
+    href: "https://www.aarnainfradevelopers.com/",
+    external: true,
+    ctaLabel: "Visit Aarna Infra Developers",
+  },
+  {
+    number: "05",
+    category: "MOBILE APP & REAL ESTATE TECHNOLOGY",
+    title: "OPV Mobile App",
+    subtitle: "Property Discovery on Android",
+    description:
+      "The OPV Android app helps users browse residential and commercial plots, villas, apartments and agricultural land, with location search and property enquiries.",
+    icon: Smartphone,
+    status: "Live Android App",
+    capabilities: [
+      "Search Properties by Location",
+      "Browse Photos & Property Details",
+      "Save Favourite Properties",
+      "Contact Property Owners",
+    ],
+    href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+    external: true,
+    ctaLabel: "Download OPV App",
   },
 ];
 
@@ -84,7 +123,7 @@ export default function CaseStudiesSection() {
     <section
       id="case-studies"
       aria-labelledby="case-studies-heading"
-      className="scroll-mt-24 overflow-hidden bg-[#F8F6F0] py-20 text-[#263C50] sm:py-8 lg:py-8"
+      className="scroll-mt-24 overflow-hidden bg-[#F8F6F0] py-16 text-[#263C50] sm:py-20 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
@@ -133,7 +172,7 @@ export default function CaseStudiesSection() {
         </div>
 
         {/* PROJECT CARDS */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 
           {projects.map((project) => {
             const Icon = project.icon;
@@ -238,11 +277,11 @@ export default function CaseStudiesSection() {
                       className="group/link inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#075B3B]/20 bg-[#F8F6F0] px-5 py-3.5 text-xs font-bold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#075B3B] hover:text-white"
                     >
                       {project.external
-                        ? "Explore Live Platform"
-                        : "Discuss This Solution"}
+                        ? project.ctaLabel ?? "Explore Live Platform"
+                        : "Explore Solution Initiative"}
 
                       {project.external ? (
-                        <ExternalLink className="h-4 w-4" />
+                        <ExternalLink className="h-4 w-4 shrink-0" />
                       ) : (
                         <ArrowUpRight className="h-4 w-4" />
                       )}
@@ -321,14 +360,21 @@ export default function CaseStudiesSection() {
             vision to life.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-          >
-            Build With OPV
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+            >
+              Build With OPV
 
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="pill-outline"
+            />
+          </div>
         </div>
       </div>
     </section>

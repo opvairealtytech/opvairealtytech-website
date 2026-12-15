@@ -1,11 +1,15 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import emailjs from "@emailjs/browser";
 import {
-  ArrowRight,
+  CONTACT_SERVICES,
+  isEmailJsConfigured,
+  submitContactEmail,
+  validateContactInput,
+} from "@/lib/contact";
+import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/site";
+import {
   ArrowUpRight,
   Mail,
   MessageCircle,
@@ -20,47 +24,19 @@ import {
   CheckCircle2,
   Send,
   Phone,
+  Calendar,
 } from "lucide-react";
+import CalendlyEmbed from "../contact/CalendlyEmbed";
 
 // ==========================================
 // COMPANY & EMAIL CONFIGURATION
 // ==========================================
 
-const EMAIL_ADDRESS = "info@opvairealtytech.com";
-const COMPANY_NAME = "OPV AI Realty Tech Private Limited";
-const PHONE_NUMBER = "9963513939, 040-4563-5052";
-
-const EMAILJS_SERVICE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
-
-const EMAILJS_TEMPLATE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
-
-const EMAILJS_PUBLIC_KEY =
-  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
+const EMAIL_ADDRESS = SITE_CONFIG.email;
 
 // ==========================================
-// SERVICES & ENQUIRY TYPES
+// ENQUIRY TYPES
 // ==========================================
-
-const services = [
-  "AI & Intelligent Automation",
-  "Custom Software Development",
-  "Website Development",
-  "Mobile App Development",
-  "SaaS Product Development",
-  "CRM & ERP Solutions",
-  "Cloud & DevOps",
-  "Data & Business Intelligence",
-  "Cybersecurity & IT Solutions",
-  "SEO, AEO & GEO",
-  "Digital Marketing",
-  "Lead Generation",
-  "Business Automation",
-  "Real Estate Technology",
-  "Digital Transformation Consulting",
-  "Other Business Requirements",
-];
 
 const projectTypes = [
   "New Project",
@@ -86,6 +62,7 @@ const initialForm = {
 // ==========================================
 
 export default function ContactSection() {
+  const [activeTab, setActiveTab] = useState<"enquiry" | "calendly">("enquiry");
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -115,42 +92,32 @@ export default function ContactSection() {
 
     setFeedback("");
 
-    if (
-      !EMAILJS_SERVICE_ID ||
-      !EMAILJS_TEMPLATE_ID ||
-      !EMAILJS_PUBLIC_KEY
-    ) {
+    if (!isEmailJsConfigured()) {
       setFeedback(
-        "The enquiry service is temporarily unavailable. Please contact our team by email or WhatsApp."
+        "The enquiry service is temporarily unavailable. Please book a call via Calendly or contact our team by email or WhatsApp."
       );
+      return;
+    }
+
+    const validationError = validateContactInput(form);
+
+    if (validationError) {
+      setFeedback(validationError);
       return;
     }
 
     setLoading(true);
 
-    const templateParams = {
-      name: form.name.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      company: form.company.trim() || "Not provided",
-      service: form.service,
-      project_type: form.projectType,
-      message: form.message.trim(),
-      reply_to: form.email.trim(),
-      subject: `New website enquiry from ${form.name.trim()}`,
-      to_email: EMAIL_ADDRESS,
-      to_name: COMPANY_NAME,
-    };
-
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        templateParams,
-        {
-          publicKey: EMAILJS_PUBLIC_KEY,
-        }
-      );
+      await submitContactEmail({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        company: form.company,
+        service: form.service,
+        project_type: form.projectType,
+        message: form.message,
+      });
 
       setSubmitted(true);
       setForm(initialForm);
@@ -165,18 +132,16 @@ export default function ContactSection() {
     }
   };
 
-  const whatsappUrl =
-    `https://wa.me/91${PHONE_NUMBER}?text=` +
-    encodeURIComponent(
-      "Hello OPV AI Realty Tech, I would like to enquire about your business technology services."
-    );
+  const whatsappUrl = getWhatsAppUrl(
+    "Hello OPV AI Realty Tech, I would like to enquire about your business technology services."
+  );
 
   const contactOptions = [
     {
       icon: Globe2,
       title: "Corporate Website",
       value: "www.opvairealtytech.com",
-      href: "https://www.opvairealtytech.com",
+      href: SITE_CONFIG.url,
       external: true,
     },
     {
@@ -189,8 +154,8 @@ export default function ContactSection() {
     {
       icon: Phone,
       title: "Call Our Team",
-      value: "+91 99635 13939",
-      href: `tel:+91${PHONE_NUMBER}`,
+      value: SITE_CONFIG.displayPhone,
+      href: SITE_CONFIG.phoneHref,
       external: false,
     },
     {
@@ -200,15 +165,24 @@ export default function ContactSection() {
       href: whatsappUrl,
       external: true,
     },
+    {
+      icon: Calendar,
+      title: "Schedule a Meeting (Calendly)",
+      value: `Book 30-Min Call (${SITE_CONFIG.consultationHours})`,
+      href: SITE_CONFIG.calendlyUrl,
+      external: true,
+    },
   ];
 
   const capabilities = [
-    { icon: BrainCircuit, label: "AI Solutions" },
-    { icon: Code2, label: "Software" },
-    { icon: Layers3, label: "SaaS Products" },
-    { icon: Workflow, label: "Automation" },
-    { icon: Building2, label: "Business Systems" },
-    { icon: ShieldCheck, label: "IT Solutions" },
+    { icon: BrainCircuit, label: "AI & Agents" },
+    { icon: Code2, label: "Software Engineering" },
+    { icon: Layers3, label: "SaaS & Cloud" },
+    { icon: Workflow, label: "CRM, ERP & Automation" },
+    { icon: Building2, label: "Data & Web/Mobile" },
+    { icon: ShieldCheck, label: "Cybersecurity & IT" },
+    { icon: MessageCircle, label: "OPV Connect — CPaaS" },
+    { icon: Sparkles, label: "Personal & Corporate Brand Strategy" },
   ];
 
   const inputClass =
@@ -226,7 +200,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 overflow-hidden border-t border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-8 lg:py-8"
+      className="scroll-mt-24 overflow-hidden border-t border-[#E5E9E3] bg-[#F8F6F0] py-16 sm:py-20 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
@@ -239,7 +213,7 @@ export default function ContactSection() {
             <Sparkles className="h-4 w-4 text-[#075B3B]" />
 
             <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#075B3B]">
-              Let's Build With OPV
+              Let&apos;s Build With OPV
             </span>
           </div>
 
@@ -255,9 +229,9 @@ export default function ContactSection() {
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#526577] sm:text-base">
             Tell us what you want to build, automate or
-            grow. Whether you're launching a digital
+            grow. Whether you&apos;re launching a digital
             product, implementing AI or transforming
-            business operations, let's explore the
+            business operations, let&apos;s explore the
             right technology solution together.
           </p>
         </div>
@@ -277,7 +251,7 @@ export default function ContactSection() {
               </p>
 
               <h3 className="mt-5 text-3xl font-extrabold leading-tight text-[#263C50] sm:text-4xl">
-                Let's Turn Your
+                Let&apos;s Turn Your
                 <span className="block text-[#075B3B]">
                   Vision Into Reality.
                 </span>
@@ -287,7 +261,7 @@ export default function ContactSection() {
                 Every great digital solution begins
                 with understanding the business
                 behind it. Share your requirements
-                and discover what's possible.
+                and discover what&apos;s possible.
               </p>
 
               {/* CONTACT OPTIONS */}
@@ -364,27 +338,77 @@ export default function ContactSection() {
           </div>
 
           {/* ======================================
-              03 — ENQUIRY FORM
+              03 — ENQUIRY FORM & CALENDLY
           ====================================== */}
 
           <div className="rounded-3xl border border-[#E5E9E3] bg-white p-6 shadow-[0_18px_50px_rgba(38,60,80,0.05)] sm:p-9">
 
-            <div className="mb-8 flex items-center justify-between gap-4">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 className="text-xl font-extrabold text-[#263C50] sm:text-2xl">
-                  Tell Us About Your Project
+                  {activeTab === "calendly"
+                    ? "Schedule a 30-Minute Call"
+                    : "Tell Us About Your Project"}
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-[#526577]">
-                  Share a few details to begin the conversation.
+                  {activeTab === "calendly"
+                    ? `Available ${SITE_CONFIG.consultationHours}.`
+                    : "Share a few details or book a consultation directly."}
                 </p>
               </div>
 
               <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B] sm:flex">
-                <Mail className="h-5 w-5" />
+                {activeTab === "calendly" ? (
+                  <Calendar className="h-5 w-5" />
+                ) : (
+                  <Mail className="h-5 w-5" />
+                )}
               </div>
             </div>
 
+            <div
+              role="tablist"
+              aria-label="Contact options"
+              className="mb-7 grid grid-cols-2 gap-2 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-1.5"
+            >
+              <button
+                suppressHydrationWarning
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "enquiry"}
+                onClick={() => setActiveTab("enquiry")}
+                className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
+                  activeTab === "enquiry"
+                    ? "bg-[#075B3B] text-white shadow-sm"
+                    : "text-[#526577] hover:text-[#263C50]"
+                }`}
+              >
+                <Mail className="h-4 w-4 shrink-0" />
+                <span>Send Enquiry</span>
+              </button>
+
+              <button
+                suppressHydrationWarning
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "calendly"}
+                onClick={() => setActiveTab("calendly")}
+                className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
+                  activeTab === "calendly"
+                    ? "bg-[#075B3B] text-white shadow-sm"
+                    : "text-[#526577] hover:text-[#263C50]"
+                }`}
+              >
+                <Calendar className="h-4 w-4 shrink-0" />
+                <span>Book Call (Calendly)</span>
+              </button>
+            </div>
+
+            {activeTab === "calendly" ? (
+              <CalendlyEmbed compact />
+            ) : (
+              <>
             {/* SUCCESS MESSAGE */}
 
             {submitted ? (
@@ -408,16 +432,29 @@ export default function ContactSection() {
                   {EMAIL_ADDRESS}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFeedback("");
-                  }}
-                  className="mt-7 rounded-xl bg-[#075B3B] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#06472F]"
-                >
-                  Submit Another Enquiry
-                </button>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    suppressHydrationWarning
+                    type="button"
+                    onClick={() => setActiveTab("calendly")}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#075B3B]/20 bg-white px-5 py-3 text-sm font-bold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F8F6F0]"
+                  >
+                    <Calendar className="h-4 w-4" />
+                    Schedule on Calendly
+                  </button>
+
+                  <button
+                    suppressHydrationWarning
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFeedback("");
+                    }}
+                    className="rounded-xl bg-[#075B3B] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#06472F]"
+                  >
+                    Submit Another Enquiry
+                  </button>
+                </div>
               </div>
             ) : (
               <form
@@ -437,6 +474,7 @@ export default function ContactSection() {
                     </label>
 
                     <input
+                      suppressHydrationWarning
                       id="opv-name"
                       type="text"
                       autoComplete="name"
@@ -447,7 +485,6 @@ export default function ContactSection() {
                       onChange={(e) =>
                         updateField("name", e.target.value)
                       }
-                      placeholder="Enter your full name"
                       className={inputClass}
                     />
                   </div>
@@ -461,6 +498,7 @@ export default function ContactSection() {
                     </label>
 
                     <input
+                      suppressHydrationWarning
                       id="opv-email"
                       type="email"
                       autoComplete="email"
@@ -470,7 +508,6 @@ export default function ContactSection() {
                       onChange={(e) =>
                         updateField("email", e.target.value)
                       }
-                      placeholder="name@company.com"
                       className={inputClass}
                     />
                   </div>
@@ -488,6 +525,7 @@ export default function ContactSection() {
                     </label>
 
                     <input
+                      suppressHydrationWarning
                       id="opv-phone"
                       type="tel"
                       autoComplete="tel"
@@ -497,7 +535,6 @@ export default function ContactSection() {
                       onChange={(e) =>
                         updateField("phone", e.target.value)
                       }
-                      placeholder="+91 XXXXX XXXXX"
                       className={inputClass}
                     />
                   </div>
@@ -511,6 +548,7 @@ export default function ContactSection() {
                     </label>
 
                     <input
+                      suppressHydrationWarning
                       id="opv-company"
                       type="text"
                       autoComplete="organization"
@@ -519,7 +557,6 @@ export default function ContactSection() {
                       onChange={(e) =>
                         updateField("company", e.target.value)
                       }
-                      placeholder="Your company name"
                       className={inputClass}
                     />
                   </div>
@@ -536,6 +573,7 @@ export default function ContactSection() {
                   </label>
 
                   <select
+                    suppressHydrationWarning
                     id="opv-service"
                     required
                     value={form.service}
@@ -544,11 +582,7 @@ export default function ContactSection() {
                     }
                     className={inputClass}
                   >
-                    <option value="" disabled>
-                      Select a service
-                    </option>
-
-                    {services.map((service) => (
+                    {CONTACT_SERVICES.map((service) => (
                       <option
                         key={service}
                         value={service}
@@ -570,6 +604,7 @@ export default function ContactSection() {
                   </label>
 
                   <select
+                    suppressHydrationWarning
                     id="opv-project-type"
                     required
                     value={form.projectType}
@@ -581,10 +616,6 @@ export default function ContactSection() {
                     }
                     className={inputClass}
                   >
-                    <option value="" disabled>
-                      Select enquiry type
-                    </option>
-
                     {projectTypes.map((type) => (
                       <option
                         key={type}
@@ -607,16 +638,16 @@ export default function ContactSection() {
                   </label>
 
                   <textarea
+                    suppressHydrationWarning
                     id="opv-message"
                     required
-                    minLength={3}
+                    minLength={10}
                     maxLength={3000}
                     rows={5}
                     value={form.message}
                     onChange={(e) =>
                       updateField("message", e.target.value)
                     }
-                    placeholder="Briefly describe your business, project or technology requirements..."
                     className={`${inputClass} resize-y leading-7`}
                   />
                 </div>
@@ -635,6 +666,7 @@ export default function ContactSection() {
                 {/* SUBMIT BUTTON */}
 
                 <button
+                  suppressHydrationWarning
                   type="submit"
                   disabled={loading}
                   className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#075B3B] px-6 py-4 text-sm font-extrabold text-white transition duration-300 hover:bg-[#06472F] disabled:cursor-not-allowed disabled:opacity-60"
@@ -663,6 +695,17 @@ export default function ContactSection() {
                 </p>
 
                 <p className="text-center text-xs text-[#647586]">
+                  Prefer a live consultation?{" "}
+                  <a
+                    href={SITE_CONFIG.calendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-bold text-[#075B3B] hover:underline"
+                  >
+                    Book 30-Min Call on Calendly ({SITE_CONFIG.consultationHours})
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  {" · "}
                   Read our{" "}
                   <Link
                     href="/privacy-policy"
@@ -673,6 +716,8 @@ export default function ContactSection() {
                   .
                 </p>
               </form>
+            )}
+              </>
             )}
           </div>
         </div>

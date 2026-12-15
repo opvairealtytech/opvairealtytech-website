@@ -1,12 +1,13 @@
-
 import Link from "next/link";
+import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   BrainCircuit,
-  Layers3,
+  Building2,
   Globe2,
+  Layers3,
+  MessageCircle,
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
@@ -14,6 +15,25 @@ import {
 const products = [
   {
     number: "01",
+    category: "BUSINESS GROWTH TECHNOLOGY",
+    title: "AARNA GrowthOS",
+    subtitle: "Real Estate CRM & Business Management",
+    description:
+      "A real estate business management initiative bringing CRM, lead management, sales workflows, channel partner management and business intelligence into a connected ecosystem.",
+    icon: Layers3,
+    status: "Live Platform",
+    features: [
+      "Lead & CRM Management",
+      "Sales Workflow Management",
+      "Channel Partner Management",
+      "Business Analytics & Reporting",
+    ],
+    href: "https://www.aarnainfradevelopers.in/",
+    external: true,
+    ctaLabel: "Visit Platform",
+  },
+  {
+    number: "02",
     category: "REAL ESTATE TECHNOLOGY",
     title: "Open Plots & Villas",
     subtitle: "AI-Powered Real Estate Discovery Portal",
@@ -29,42 +49,46 @@ const products = [
     ],
     href: "https://www.openplotsandvillas.com",
     external: true,
-  },
-  {
-    number: "02",
-    category: "BUSINESS GROWTH TECHNOLOGY",
-    title: "AARNA GrowthOS",
-    subtitle: "Real Estate CRM & Business Management",
-    description:
-      "A real estate business management initiative bringing CRM, lead management, sales workflows, channel partner management and business intelligence into a connected ecosystem.",
-    icon: Layers3,
-    status: "Product Initiative",
-    features: [
-      "Lead & CRM Management",
-      "Sales Workflow Management",
-      "Channel Partner Management",
-      "Business Analytics & Reporting",
-    ],
-    href: "/contact",
-    external: false,
+    ctaLabel: "Visit Platform",
   },
   {
     number: "03",
     category: "ARTIFICIAL INTELLIGENCE",
     title: "OPV AI Solutions",
-    subtitle: "AI Agents, Chatbots & Business Automation",
+    subtitle: "AI Agents, Chatbots & Intelligent Automation",
     description:
-      "Custom AI development and intelligent automation solutions supporting customer engagement, AI voice agents, chatbots, lead qualification, business assistants and operational workflows.",
+      "Custom AI sales agents, conversational chatbots, RAG assistants, and intelligent workflow automation engineered to support customer interactions and business operations.",
     icon: BrainCircuit,
     status: "Custom Solutions",
     features: [
-      "AI Voice & Chat Agents",
-      "Intelligent Lead Qualification",
-      "AI Business Assistants",
-      "Workflow Automation",
+      "Autonomous AI & Voice Agents",
+      "Website & WhatsApp Chatbots",
+      "LLM & RAG Knowledge Systems",
+      "CRM & Workflow Automation",
     ],
-    href: "/contact",
+    href: "/solutions/ai-intelligent-automation",
     external: false,
+    ctaLabel: "Explore AI Solutions",
+  },
+  {
+    number: "04",
+    category: "OMNICHANNEL CPAAS",
+    title: "OPV Connect — CPaaS",
+    subtitle: "AI-Powered Multi-Tenant CPaaS Platform",
+    description:
+      "Connect, authenticate and engage customers with a unified CPaaS hub for WhatsApp Business API, bulk SMS, Smart OTP fallback, voice IVR and email APIs.",
+    icon: MessageCircle,
+    status: "CPaaS & SaaS",
+    compactTypography: true,
+    features: [
+      "WhatsApp Business API & Campaigns",
+      "Bulk, Transactional SMS & Smart OTP",
+      "Voice API, Cloud IVR & Email APIs",
+      "Multi-Tenant CPaaS, DLT & Webhooks",
+    ],
+    href: "/solutions/opv-connect",
+    external: false,
+    ctaLabel: "Explore OPV Connect CPaaS",
   },
 ];
 
@@ -73,7 +97,7 @@ export default function ProductsSection() {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="scroll-mt-24 overflow-hidden bg-[#F8F6F0] py-8 text-[#263C50] sm:py-8 lg:py-8"
+      className="scroll-mt-24 overflow-hidden bg-[#F8F6F0] py-16 text-[#263C50] sm:py-20 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
@@ -107,7 +131,7 @@ export default function ProductsSection() {
         </div>
 
         {/* PRODUCT CARDS */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {products.map((product) => {
             const Icon = product.icon;
 
@@ -157,15 +181,33 @@ export default function ProductsSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-extrabold text-[#263C50]">
+                  <h3
+                    className={`mt-5 font-extrabold text-[#263C50] ${
+                      product.compactTypography
+                        ? "text-xl sm:text-2xl"
+                        : "text-2xl"
+                    }`}
+                  >
                     {product.title}
                   </h3>
 
-                  <p className="mt-2 text-xs font-semibold text-[#075B3B]">
+                  <p
+                    className={`mt-2 font-semibold text-[#075B3B] ${
+                      product.compactTypography
+                        ? "text-[11px] leading-5 sm:text-xs"
+                        : "text-xs"
+                    }`}
+                  >
                     {product.subtitle}
                   </p>
 
-                  <p className="mt-5 text-sm leading-7 text-[#526577]">
+                  <p
+                    className={`mt-5 text-[#526577] ${
+                      product.compactTypography
+                        ? "text-[13px] leading-6 sm:text-sm sm:leading-7"
+                        : "text-sm leading-7"
+                    }`}
+                  >
                     {product.description}
                   </p>
 
@@ -182,7 +224,13 @@ export default function ProductsSection() {
                       >
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
 
-                        <span className="text-xs leading-6 text-[#526577]">
+                        <span
+                          className={`text-[#526577] ${
+                            product.compactTypography
+                              ? "text-[11px] leading-5 sm:text-xs sm:leading-6"
+                              : "text-xs leading-6"
+                          }`}
+                        >
                           {feature}
                         </span>
                       </div>
@@ -207,9 +255,7 @@ export default function ProductsSection() {
                           : "group/link inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#075B3B]/20 bg-[#F8F6F0] px-5 py-3.5 text-xs font-bold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#075B3B] hover:text-white"
                       }
                     >
-                      {product.external
-                        ? "Visit Platform"
-                        : "Enquire About Solutions"}
+                      {product.ctaLabel}
 
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1" />
                     </Link>
@@ -271,14 +317,21 @@ export default function ProductsSection() {
             or business technology platform.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-          >
-            Build Your Product With OPV
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+            >
+              Build Your Product With OPV
 
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="pill-outline"
+            />
+          </div>
         </div>
       </div>
     </section>

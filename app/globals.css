@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 /* ==========================================
@@ -63,11 +62,18 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  width: 100%;
+  max-width: 100%;
 }
 
 body {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
 
   background-color: var(--background);
   color: var(--foreground);
@@ -76,6 +82,27 @@ body {
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img,
+picture,
+canvas,
+video {
+  height: auto;
 }
 
 /* ==========================================
@@ -99,6 +126,22 @@ textarea {
   font: inherit;
 }
 
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 /* ==========================================
    LINKS & ACCESSIBILITY
 ========================================== */
@@ -119,6 +162,21 @@ a {
 ::selection {
   background-color: #dcece2;
   color: #075b3b;
+}
+
+/* ==========================================
+   AI ASSISTANT PANEL UNIFORM TYPOGRAPHY
+   ========================================== */
+
+#opv-ai-assistant-panel,
+#opv-ai-assistant-panel :is(h3, p, span, li, a, div, button, input) {
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 13px !important;
+}
+
+#opv-ai-assistant-panel button,
+#opv-ai-assistant-panel input {
+  font-weight: 400;
 }
 
 /* ==========================================

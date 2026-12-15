@@ -1,5 +1,5 @@
-
 import Link from "next/link";
+import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -44,13 +44,13 @@ const outcomes = [
   {
     number: "03",
     icon: Users,
-    title: "Improve Customer Experiences",
+    title: "Omnichannel & Brand Engagement",
     description:
-      "Create responsive websites, mobile applications and connected digital experiences that help businesses engage and serve customers.",
+      "Deliver seamless web, mobile, WhatsApp/SMS/OTP communication via OPV Connect and strategic personal & corporate brand positioning.",
     benefits: [
-      "Connected customer journeys",
-      "Responsive digital experiences",
-      "Better customer engagement",
+      "OPV Connect CPaaS messaging",
+      "Consistent web & mobile UX",
+      "Stronger brand authority & trust",
     ],
   },
   {
@@ -104,13 +104,13 @@ const outcomes = [
   {
     number: "08",
     icon: TrendingUp,
-    title: "Build for Sustainable Growth",
+    title: "Scale Revenue & Reputation",
     description:
-      "Establish scalable digital foundations with cloud technology, software optimization, intelligent automation and ongoing innovation.",
+      "Combine SEO, AEO, GEO, performance marketing, and Personal & Corporate Brand Strategy to drive sustainable pipeline and market credibility.",
     benefits: [
-      "Scalable technology systems",
-      "Continuous improvement",
-      "Technology-led growth",
+      "Search & AI visibility growth",
+      "Qualified B2B & B2C pipeline",
+      "Executive & corporate authority",
     ],
   },
 ];
@@ -120,7 +120,7 @@ export default function BusinessOutcomes() {
     <section
       id="business-outcomes"
       aria-labelledby="business-outcomes-heading"
-      className="scroll-mt-24 overflow-hidden bg-white py-20 sm:py-8 lg:py-8"
+      className="scroll-mt-24 overflow-hidden border-t border-[#E5E9E3] bg-white py-16 sm:py-20 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
@@ -271,6 +271,11 @@ export default function BusinessOutcomes() {
 
                 <ArrowRight className="h-4 w-4" />
               </Link>
+
+              <CalendlyButton
+                label="Book 30-Min Call"
+                variant="pill-outline"
+              />
             </div>
           </div>
         </div>

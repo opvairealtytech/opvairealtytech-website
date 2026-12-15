@@ -1,32 +1,37 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
   Braces,
+  Building2,
   CheckCircle2,
   ChevronRight,
   Code2,
   Database,
-  Globe,
   Layers3,
   MapPin,
   Phone,
+  RefreshCw,
   Rocket,
+  Settings,
   ShieldCheck,
-  Smartphone,
+  Workflow,
 } from "lucide-react";
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 const PAGE_PATH = "/solutions/software-engineering";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const PAGE_TITLE =
-  "Custom Software Development Company in Hyderabad | OPV AI";
+  "Software & Product Engineering Services in Hyderabad | OPV AI";
 
 const PAGE_DESCRIPTION =
-  "Custom software development in Hyderabad by OPV AI Realty Tech. Web and mobile applications, API integration, backend engineering, SaaS products and business software solutions.";
+  "Design and engineer reliable, scalable and customized software solutions aligned with business objectives — custom software, enterprise apps, digital product engineering, startup MVPs, architecture, APIs, modernization, QA, and support.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -34,19 +39,18 @@ export const metadata: Metadata = {
   keywords: [
     "Software development company in Hyderabad",
     "Custom software development Hyderabad",
-    "Software engineering services",
-    "Web application development Hyderabad",
-    "Mobile app development company Hyderabad",
+    "Software & product engineering services",
+    "Enterprise application development Hyderabad",
+    "Startup MVP development",
     "Custom business software",
-    "API development and integration",
+    "API development and third-party integration",
     "Backend development services",
     "Database engineering",
-    "SaaS product development",
+    "Legacy software modernization",
+    "Software architecture consulting",
+    "Software testing and quality assurance",
+    "Software maintenance and support",
     "Digital product engineering",
-    "Business application development",
-    "Enterprise software development",
-    "Customer portal development",
-    "Real estate software development",
     "OPV AI Realty Tech",
   ],
   alternates: { canonical: PAGE_URL },
@@ -68,40 +72,74 @@ export const metadata: Metadata = {
 
 const services = [
   {
+    number: "01",
     icon: Code2,
     title: "Custom Software Development",
     description:
-      "Purpose-built software designed around your business processes, requirements and operational goals.",
+      "Design and build bespoke software solutions tailored directly to your proprietary workflows, operational rules, and long-term business goals.",
   },
   {
-    icon: Globe,
-    title: "Web Application Development",
+    number: "02",
+    icon: Building2,
+    title: "Enterprise Application Development",
     description:
-      "Modern websites, web applications, customer portals, admin panels and business platforms.",
+      "Engineer dependable, role-based internal and multi-department enterprise applications capable of supporting complex organizational scale.",
   },
   {
-    icon: Smartphone,
-    title: "Mobile App Development",
+    number: "03",
+    icon: Layers3,
+    title: "Digital Product Engineering",
     description:
-      "Mobile application experiences that help customers and employees access your services and tools.",
+      "Full-lifecycle engineering taking commercial digital products from initial concept and domain modeling through iterative release.",
   },
   {
+    number: "04",
+    icon: Rocket,
+    title: "Startup MVP Development",
+    description:
+      "Rapidly launch production-ready Minimum Viable Products structured for early market validation, user feedback, and clean future expansion.",
+  },
+  {
+    number: "05",
+    icon: Database,
+    title: "Software Architecture & Consulting",
+    description:
+      "Strategic technical guidance covering modular system design, scalability planning, data structuring, and product roadmapping.",
+  },
+  {
+    number: "06",
     icon: Braces,
     title: "API Development & Integration",
     description:
-      "Connect applications, services and business systems through APIs and integration workflows.",
+      "Engineer dependable internal and partner APIs enabling structured communication, authorization, and data exchange across applications.",
   },
   {
-    icon: Database,
-    title: "Backend & Database Engineering",
+    number: "07",
+    icon: Workflow,
+    title: "Third-Party System Integration",
     description:
-      "Application architecture, backend services and data structures for your software requirements.",
+      "Connect external CRM, ERP, payment, messaging, and operational software seamlessly into unified, automated business workflows.",
   },
   {
-    icon: Layers3,
-    title: "SaaS & Digital Product Development",
+    number: "08",
+    icon: RefreshCw,
+    title: "Legacy Software Modernization",
     description:
-      "Plan and develop digital products, subscription platforms and software-as-a-service applications.",
+      "Upgrade aging software platforms to improve speed, reliability, maintainability, and compatibility with modern business tools.",
+  },
+  {
+    number: "09",
+    icon: ShieldCheck,
+    title: "Software Testing & Quality Assurance",
+    description:
+      "Structured functional, integration, reliability, and usability testing ensuring dependable production performance before every launch.",
+  },
+  {
+    number: "10",
+    icon: Settings,
+    title: "Software Maintenance & Support",
+    description:
+      "Ongoing monitoring, troubleshooting, performance tuning, enhancements, and dependable long-term technical support.",
   },
 ];
 
@@ -182,19 +220,19 @@ const faqs = [
     question:
       "Does OPV AI Realty Tech provide software development services in Hyderabad?",
     answer:
-      "OPV AI Realty Tech is based in Hyderabad and offers software and product engineering services, including custom applications, web development, mobile apps, APIs, backend systems and SaaS development.",
+      "OPV AI Realty Tech is based in Hyderabad and delivers custom software engineering, enterprise applications, startup MVP builds, API integrations, backend engineering, legacy modernization, QA testing, and ongoing maintenance.",
   },
   {
     question:
       "What types of business applications can you develop?",
     answer:
-      "Projects may include CRM and ERP systems, customer portals, business dashboards, booking platforms, workflow applications, real estate platforms and industry-specific software.",
+      "Projects may include enterprise management platforms, partner systems, operational engines, workflow applications, and industry-specific core software.",
   },
   {
     question:
-      "Can you develop both web applications and mobile apps?",
+      "Can you integrate custom software with web, mobile, and cloud platforms?",
     answer:
-      "Yes. Web and mobile development can be planned as separate products or connected experiences, depending on the target users, application requirements and integration needs.",
+      "Yes. Our Software & Product Engineering team partners closely with our Web & Mobile Development and SaaS, Cloud & DevOps teams when your product needs consumer apps or multi-tenant cloud hosting.",
   },
   {
     question: "Can custom software integrate with existing systems?",
@@ -240,19 +278,6 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "OPV AI Realty Tech Private Limited",
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
-    {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
       url: PAGE_URL,
@@ -275,6 +300,7 @@ const structuredData = {
         { "@type": "City", name: "Hyderabad" },
         { "@type": "State", name: "Telangana" },
         { "@type": "Country", name: "India" },
+        buildFaqSchema(faqs),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -316,15 +342,7 @@ const structuredData = {
 export default function SoftwareEngineeringPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
@@ -363,35 +381,32 @@ export default function SoftwareEngineeringPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Code2 className="h-4 w-4" />
-                Software & Product Engineering
+                Service 02 · Software &amp; Product Engineering
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
-                Custom Software
-                <span className="block text-[#075B3B]">
-                  & Product Engineering
-                </span>
-                <span className="mt-3 block text-2xl font-bold text-[#526577] sm:text-3xl">
-                  Solutions in Hyderabad
+                Software &amp; Product Engineering
+                <span className="mt-3 block text-[#075B3B]">
+                  From Business Ideas to Powerful Digital Products.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
-                Turn your business ideas into practical,
-                connected and user-focused digital products.
+                Design and engineer reliable, scalable and customized software
+                solutions aligned with business objectives, industry
+                requirements and long-term growth.
               </p>
 
               <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                OPV AI Realty Tech helps organizations
-                plan and develop custom business software,
-                web applications, mobile apps, APIs,
-                backend systems and digital platforms
-                aligned with their requirements.
+                From custom enterprise applications and startup MVPs to API
+                integrations, legacy modernization, QA testing, and continuous
+                support, OPV AI Realty Tech delivers dependable software built
+                to scale.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your Software Project
@@ -432,10 +447,10 @@ export default function SoftwareEngineeringPage() {
               <div className="mt-7 space-y-3">
                 {[
                   {
-                    icon: Globe,
-                    title: "Frontend Experience",
+                    icon: Layers3,
+                    title: "Architecture & APIs",
                     description:
-                      "Websites, mobile interfaces and user journeys",
+                      "Clean interfaces, third-party integrations and modular API services",
                   },
                   {
                     icon: Code2,
@@ -517,19 +532,19 @@ export default function SoftwareEngineeringPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
-              Our Development Services
+              Key Capabilities
             </p>
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Custom Software & Product Engineering Services
+              Software &amp; Product Engineering Capabilities
             </h2>
             <p className="mt-5 leading-8 text-[#526577]">
-              Development capabilities to support
-              your organization's digital
-              transformation and product requirements.
+              Design and engineer reliable, scalable and customized software
+              solutions aligned with business objectives, industry requirements
+              and long-term growth.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
@@ -538,8 +553,13 @@ export default function SoftwareEngineeringPage() {
                   key={service.title}
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
-                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {service.number}
+                    </span>
                   </div>
                   <h3 className="mt-6 text-xl font-extrabold">
                     {service.title}
@@ -571,7 +591,7 @@ export default function SoftwareEngineeringPage() {
               product scope and technical approach.
             </p>
             <Link
-              href="/#contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Share Your Requirements
@@ -762,18 +782,22 @@ export default function SoftwareEngineeringPage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your Software Project
               <ArrowRight className="h-4 w-4" />
             </Link>
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

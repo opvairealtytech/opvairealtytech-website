@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -69,16 +69,16 @@ const capabilities = [
 // ==========================================
 
 const serviceTags = [
-  "AI Development",
-  "AI Agents",
-  "Workflow Automation",
-  "Web Development",
-  "Mobile Apps",
-  "SaaS",
+  "AI & Agents",
+  "Software Engineering",
+  "SaaS & Cloud",
   "CRM & ERP",
-  "SEO & AEO",
-  "Digital Marketing",
-  "Lead Generation",
+  "Data & BI",
+  "Web & Mobile",
+  "Cybersecurity",
+  "SEO, AEO & GEO",
+  "OPV Connect",
+  "Brand Strategy",
 ];
 
 // ==========================================
@@ -217,24 +217,23 @@ export default function HeroSection() {
           {/* SEO POSITIONING */}
 
           <h2 className="mt-7 max-w-xl text-base font-bold leading-7 text-[#075B3B] sm:text-lg">
-            AI Development, Intelligent Automation &amp;
-            Business Technology Solutions in Hyderabad
+            Your End-to-End AI, Technology, Communication &amp; Business Growth
+            Partner.
           </h2>
 
           {/* BUSINESS DESCRIPTION */}
 
           <p className="mt-4 max-w-xl text-sm leading-8 text-[#526577] sm:text-base">
-            OPV AI Realty Tech is a Hyderabad-based
-            business technology company offering AI
-            development, AI agents, chatbot development,
-            workflow automation, website and mobile app
-            development, SaaS, CRM, ERP and digital
-            marketing solutions for businesses across India.
+            OPV AI Realty Tech empowers organizations with artificial
+            intelligence, software engineering, SaaS, cloud, CRM, ERP,
+            OPV Connect communication APIs, cybersecurity, digital marketing,
+            and personal &amp; corporate brand strategy across Hyderabad and
+            India.
           </p>
 
           {/* CTA BUTTONS */}
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="#solutions"
               className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#06472F]"
@@ -252,6 +251,11 @@ export default function HeroSection() {
 
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="card-outline"
+            />
           </div>
 
           {/* SERVICE TAGS */}
@@ -283,7 +287,7 @@ export default function HeroSection() {
 
             <div className="flex items-center gap-2 text-xs text-[#526577]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#075B3B]" />
-              Business-first technology solutions
+              One Technology Partner &bull; Ten Capabilities
             </div>
           </div>
         </div>
@@ -388,6 +392,7 @@ export default function HeroSection() {
                       {/* PLAY / PAUSE */}
 
                       <button
+                        suppressHydrationWarning
                         type="button"
                         onClick={togglePlay}
                         aria-label={
@@ -407,6 +412,7 @@ export default function HeroSection() {
                       {/* MUTE / UNMUTE */}
 
                       <button
+                        suppressHydrationWarning
                         type="button"
                         onClick={toggleMute}
                         aria-label={
@@ -466,17 +472,20 @@ export default function HeroSection() {
 
             {/* PANEL FOOTER */}
 
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] px-4 py-3">
+            <Link
+              href="/solutions"
+              className="group mt-4 flex items-center justify-between rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] px-4 py-3 transition hover:border-[#075B3B]/30 hover:bg-[#F0F6F1]"
+            >
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[#075B3B]" />
 
-                <span className="text-[10px] font-semibold text-[#526577]">
+                <span className="text-[10px] font-semibold text-[#526577] transition group-hover:text-[#075B3B]">
                   Connected Business Solutions
                 </span>
               </div>
 
-              <ArrowUpRight className="h-4 w-4 text-[#075B3B]" />
-            </div>
+              <ArrowUpRight className="h-4 w-4 text-[#075B3B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
 
           {/* FLOATING CLOUD CARD */}

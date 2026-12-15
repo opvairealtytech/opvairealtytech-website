@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   Accessibility,
   AppWindow,
@@ -28,15 +31,15 @@ import {
 // SEO CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 const PAGE_PATH = "/solutions/web-mobile-experiences";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const PAGE_TITLE =
-  "Website & Mobile App Development in Hyderabad | OPV AI";
+  "Web & Mobile Development Services in Hyderabad | OPV AI Realty Tech";
 
 const PAGE_DESCRIPTION =
-  "Explore website design, web application development, mobile app development, UI/UX design and e-commerce solutions in Hyderabad with OPV AI Realty Tech.";
+  "Create modern, high-performance websites and mobile applications — corporate websites, e-commerce, dynamic web apps, Android & iOS apps, cross-platform mobile, PWAs, UI/UX design, landing pages, redesign, and optimization.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -55,7 +58,7 @@ export const metadata: Metadata = {
     "Customer portal development",
     "Mobile application development company",
     "Website redesign services",
-    "Next.js development Hyderabad",
+    "Full-stack web application development Hyderabad",
     "Digital experience design",
     "OPV AI Realty Tech",
   ],
@@ -82,40 +85,74 @@ export const metadata: Metadata = {
 
 const services = [
   {
+    number: "01",
     icon: Globe,
-    title: "Website Design & Development",
+    title: "Corporate & Business Websites",
     description:
-      "Create professional business websites, corporate websites and digital destinations designed around your brand and objectives.",
+      "Design authoritative corporate websites and structured service showcases engineered around credibility, clarity, and user engagement.",
   },
   {
+    number: "02",
+    icon: ShoppingCart,
+    title: "E-Commerce Development",
+    description:
+      "Build digital storefronts tailored for smooth catalog discovery, shopping carts, payment integrations, and reliable order operations.",
+  },
+  {
+    number: "03",
     icon: AppWindow,
-    title: "Web Application Development",
+    title: "Dynamic Web Applications",
     description:
-      "Develop interactive web applications, customer portals, admin panels and browser-based business tools.",
+      "Develop interactive portals, client dashboards, booking applications, and custom browser-based business workspaces.",
   },
   {
+    number: "04",
     icon: Smartphone,
-    title: "Mobile App Development",
+    title: "Android & iOS Applications",
     description:
-      "Plan and develop mobile application experiences for customers, employees and business users.",
+      "Build dependable mobile applications providing intuitive, fast customer and enterprise experiences on Android and iOS devices.",
   },
   {
+    number: "05",
+    icon: Tablet,
+    title: "Cross-Platform Mobile Development",
+    description:
+      "Deliver consistent, unified mobile experiences across multiple platforms while streamlining development timelines and maintenance.",
+  },
+  {
+    number: "06",
+    icon: LayoutDashboard,
+    title: "Progressive Web Apps (PWA)",
+    description:
+      "Installable, responsive web experiences with resilient offline capability and smooth mobile-grade interaction speeds.",
+  },
+  {
+    number: "07",
     icon: Palette,
     title: "UI/UX Design",
     description:
-      "Shape user journeys, interface layouts and design systems around usability, clarity and consistent branding.",
+      "Craft intuitive user flows, wireframes, responsive interface systems, and clean visual polish aligned with brand identity.",
   },
   {
-    icon: ShoppingCart,
-    title: "E-commerce Development",
+    number: "08",
+    icon: MousePointerClick,
+    title: "Landing Page Development",
     description:
-      "Build digital commerce experiences for product discovery, shopping journeys and online business operations.",
+      "High-converting product launches, lead-capture pages, and campaign microsites structured for rapid loading and conversion clarity.",
   },
   {
+    number: "09",
     icon: Workflow,
-    title: "Web & System Integration",
+    title: "Website Redesign & Modernization",
     description:
-      "Connect digital experiences with APIs, business applications, databases and relevant third-party services.",
+      "Refresh outdated websites into modern, mobile-first, accessible digital platforms built to match current business ambitions.",
+  },
+  {
+    number: "10",
+    icon: Accessibility,
+    title: "Website Performance & Accessibility Optimization",
+    description:
+      "Optimize page speed, layout stability, mobile responsiveness, semantic structure, and inclusive accessibility compliance.",
   },
 ];
 
@@ -303,7 +340,7 @@ const relatedSolutions = [
     href: "/solutions/saas-cloud-devops",
   },
   {
-    title: "Digital Growth & Marketing",
+    title: "Digital Marketing & Revenue Growth",
     href: "/solutions/digital-growth-marketing",
   },
 ];
@@ -315,19 +352,6 @@ const relatedSolutions = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "OPV AI Realty Tech Private Limited",
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
     {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
@@ -345,7 +369,7 @@ const structuredData = {
     {
       "@type": "Service",
       "@id": `${PAGE_URL}#service`,
-      name: "Web & Mobile Experiences",
+      name: "Web & Mobile Development",
       serviceType:
         "Website Development, Mobile App Development and UI/UX Design",
       description: PAGE_DESCRIPTION,
@@ -357,6 +381,7 @@ const structuredData = {
         { "@type": "City", name: "Hyderabad" },
         { "@type": "State", name: "Telangana" },
         { "@type": "Country", name: "India" },
+        buildFaqSchema(faqs),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -387,7 +412,7 @@ const structuredData = {
         {
           "@type": "ListItem",
           position: 3,
-          name: "Web & Mobile Experiences",
+          name: "Web & Mobile Development",
           item: PAGE_URL,
         },
       ],
@@ -402,15 +427,7 @@ const structuredData = {
 export default function WebMobileExperiencesPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* HERO SECTION */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
@@ -440,7 +457,7 @@ export default function WebMobileExperiencesPage() {
                 aria-current="page"
                 className="font-semibold text-[#075B3B]"
               >
-                Web & Mobile Experiences
+                Web &amp; Mobile Development
               </li>
             </ol>
           </nav>
@@ -449,34 +466,32 @@ export default function WebMobileExperiencesPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Globe className="h-4 w-4" />
-                Web & Mobile Experiences
+                Service 06 · Web &amp; Mobile Development
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
-                Website & Mobile
-                <span className="block text-[#075B3B]">
-                  App Development
-                </span>
-                <span className="mt-3 block text-2xl font-bold text-[#526577] sm:text-3xl">
-                  Solutions in Hyderabad
+                Web &amp; Mobile Development
+                <span className="mt-3 block text-[#075B3B]">
+                  Digital Experiences That Make an Impact.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
-                Create Digital Experiences That Connect.
+                Create modern, high-performance websites and mobile applications
+                that strengthen digital presence and deliver seamless customer
+                experiences.
               </p>
 
               <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                OPV AI Realty Tech helps organizations
-                plan and develop professional websites,
-                web applications, mobile products,
-                e-commerce experiences and user-focused
-                digital platforms.
+                From corporate sites, e-commerce, and dynamic web apps to Android
+                and iOS applications, PWAs, UI/UX design, website redesigns, and
+                accessibility optimization, OPV AI Realty Tech builds digital
+                platforms crafted for results.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your Digital Project
@@ -613,21 +628,21 @@ export default function WebMobileExperiencesPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
-              What We Do
+              Key Capabilities
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Web & Mobile Development Services
+              Web &amp; Mobile Development Capabilities
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              From your first business website to a
-              connected digital application, explore
-              capabilities for different project needs.
+              Create modern, high-performance websites and mobile applications
+              that strengthen digital presence and deliver seamless customer
+              experiences.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
@@ -636,8 +651,13 @@ export default function WebMobileExperiencesPage() {
                   key={service.title}
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
-                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {service.number}
+                    </span>
                   </div>
 
                   <h3 className="mt-6 text-xl font-extrabold">
@@ -719,7 +739,7 @@ export default function WebMobileExperiencesPage() {
             </p>
 
             <Link
-              href="/#contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Digital Project
@@ -928,19 +948,24 @@ export default function WebMobileExperiencesPage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your Digital Project
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

@@ -1,4 +1,4 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,6 +12,28 @@ import {
   Rocket,
   CheckCircle2,
 } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import JsonLd from "../components/shared/JsonLd";
+import CalendlyButton from "../components/contact/CalendlyButton";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Our Approach & Technology Delivery | OPV AI Realty Tech",
+  },
+  description:
+    "Discover OPV AI Realty Tech's 8-stage technology delivery methodology — from Discovery and Strategy to Design, Engineering, Integration, AI Automation, Optimisation, and Growth.",
+  alternates: {
+    canonical: "/approach",
+  },
+  openGraph: {
+    title: "Our Approach & Technology Delivery | OPV AI Realty Tech",
+    description:
+      "A structured, business-focused methodology covering discovery, architecture, engineering, AI automation, and continuous growth.",
+    url: "/approach",
+    type: "website",
+  },
+};
 
 // ==========================================
 // OPV AI REALTY TECH
@@ -176,31 +198,74 @@ const deliveryPhases = [
 ];
 
 // ==========================================
-// APPROACH SECTION
+// APPROACH PAGE
 // ==========================================
 
-export default function ApproachSection() {
+export default function ApproachPage() {
+  const pageUrl = `${SITE_CONFIG.url}/approach`;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: "Our Approach & Technology Delivery | OPV AI Realty Tech",
+        description:
+          "How OPV AI Realty Tech plans, designs, develops, integrates, and automates digital systems for growing businesses.",
+        isPartOf: {
+          "@id": `${SITE_CONFIG.url}/#website`,
+        },
+        breadcrumb: {
+          "@id": `${pageUrl}#breadcrumb`,
+        },
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: "Home", item: "/" },
+          { name: "Our Approach", item: "/approach" },
+        ],
+        `${pageUrl}#breadcrumb`
+      ),
+    ],
+  };
+
   return (
-    <section
-      id="approach"
-      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28"
-    >
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
-
-        {/* SECTION HEADER */}
-
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-[#F0F6F1] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
-            <Workflow size={15} />
-            Our Approach
-          </div>
-
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl">
-            From Business Challenges
-            <span className="block text-[#075B3B]">
-              to Intelligent Solutions.
+    <main className="min-h-screen bg-white text-[#263C50]">
+      <JsonLd data={schema} />
+      <section
+        id="approach"
+        className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      >
+        <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-8 flex flex-wrap justify-center gap-2 text-xs text-[#647586]"
+          >
+            <Link href="/" className="hover:text-[#075B3B]">
+              Home
+            </Link>
+            <span>/</span>
+            <span aria-current="page" className="font-semibold text-[#075B3B]">
+              Our Approach
             </span>
-          </h2>
+          </nav>
+
+          {/* SECTION HEADER */}
+
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-[#F0F6F1] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
+              <Workflow size={15} />
+              Our Approach
+            </div>
+
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl">
+              From Business Challenges
+              <span className="block text-[#075B3B]">
+                to Intelligent Solutions.
+              </span>
+            </h1>
 
           <p className="mt-6 text-base leading-8 text-[#526577] sm:text-lg">
             We follow a structured, business-focused
@@ -234,9 +299,9 @@ export default function ApproachSection() {
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-xl font-extrabold text-[#263C50]">
+                <h2 className="mt-6 text-xl font-extrabold text-[#263C50]">
                   {step.title}
-                </h3>
+                </h2>
 
                 <p className="mt-1 text-sm font-semibold text-[#075B3B]">
                   {step.subtitle}
@@ -287,12 +352,12 @@ export default function ApproachSection() {
                 The OPV Way
               </p>
 
-              <h3 className="mt-4 text-3xl font-extrabold leading-tight text-[#263C50] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#263C50] sm:text-4xl">
                 More Than Development.
                 <span className="block text-[#075B3B]">
                   A Business Growth Partnership.
                 </span>
-              </h3>
+              </h2>
 
               <p className="mt-5 leading-8 text-[#526577]">
                 Technology creates value when it
@@ -359,9 +424,9 @@ export default function ApproachSection() {
               What Guides Us
             </p>
 
-            <h3 className="mt-4 text-3xl font-extrabold tracking-tight text-[#263C50] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#263C50] sm:text-4xl">
               Principles Behind Every Solution
-            </h3>
+            </h2>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -374,9 +439,9 @@ export default function ApproachSection() {
                   0{index + 1}
                 </p>
 
-                <h4 className="mt-4 text-lg font-extrabold text-[#263C50]">
+                <h3 className="mt-4 text-lg font-extrabold text-[#263C50]">
                   {principle.title}
-                </h4>
+                </h3>
 
                 <p className="mt-3 text-sm leading-7 text-[#526577]">
                   {principle.description}
@@ -391,9 +456,9 @@ export default function ApproachSection() {
         ====================================== */}
 
         <div className="mt-20 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-6 py-12 text-center sm:px-10 sm:py-14">
-          <h3 className="text-2xl font-extrabold text-[#263C50] sm:text-3xl">
+          <h2 className="text-2xl font-extrabold text-[#263C50] sm:text-3xl">
             Have a Business Challenge We Can Solve?
-          </h3>
+          </h2>
 
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#526577]">
             Tell us about your goals and requirements.
@@ -401,15 +466,23 @@ export default function ApproachSection() {
             approach for your organization.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
-          >
-            Let&apos;s Build Together
-            <ArrowRight size={18} />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+            >
+              Let&apos;s Build Together
+              <ArrowRight size={18} />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="card-outline"
+            />
+          </div>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </main>
   );
 }

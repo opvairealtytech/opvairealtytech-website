@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -18,11 +21,9 @@ import {
   Layers3,
   ShieldCheck,
   TrendingUp,
-  Smartphone,
   GraduationCap,
   HeartPulse,
   ShoppingCart,
-  Rocket,
   Plane,
   Landmark,
   ChevronRight,
@@ -33,7 +34,7 @@ import {
 // SITE CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 
 const PAGE_PATH =
   "/solutions/ai-intelligent-automation";
@@ -41,13 +42,13 @@ const PAGE_PATH =
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const OG_IMAGE =
-  `${SITE_URL}/images/opv-og-image.jpg`;
+  `${SITE_URL}/images/opv-og-image.png`;
 
 const PAGE_TITLE =
-  "AI Development Company in Hyderabad | OPV AI Realty Tech";
+  "AI & Intelligent Automation Services in Hyderabad | OPV AI Realty Tech";
 
 const PAGE_DESCRIPTION =
-  "AI development company in Hyderabad offering AI agents, chatbots, workflow automation and custom AI integrations for businesses across India.";
+  "Empower businesses with generative AI, autonomous AI agents, chatbots, voice calling agents, multilingual AI, machine learning, RAG systems, document processing, and workflow automation.";
 
 // ==========================================
 // SEO METADATA
@@ -108,46 +109,74 @@ export const metadata: Metadata = {
 
 const solutions = [
   {
+    number: "01",
+    icon: Sparkles,
+    title: "Generative AI Development",
+    description:
+      "Build generative AI applications for content creation, intelligent summarization, enterprise copilots, and customer-facing assistants tailored to your workflows.",
+  },
+  {
+    number: "02",
     icon: Bot,
-    title: "AI Agent Development",
+    title: "Agentic AI & Autonomous AI Agents",
     description:
-      "Custom AI agents designed to answer customer enquiries, retrieve business information, assist with lead qualification and perform defined tasks across connected business systems.",
-    href: "/solutions/ai-intelligent-automation",
+      "Deploy goal-driven AI agents capable of reasoning, querying connected business tools, qualifying leads, and completing multi-step operational tasks.",
   },
   {
+    number: "03",
     icon: MessageSquare,
-    title: "AI Chatbots & Voice Assistants",
+    title: "AI Chatbots & Virtual Assistants",
     description:
-      "Conversational AI assistants for websites, WhatsApp and voice-based customer interactions, with support for routine enquiries and human escalation.",
-    href: "/solutions/ai-intelligent-automation",
+      "Conversational AI assistants for websites, WhatsApp, and internal portals that handle enquiries, bookings, support tickets, and human hand-offs.",
   },
   {
+    number: "04",
+    icon: Phone,
+    title: "AI Voice Agents & Intelligent Calling",
+    description:
+      "Automated AI voice assistants supporting outbound outreach, inbound call routing, lead qualification, appointment confirmations, and support calls.",
+  },
+  {
+    number: "05",
+    icon: Cpu,
+    title: "Multilingual & Conversational AI",
+    description:
+      "Natural conversational AI systems designed to engage regional and global audiences fluently across English and supported regional languages.",
+  },
+  {
+    number: "06",
+    icon: BarChart3,
+    title: "Machine Learning Solutions",
+    description:
+      "Custom machine learning models for predictive analytics, customer segmentation, classification, anomaly detection, and demand forecasting.",
+  },
+  {
+    number: "07",
+    icon: Database,
+    title: "LLM, RAG & AI Knowledge Systems",
+    description:
+      "Retrieval-augmented generation (RAG) knowledge engines enabling natural-language search and cited answers over approved company documents and databases.",
+  },
+  {
+    number: "08",
     icon: Workflow,
     title: "Business Process Automation",
     description:
-      "Automated workflows for lead capture, follow-ups, data entry, approvals, notifications and operational reporting, integrated with your existing tools.",
-    href: "/solutions/ai-intelligent-automation",
+      "End-to-end automated workflows connecting lead capture, CRM follow-ups, approvals, notifications, and operational reporting with zero manual hand-offs.",
   },
   {
+    number: "09",
+    icon: Layers3,
+    title: "Intelligent Document Processing",
+    description:
+      "Automated OCR, structured data extraction, document classification, and validation for invoices, contracts, property records, and KYC forms.",
+  },
+  {
+    number: "10",
     icon: BrainCircuit,
-    title: "Custom AI Integration",
+    title: "AI Integration & Consulting",
     description:
-      "Integrate AI capabilities such as intelligent search, summarization, document processing and content generation into websites, CRM, ERP and mobile applications.",
-    href: "/solutions/ai-intelligent-automation",
-  },
-  {
-    icon: Database,
-    title: "AI-Powered Data Solutions",
-    description:
-      "Connect business information with intelligent search, document retrieval, structured data extraction and natural-language access to authorized information.",
-    href: "/solutions/data-business-intelligence",
-  },
-  {
-    icon: BarChart3,
-    title: "AI Business Intelligence",
-    description:
-      "Develop AI-assisted dashboards and reporting workflows that help teams understand customer enquiries, sales activity and operational performance.",
-    href: "/solutions/data-business-intelligence",
+      "Practical AI strategy, architecture consulting, model evaluation, and seamless integration into existing web, mobile, CRM, and ERP systems.",
   },
 ];
 
@@ -186,9 +215,9 @@ const useCases = [
   },
   {
     icon: Plane,
-    title: "Travel & Tourism",
+    title: "Hospitality, Travel & Tourism",
     description:
-      "AI travel enquiry assistants, package information, itinerary support, booking workflows and travel CRM integration.",
+      "AI hospitality and travel assistants, package information, itinerary support, booking workflows and CRM integration.",
     href: "/industries/travel-tourism",
   },
   {
@@ -197,13 +226,6 @@ const useCases = [
     description:
       "AI-assisted customer service, document workflows, business reporting and controlled automation for financial service operations.",
     href: "/industries/banking-finance",
-  },
-  {
-    icon: Rocket,
-    title: "Startups & SMEs",
-    description:
-      "AI-powered MVPs, customer support automation, lead management and productivity tools for growing teams.",
-    href: "/industries/startups-smes",
   },
   {
     icon: Layers3,
@@ -215,23 +237,20 @@ const useCases = [
 ];
 
 // ==========================================
-// TECHNOLOGY STACK
+// AI CAPABILITIES HIGHLIGHT
 // ==========================================
 
-// Confirm specific technologies are used or
-// supported before publishing this list.
-
-const techStack = [
-  "OpenAI & Gemini APIs",
-  "Large Language Models",
-  "Python & Node.js",
-  "Next.js & React",
-  "Supabase & PostgreSQL",
-  "Vector Search & RAG",
-  "REST APIs & Webhooks",
-  "WhatsApp Business API",
-  "Cloud Infrastructure",
-  "AI Workflow Integrations",
+const aiCapabilityTags = [
+  "Generative AI & Agents",
+  "Conversational & Voice AI",
+  "Multilingual Assistants",
+  "Machine Learning Solutions",
+  "Knowledge Retrieval Systems",
+  "Intelligent Document Processing",
+  "Workflow & Process Automation",
+  "WhatsApp Business Engagement",
+  "CRM & System Integrations",
+  "AI Strategy & Consulting",
 ];
 
 // ==========================================
@@ -375,15 +394,15 @@ const relatedSolutions = [
     href: "/solutions/crm-erp-business-systems",
   },
   {
-    title: "Data & Business Intelligence",
+    title: "Data, Analytics & Business Intelligence",
     href: "/solutions/data-business-intelligence",
   },
   {
-    title: "Web & Mobile Experiences",
+    title: "Web & Mobile Development",
     href: "/solutions/web-mobile-experiences",
   },
   {
-    title: "Digital Growth & Marketing",
+    title: "Digital Marketing & Revenue Growth",
     href: "/solutions/digital-growth-marketing",
   },
 ];
@@ -431,11 +450,7 @@ export default function AIDevelopmentPage() {
         url: PAGE_URL,
 
         provider: {
-          "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
-          name:
-            "OPV AI Realty Tech Private Limited",
-          url: SITE_URL,
         },
 
         areaServed: [
@@ -447,6 +462,7 @@ export default function AIDevelopmentPage() {
             "@type": "Country",
             name: "India",
           },
+          buildFaqSchema(faqs),
         ],
 
         hasOfferCatalog: {
@@ -497,14 +513,7 @@ export default function AIDevelopmentPage() {
           STRUCTURED DATA
       ==================================== */}
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            structuredData
-          ).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* ====================================
           HERO SECTION
@@ -566,31 +575,28 @@ export default function AIDevelopmentPage() {
 
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.13em] text-[#075B3B]">
                 <BrainCircuit className="h-4 w-4" />
-                AI Development & Automation
+                Service 01 · AI &amp; Intelligent Automation
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px]">
-                AI Development Company in Hyderabad{" "}
+                AI &amp; Intelligent Automation
                 <span className="mt-3 block text-[#075B3B]">
-                  Building Intelligent Business Solutions
+                  Intelligence That Transforms Business.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
-                OPV AI Realty Tech is a Hyderabad-based
-                business technology company developing
-                custom AI agents, intelligent chatbots,
-                voice assistants, workflow automation
-                and AI-powered software solutions for
-                startups, SMEs and enterprises across India.
+                Empower businesses with artificial intelligence, intelligent
+                agents and advanced automation solutions that simplify
+                operations, enhance productivity and improve customer
+                experiences.
               </p>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-[#526577] sm:text-base">
-                We help businesses integrate artificial
-                intelligence into websites, mobile apps,
-                CRM systems, customer service and
-                everyday operations to improve
-                efficiency and digital experiences.
+                As an AI development company in Hyderabad, OPV AI Realty Tech
+                engineers generative AI, agentic AI systems, conversational and
+                voice agents, RAG knowledge platforms, machine learning models,
+                and intelligent workflow automation across India.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
@@ -655,11 +661,11 @@ export default function AIDevelopmentPage() {
                 <div className="mt-7 space-y-4">
 
                   {[
-                    "AI Agents & Assistants",
-                    "Intelligent Workflow Automation",
-                    "AI-Powered Business Applications",
-                    "CRM & Enterprise Integration",
-                    "Data Intelligence & Reporting",
+                    "Generative AI & Agentic AI",
+                    "AI Chatbots & Voice Calling Agents",
+                    "Multilingual & Conversational AI",
+                    "LLM, RAG & Machine Learning",
+                    "Document & Workflow Automation",
                   ].map((item) => (
 
                     <div
@@ -805,19 +811,18 @@ export default function AIDevelopmentPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              AI Development & Automation Services
+              Key Capabilities: AI &amp; Intelligent Automation
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Explore custom AI solutions designed
-              to help businesses automate suitable
-              processes, improve customer interactions
-              and make better use of business information.
+              Empower businesses with artificial intelligence, intelligent agents
+              and advanced automation solutions that simplify operations, enhance
+              productivity and improve customer experiences.
             </p>
 
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
 
             {solutions.map((item) => {
               const Icon = item.icon;
@@ -828,8 +833,14 @@ export default function AIDevelopmentPage() {
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-lg"
                 >
 
-                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {item.number}
+                    </span>
                   </div>
 
                   <h3 className="mt-6 text-xl font-extrabold">
@@ -963,11 +974,10 @@ export default function AIDevelopmentPage() {
             </p>
 
             <p className="mt-4 leading-8 text-[#526577]">
-              Built using technologies including
-              Next.js, React and Supabase, it
-              demonstrates the application of
-              modern web development and AI-assisted
-              features in real estate technology.
+              Designed for high-speed discovery and smooth
+              user interactions, it demonstrates how modern
+              digital experiences and AI-assisted workflows
+              come together in real estate.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -1002,26 +1012,26 @@ export default function AIDevelopmentPage() {
               </div>
 
               <h3 className="text-xl font-extrabold">
-                AI Technology Stack
+                Core AI Capabilities
               </h3>
 
             </div>
 
             <p className="mt-5 text-sm leading-7 text-[#526577]">
-              Technologies and integration approaches
-              relevant to modern AI-powered
-              business applications.
+              Business-focused artificial intelligence
+              and automation capabilities tailored to
+              modern customer and operational workflows.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
 
-              {techStack.map((tech) => (
+              {aiCapabilityTags.map((capability) => (
 
                 <span
-                  key={tech}
+                  key={capability}
                   className="rounded-full border border-[#E5E9E3] bg-[#F8F6F0] px-4 py-2 text-xs font-semibold text-[#263C50]"
                 >
-                  {tech}
+                  {capability}
                 </span>
 
               ))}
@@ -1360,12 +1370,17 @@ export default function AIDevelopmentPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
 
           </div>

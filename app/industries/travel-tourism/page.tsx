@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import {
   Plane,
   ArrowRight,
@@ -17,19 +20,18 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Travel & Tourism Technology Solutions | OPV AI Realty Tech",
+    "Hospitality, Travel & Tourism Technology Solutions | OPV AI Realty Tech",
   description:
-    "Travel booking websites, tourism apps, travel CRM, AI chatbots, booking automation and digital marketing solutions for travel and tourism businesses in India.",
+    "Hospitality booking portals, travel websites, tourism apps, travel CRM, AI chatbots, booking automation and digital marketing solutions for hospitality and travel businesses in India.",
   alternates: {
     canonical: "/industries/travel-tourism",
   },
   openGraph: {
     title:
-      "Travel & Tourism Technology Solutions | OPV AI",
+      "Hospitality, Travel & Tourism Technology Solutions | OPV AI",
     description:
-      "Digital platforms, AI automation and growth solutions for travel agencies, tour operators and hospitality businesses.",
-    url:
-      "https://www.opvairealtytech.com/industries/travel-tourism",
+      "Digital platforms, AI automation and growth solutions for hotels, hospitality brands, travel agencies, and tour operators.",
+    url: `${SITE_CONFIG.url}/industries/travel-tourism`,
     type: "website",
   },
 };
@@ -87,51 +89,23 @@ export default function TravelTourismPage() {
     "@graph": [
       {
         "@type": "WebPage",
-        name: "Travel & Tourism Technology Solutions",
+        name: "Hospitality, Travel & Tourism Technology Solutions",
         url:
           "https://www.opvairealtytech.com/industries/travel-tourism",
         description:
-          "Travel technology, AI automation and digital growth solutions.",
+          "Hospitality, travel technology, AI automation and digital growth solutions.",
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://www.opvairealtytech.com/",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Industries",
-            item:
-              "https://www.opvairealtytech.com/industries",
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "Travel & Tourism",
-            item:
-              "https://www.opvairealtytech.com/industries/travel-tourism",
-          },
-        ],
-      },
+      buildBreadcrumbSchema([
+        { name: "Home", item: "/" },
+        { name: "Industries", item: "/industries" },
+        { name: "Hospitality, Travel & Tourism", item: "/industries/travel-tourism" },
+      ]),
     ],
   };
 
   return (
     <main className="bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={schema} />
 
       {/* HERO */}
 
@@ -149,18 +123,18 @@ export default function TravelTourismPage() {
               aria-current="page"
               className="text-[#075B3B]"
             >
-              Travel & Tourism
+              Hospitality, Travel &amp; Tourism
             </span>
           </nav>
 
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
               <Plane className="h-4 w-4" />
-              Travel & Tourism Technology
+              Hospitality, Travel &amp; Tourism
             </div>
 
             <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Smarter Travel.
+              Smarter Hospitality &amp; Travel.
               <span className="mt-2 block text-[#075B3B]">
                 Connected Experiences.
               </span>
@@ -209,7 +183,7 @@ export default function TravelTourismPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Digital Solutions for Travel & Tourism
+              Digital Solutions for Hospitality, Travel &amp; Tourism
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
@@ -327,16 +301,23 @@ export default function TravelTourismPage() {
           <p className="mt-5 leading-8 text-[#526577]">
             Planning a tourism portal, booking system,
             travel CRM or AI-powered customer experience?
-            Let's discuss your requirements.
+            Let&apos;s discuss your requirements.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white hover:bg-[#06472F]"
-          >
-            Contact OPV AI
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white hover:bg-[#06472F]"
+            >
+              Contact OPV AI
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="card-outline"
+            />
+          </div>
         </div>
       </section>
     </main>

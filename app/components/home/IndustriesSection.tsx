@@ -1,5 +1,5 @@
-
 import Link from "next/link";
+import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,19 +9,140 @@ import {
   GraduationCap,
   Factory,
   Truck,
-  Rocket,
   BriefcaseBusiness,
   Landmark,
-  Utensils,
   Plane,
+  Monitor,
   CheckCircle2,
   Globe2,
 } from "lucide-react";
 
 const industries = [
   {
-    id: "real-estate",
+    id: "finance",
+    href: "/industries/banking-finance",
     number: "01",
+    icon: Landmark,
+    title: "Finance & Professional Services",
+    description:
+      "Custom business management software, CRM development, financial reporting dashboards and intelligent workflow solutions.",
+    services: [
+      "Business Management Systems",
+      "Custom CRM Development",
+      "Financial Reporting & Analytics",
+      "Workflow Automation",
+    ],
+  },
+  {
+    id: "education",
+    href: "/industries/education",
+    number: "02",
+    icon: GraduationCap,
+    title: "Education & E-Learning",
+    description:
+      "Education software development, learning management systems, student management applications and digital learning platforms.",
+    services: [
+      "Learning Management Systems",
+      "Student Management Software",
+      "E-Learning Platform Development",
+      "Education CRM Software",
+    ],
+  },
+  {
+    id: "enterprise",
+    href: "/industries/enterprise-corporate",
+    number: "03",
+    icon: BriefcaseBusiness,
+    title: "Enterprise & Corporate",
+    description:
+      "Enterprise AI solutions, custom software development, CRM and ERP integration, cloud technology and business process automation.",
+    services: [
+      "Enterprise Software Development",
+      "Enterprise AI Solutions India",
+      "Cloud & Data Integration",
+      "Enterprise Workflow Automation",
+    ],
+  },
+  {
+    id: "healthcare",
+    href: "/industries/healthcare",
+    number: "04",
+    icon: HeartPulse,
+    title: "Healthcare & Wellness",
+    description:
+      "Healthcare application development, appointment booking platforms, patient management systems and intelligent workflow automation.",
+    services: [
+      "Healthcare App Development",
+      "Appointment Booking Platforms",
+      "Patient Management Systems",
+      "Healthcare Workflow Automation",
+    ],
+  },
+  {
+    id: "travel-tourism",
+    href: "/industries/travel-tourism",
+    number: "05",
+    icon: Plane,
+    title: "Hospitality, Travel & Tourism",
+    description:
+      "Hospitality booking portals, travel web platforms, reservation workflows, tourism CRM software, AI assistants and marketing automation.",
+    services: [
+      "Hotel & Travel Booking Portals",
+      "Online Reservation Applications",
+      "Travel & Hospitality CRM",
+      "Customer Engagement & Automation",
+    ],
+  },
+  {
+    id: "it-technology",
+    href: "/industries/it-technology",
+    number: "06",
+    icon: Monitor,
+    title: "IT & Technology",
+    description:
+      "Software engineering, cloud solutions, SaaS platforms and digital product development for technology companies and IT service providers.",
+    services: [
+      "Custom Software Development",
+      "SaaS Platform Development",
+      "Cloud Application Development",
+      "AI-Powered Applications",
+      "API & System Integration",
+    ],
+  },
+  {
+    id: "logistics",
+    href: "/industries/logistics",
+    number: "07",
+    icon: Truck,
+    title: "Logistics & Transportation",
+    description:
+      "Logistics software development, fleet management platforms, tracking systems and automated operations management.",
+    services: [
+      "Fleet Management Software",
+      "Shipment Tracking Platforms",
+      "Logistics CRM Solutions",
+      "Operations Dashboards",
+    ],
+  },
+  {
+    id: "manufacturing",
+    href: "/industries/manufacturing",
+    number: "08",
+    icon: Factory,
+    title: "Manufacturing & Industrial",
+    description:
+      "ERP software development, manufacturing workflow automation, inventory management and business intelligence solutions.",
+    services: [
+      "Manufacturing ERP Software",
+      "Business Process Automation",
+      "Inventory & Operations Management",
+      "Business Intelligence Dashboards",
+    ],
+  },
+  {
+    id: "real-estate",
+    href: "/industries/real-estate",
+    number: "09",
     icon: Building2,
     title: "Real Estate & Infrastructure",
     description:
@@ -35,7 +156,8 @@ const industries = [
   },
   {
     id: "retail",
-    number: "02",
+    href: "/industries/retail-ecommerce",
+    number: "10",
     icon: ShoppingCart,
     title: "Retail & E-commerce",
     description:
@@ -44,132 +166,6 @@ const industries = [
       "E-commerce Website Development",
       "Inventory Management Software",
       "Retail CRM Development",
-      "Marketing Automation",
-    ],
-  },
-  {
-    id: "healthcare",
-    number: "03",
-    icon: HeartPulse,
-    title: "Healthcare & Wellness",
-    description:
-      "Healthcare application development, appointment booking platforms, patient management systems and intelligent workflow automation.",
-    services: [
-      "Healthcare App Development",
-      "Appointment Booking Platforms",
-      "Patient Management Systems",
-      "Healthcare Workflow Automation",
-    ],
-  },
-  {
-    id: "education",
-    number: "04",
-    icon: GraduationCap,
-    title: "Education & E-Learning",
-    description:
-      "Education software development, learning management systems, student management applications and digital learning platforms.",
-    services: [
-      "Learning Management Systems",
-      "Student Management Software",
-      "E-Learning Platform Development",
-      "Education CRM Software",
-    ],
-  },
-  {
-    id: "manufacturing",
-    number: "05",
-    icon: Factory,
-    title: "Manufacturing & Industrial",
-    description:
-      "ERP software development, manufacturing workflow automation, inventory management and business intelligence solutions.",
-    services: [
-      "Manufacturing ERP Software",
-      "Business Process Automation",
-      "Inventory & Operations Management",
-      "Business Intelligence Dashboards",
-    ],
-  },
-  {
-    id: "logistics",
-    number: "06",
-    icon: Truck,
-    title: "Logistics & Transportation",
-    description:
-      "Logistics software development, fleet management platforms, tracking systems and automated operations management.",
-    services: [
-      "Fleet Management Software",
-      "Shipment Tracking Platforms",
-      "Logistics CRM Solutions",
-      "Operations Dashboards",
-    ],
-  },
-  {
-    id: "startups",
-    number: "07",
-    icon: Rocket,
-    title: "Startups & SMEs",
-    description:
-      "Startup technology solutions including MVP development, SaaS product development, custom websites, mobile apps and AI automation.",
-    services: [
-      "MVP & Product Development",
-      "SaaS Development Company India",
-      "Startup Website & App Development",
-      "AI Automation for Small Businesses",
-    ],
-  },
-  {
-    id: "enterprise",
-    number: "08",
-    icon: BriefcaseBusiness,
-    title: "Enterprise & Corporate",
-    description:
-      "Enterprise AI solutions, custom software development, CRM and ERP integration, cloud technology and business process automation.",
-    services: [
-      "Enterprise Software Development",
-      "Enterprise AI Solutions India",
-      "Cloud & Data Integration",
-      "Enterprise Workflow Automation",
-    ],
-  },
-  {
-    id: "finance",
-    number: "09",
-    icon: Landmark,
-    title: "Finance & Professional Services",
-    description:
-      "Custom business management software, CRM development, financial reporting dashboards and intelligent workflow solutions.",
-    services: [
-      "Business Management Systems",
-      "Custom CRM Development",
-      "Financial Reporting & Analytics",
-      "Workflow Automation",
-    ],
-  },
-  {
-    id: "hospitality",
-    number: "10",
-    icon: Utensils,
-    title: "Hospitality & Travel",
-    description:
-      "Hospitality software development, online booking systems, customer engagement platforms and digital marketing solutions.",
-    services: [
-      "Hotel & Restaurant Booking Platforms",
-      "Customer Engagement Software",
-      "Hospitality Business Automation",
-      "Digital Marketing Services",
-    ],
-  },
-  {
-    id: "travel",
-    number: "11",
-    icon: Plane,
-    title: "Travel & Tourism",
-    description:
-      "Travel portal development, booking applications, tourism CRM software and marketing automation for travel businesses.",
-    services: [
-      "Travel Portal Development",
-      "Online Booking Applications",
-      "Travel CRM Software",
       "Marketing Automation",
     ],
   },
@@ -189,7 +185,7 @@ export default function IndustriesSection() {
     <section
       id="industries"
       aria-labelledby="industries-heading"
-      className="scroll-mt-24 bg-white py-8 text-[#263C50] sm:py-8 lg:py-8"
+      className="scroll-mt-24 bg-white py-16 text-[#263C50] sm:py-20 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
@@ -265,16 +261,26 @@ export default function IndustriesSection() {
                 connected digital property experiences.
               </p>
 
-              <Link
-                href="https://www.openplotsandvillas.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-              >
-                Explore Open Plots &amp; Villas
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="https://www.openplotsandvillas.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+                >
+                  Explore Open Plots &amp; Villas
 
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </Link>
+
+                <Link
+                  href="/industries/real-estate"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#075B3B] transition hover:border-[#075B3B]/40 hover:bg-[#F0F6F1]"
+                >
+                  Real Estate Solutions
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
 
             {/* FEATURED SERVICES */}
@@ -378,10 +384,10 @@ export default function IndustriesSection() {
                     {/* CTA */}
                     <div className="mt-auto pt-7">
                       <Link
-                        href="/contact"
+                        href={item.href}
                         className="inline-flex items-center gap-2 text-xs font-bold text-[#075B3B] transition group-hover:gap-3"
                       >
-                        Discuss Your Industry Needs
+                        Explore {item.title}
 
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                       </Link>
@@ -411,14 +417,21 @@ export default function IndustriesSection() {
             for your organization.
           </p>
 
-          <Link
-            href="/contact"
-            className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-          >
-            Discuss Your Business
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+            >
+              Discuss Your Business
 
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="pill-outline"
+            />
+          </div>
         </div>
       </div>
     </section>

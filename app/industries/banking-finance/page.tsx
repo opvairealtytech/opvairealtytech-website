@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -25,7 +28,7 @@ import {
 // SEO CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 const PAGE_PATH = "/industries/banking-finance";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
@@ -259,11 +262,11 @@ const relatedSolutions = [
     href: "/solutions/crm-erp-business-systems",
   },
   {
-    title: "Data & Business Intelligence",
+    title: "Data, Analytics & Business Intelligence",
     href: "/solutions/data-business-intelligence",
   },
   {
-    title: "Cybersecurity & IT Solutions",
+    title: "Cybersecurity & IT Infrastructure",
     href: "/solutions/cybersecurity-it-solutions",
   },
 ];
@@ -275,19 +278,6 @@ const relatedSolutions = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "OPV AI Realty Tech Private Limited",
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
     {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
@@ -317,6 +307,7 @@ const structuredData = {
         { "@type": "City", name: "Hyderabad" },
         { "@type": "State", name: "Telangana" },
         { "@type": "Country", name: "India" },
+        buildFaqSchema(faqs),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -362,15 +353,7 @@ const structuredData = {
 export default function BankingFinancePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
@@ -436,7 +419,7 @@ export default function BankingFinancePage() {
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your FinTech Project
@@ -849,19 +832,24 @@ export default function BankingFinancePage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your FinTech Project
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

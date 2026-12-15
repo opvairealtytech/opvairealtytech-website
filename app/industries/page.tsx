@@ -1,6 +1,6 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import CalendlyButton from "../components/contact/CalendlyButton";
 import {
   ArrowRight,
   Building2,
@@ -9,21 +9,26 @@ import {
   GraduationCap,
   Factory,
   Landmark,
-  BriefcaseBusiness,
   Home,
   Truck,
   Monitor,
+  Plane,
+  Layers3,
   Workflow,
   CheckCircle2,
   Lightbulb,
   Code2,
   TrendingUp,
 } from "lucide-react";
+import JsonLd from "@/app/components/shared/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
+import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Industries We Serve | AI & Technology Solutions | OPV AI Realty Tech",
+  title:
+    "Industries We Serve | AI & Technology Solutions | OPV AI Realty Tech",
   description:
-    "Discover industry-focused technology solutions from OPV AI Realty Tech, including AI automation, custom software, SaaS, CRM, ERP and digital transformation for businesses.",
+    "Discover industry-focused technology solutions from OPV AI Realty Tech across 10 industries, including AI automation, custom software, SaaS, CRM, ERP and digital transformation for businesses.",
   alternates: {
     canonical: "/industries",
   },
@@ -31,7 +36,7 @@ export const metadata: Metadata = {
     title: "Industries We Serve | OPV AI Realty Tech",
     description:
       "Explore technology, AI automation and digital solutions designed around the needs of different industries.",
-    url: "https://www.opvairealtytech.com/industries",
+    url: `${SITE_CONFIG.url}/industries`,
     siteName: "OPV AI Realty Tech",
     type: "website",
   },
@@ -39,8 +44,128 @@ export const metadata: Metadata = {
 
 const industries = [
   {
-    icon: Home,
+    icon: Landmark,
     number: "01",
+    title: "Banking, Finance & Professional Services",
+    description:
+      "Digital systems for financial firms and service providers that need structured customer, operational and compliance-ready workflows.",
+    solutions: [
+      "CRM development",
+      "Client management platforms",
+      "Workflow automation",
+      "Reporting dashboards",
+      "Website and digital presence",
+    ],
+    href: "/industries/banking-finance",
+  },
+  {
+    icon: GraduationCap,
+    number: "02",
+    title: "Education & E-Learning",
+    description:
+      "Technology solutions for educational institutions, training providers and digital learning businesses.",
+    solutions: [
+      "Educational websites",
+      "Learning management platforms",
+      "Student management systems",
+      "Online course platforms",
+      "Enquiry and admission workflows",
+    ],
+    href: "/industries/education",
+  },
+  {
+    icon: Layers3,
+    number: "03",
+    title: "Enterprise & Corporate",
+    description:
+      "Integrated enterprise software, cross-department automation and custom reporting architecture for larger organizations.",
+    solutions: [
+      "Enterprise CRM & ERP systems",
+      "Custom internal platforms",
+      "Cross-system API integrations",
+      "Business intelligence & analytics",
+      "Security & cloud architecture",
+    ],
+    href: "/industries/enterprise-corporate",
+  },
+  {
+    icon: HeartPulse,
+    number: "04",
+    title: "Healthcare",
+    description:
+      "Digital application concepts and business systems for healthcare organizations, clinics and service providers.",
+    solutions: [
+      "Healthcare websites",
+      "Appointment management systems",
+      "Patient enquiry workflows",
+      "Administrative dashboards",
+      "Business process automation",
+    ],
+    href: "/industries/healthcare",
+  },
+  {
+    icon: Plane,
+    number: "05",
+    title: "Hospitality, Travel & Tourism",
+    description:
+      "Digital booking websites, hospitality portals, travel CRM systems and AI customer assistants for tour operators and hospitality businesses.",
+    solutions: [
+      "Hotel & travel agency booking portals",
+      "Online booking & reservation workflows",
+      "Travel & hospitality CRM tracking",
+      "AI guest & traveller chat assistants",
+      "Hospitality SEO & digital growth",
+    ],
+    href: "/industries/travel-tourism",
+  },
+  {
+    icon: Monitor,
+    number: "06",
+    title: "IT & Technology",
+    description:
+      "Software engineering, cloud solutions and digital product development for technology companies and IT service providers.",
+    solutions: [
+      "Custom software development",
+      "SaaS platforms",
+      "Cloud application development",
+      "AI-powered applications",
+      "API and system integration",
+    ],
+    href: "/industries/it-technology",
+  },
+  {
+    icon: Truck,
+    number: "07",
+    title: "Logistics & Transportation",
+    description:
+      "Connected software concepts for logistics providers, transportation businesses and organizations managing operational workflows.",
+    solutions: [
+      "Fleet management applications",
+      "Order and delivery workflows",
+      "Tracking system integrations",
+      "Operations dashboards",
+      "Customer communication automation",
+    ],
+    href: "/industries/logistics",
+  },
+  {
+    icon: Factory,
+    number: "08",
+    title: "Manufacturing & Industrial",
+    description:
+      "Software and automation solutions that support manufacturing operations, internal workflows and business information management.",
+    solutions: [
+      "Business management software",
+      "Inventory and order workflows",
+      "Operational dashboards",
+      "Custom ERP applications",
+      "Data integration",
+    ],
+    href: "/industries/manufacturing",
+  },
+  {
+    icon: Home,
+    number: "09",
     title: "Real Estate & Property",
     description:
       "Digital platforms and technology solutions for property businesses, real estate developers, brokers and property management teams.",
@@ -55,7 +180,7 @@ const industries = [
   },
   {
     icon: ShoppingCart,
-    number: "02",
+    number: "10",
     title: "Retail & E-Commerce",
     description:
       "Digital commerce solutions that help retailers manage online customer experiences, product information and business workflows.",
@@ -67,111 +192,6 @@ const industries = [
       "Sales and reporting dashboards",
     ],
     href: "/industries/retail-ecommerce",
-  },
-  {
-    icon: HeartPulse,
-    number: "03",
-    title: "Healthcare",
-    description:
-      "Digital application concepts and business systems for healthcare organizations, clinics and service providers.",
-    solutions: [
-      "Healthcare websites",
-      "Appointment management systems",
-      "Patient enquiry workflows",
-      "Administrative dashboards",
-      "Business process automation",
-    ],
-    href: "/industries/healthcare",
-  },
-  {
-    icon: GraduationCap,
-    number: "04",
-    title: "Education & E-Learning",
-    description:
-      "Technology solutions for educational institutions, training providers and digital learning businesses.",
-    solutions: [
-      "Educational websites",
-      "Learning management platforms",
-      "Student management systems",
-      "Online course platforms",
-      "Enquiry and admission workflows",
-    ],
-    href: "/industries/education",
-  },
-  {
-    icon: Factory,
-    number: "05",
-    title: "Manufacturing & Industrial",
-    description:
-      "Software and automation solutions that support manufacturing operations, internal workflows and business information management.",
-    solutions: [
-      "Business management software",
-      "Inventory and order workflows",
-      "Operational dashboards",
-      "Custom ERP applications",
-      "Data integration",
-    ],
-    href: "/industries/manufacturing",
-  },
-  {
-    icon: Landmark,
-    number: "06",
-    title: "Finance & Professional Services",
-    description:
-      "Digital systems for professional service providers and organizations that need structured customer, operational and business information.",
-    solutions: [
-      "CRM development",
-      "Client management platforms",
-      "Workflow automation",
-      "Reporting dashboards",
-      "Website and digital presence",
-    ],
-    href: "/industries/financial-professional-services",
-  },
-  {
-    icon: BriefcaseBusiness,
-    number: "07",
-    title: "Startups & SMEs",
-    description:
-      "Technology development and digital solutions for startups and small and medium-sized businesses building or improving their digital operations.",
-    solutions: [
-      "MVP and product development",
-      "Custom business applications",
-      "SaaS product development",
-      "Website and mobile applications",
-      "Business process automation",
-    ],
-    href: "/industries/startups-smes",
-  },
-  {
-    icon: Truck,
-    number: "08",
-    title: "Logistics & Transportation",
-    description:
-      "Connected software concepts for logistics providers, transportation businesses and organizations managing operational workflows.",
-    solutions: [
-      "Fleet management applications",
-      "Order and delivery workflows",
-      "Tracking system integrations",
-      "Operations dashboards",
-      "Customer communication automation",
-    ],
-    href: "/industries/logistics-transportation",
-  },
-  {
-    icon: Monitor,
-    number: "09",
-    title: "IT & Technology",
-    description:
-      "Software engineering, cloud solutions and digital product development for technology companies and IT service providers.",
-    solutions: [
-      "Custom software development",
-      "SaaS platforms",
-      "Cloud application development",
-      "AI-powered applications",
-      "API and system integration",
-    ],
-    href: "/industries/it-technology",
   },
 ];
 
@@ -206,12 +226,12 @@ const faqs = [
   {
     question: "Which industries does OPV AI Realty Tech serve?",
     answer:
-      "OPV's industry focus includes real estate, retail and e-commerce, healthcare, education, manufacturing, professional services, startups and SMEs, logistics and IT and technology.",
+      "OPV's industry focus covers real estate, retail and e-commerce, healthcare, education, manufacturing, banking and finance, hospitality, travel and tourism, logistics, startups and SMEs, enterprise organizations and IT and technology.",
   },
   {
     question: "Does OPV provide industry-specific software development?",
     answer:
-      "OPV offers custom software development and digital solution services that can be planned around an organization's industry, business processes and technical requirements.",
+      "OPV offers custom software development and digital solution services planned around an organization's industry, business processes and technical requirements.",
   },
   {
     question: "Does OPV specialize only in real estate technology?",
@@ -236,72 +256,73 @@ const faqs = [
 ];
 
 export default function IndustriesPage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
+  const faqSchema = buildFaqSchema(faqs);
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: "Home", item: "/" },
+      { name: "Industries", item: "/industries" },
+    ],
+    `${SITE_CONFIG.url}/industries#breadcrumb`
+  );
 
   return (
-    <main className="bg-white">
-      {/* FAQ STRUCTURED DATA */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+    <main className="bg-white text-[#263C50]">
+      {/* STRUCTURED DATA */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [faqSchema, breadcrumbSchema],
         }}
       />
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#033505] py-24 text-white sm:py-32">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#E7B30F]/15 blur-[120px]" />
-          <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#265921]/50 blur-[120px]" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:50px_50px]" />
-        </div>
+      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-7 flex flex-wrap gap-2 text-xs text-[#647586]"
+          >
+            <Link href="/" className="hover:text-[#075B3B]">
+              Home
+            </Link>
+            <span>/</span>
+            <span aria-current="page" className="font-semibold text-[#075B3B]">
+              Industries
+            </span>
+          </nav>
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#E7B30F]/40 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#F4D545]">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
             <Building2 className="h-4 w-4" />
             Industries We Serve
           </div>
 
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-            AI & Technology Solutions
-            <span className="block text-[#F4D545]">
+          <h1 className="max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-5xl lg:text-6xl">
+            AI &amp; Technology Solutions
+            <span className="mt-2 block text-[#075B3B]">
               Across Industries
             </span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-            Every industry has different challenges and
-            opportunities. OPV AI Realty Tech focuses on
-            technology, intelligent automation and digital
-            solutions designed around the needs of modern
-            businesses.
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
+            Every industry has different challenges and opportunities. OPV AI
+            Realty Tech builds intelligent software, automation and digital
+            solutions shaped around the operations of modern businesses.
           </p>
 
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#E7B30F] px-7 py-4 font-bold text-[#111111] transition hover:bg-[#F4D545]"
+              className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
             >
               Discuss Your Industry Needs
               <ArrowRight className="h-5 w-5" />
             </Link>
 
             <Link
-              href="/services"
-              className="inline-flex items-center justify-center rounded-lg border border-white/30 px-7 py-4 font-bold text-white transition hover:border-[#F4D545] hover:text-[#F4D545]"
+              href="/solutions"
+              className="inline-flex items-center justify-center rounded-xl border border-[#075B3B]/20 bg-white px-7 py-4 text-sm font-bold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
             >
-              Explore Our Services
+              Explore Our Solutions
             </Link>
           </div>
         </div>
@@ -309,52 +330,49 @@ export default function IndustriesPage() {
 
       {/* INTRODUCTION */}
       <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
           <div>
-            <span className="text-sm font-bold uppercase tracking-widest text-[#B88A00]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Industry-Focused Technology
             </span>
 
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#033505] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#263C50] sm:text-4xl">
               Technology That Adapts to Your Industry
             </h2>
 
-            <p className="mt-6 leading-8 text-slate-600">
-              Businesses operate differently across
-              industries. Their customers, workflows,
-              information systems and operational
-              requirements are rarely the same.
+            <p className="mt-6 leading-8 text-[#526577]">
+              Businesses operate differently across industries. Their customers,
+              workflows, information systems and operational requirements are
+              rarely the same.
             </p>
 
-            <p className="mt-5 leading-8 text-slate-600">
-              OPV AI Realty Tech brings together software
-              engineering, AI, automation, cloud technology
-              and digital growth capabilities to address
-              different business requirements.
+            <p className="mt-5 leading-8 text-[#526577]">
+              OPV AI Realty Tech brings together software engineering, AI,
+              automation, cloud technology and digital growth capabilities to
+              address specific business requirements.
             </p>
 
-            <p className="mt-5 leading-8 text-slate-600">
-              Our approach begins with understanding the
-              business problem and identifying suitable
-              technology solutions rather than applying
-              the same system to every industry.
+            <p className="mt-5 leading-8 text-[#526577]">
+              Our approach begins with understanding the business problem and
+              identifying suitable technology solutions rather than applying the
+              same system to every industry.
             </p>
           </div>
 
-          <div className="rounded-3xl bg-[#033505] p-8 text-white sm:p-10">
-            <Lightbulb className="h-12 w-12 text-[#F4D545]" />
+          <div className="rounded-3xl bg-[#075B3B] p-8 text-white shadow-[0_18px_50px_rgba(7,91,59,0.16)] sm:p-10">
+            <Lightbulb className="h-12 w-12 text-[#C6A052]" />
 
             <h3 className="mt-7 text-2xl font-extrabold sm:text-3xl">
               Understand the Industry.
-              <span className="block text-[#F4D545]">
+              <span className="block text-[#C6A052]">
                 Build the Right Solution.
               </span>
             </h3>
 
-            <p className="mt-5 leading-8 text-white/70">
-              From business applications to intelligent
-              automation, explore digital solutions aligned
-              with your organization's objectives.
+            <p className="mt-5 leading-8 text-white/80">
+              From business applications to intelligent automation, explore
+              digital solutions aligned with your organization&apos;s
+              objectives.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -365,8 +383,8 @@ export default function IndustriesPage() {
                 "Business growth technology",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#F4D545]" />
-                  <span className="text-sm font-medium text-white/85">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C6A052]" />
+                  <span className="text-sm font-medium text-white/90">
                     {item}
                   </span>
                 </div>
@@ -377,20 +395,20 @@ export default function IndustriesPage() {
       </section>
 
       {/* INDUSTRIES GRID */}
-      <section className="bg-[#F8FAF7] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#B88A00]">
-              Industries & Business Sectors
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
+              Industries &amp; Business Sectors
             </span>
 
-            <h2 className="mt-4 text-3xl font-extrabold text-[#033505] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
               Explore the Industries We Serve
             </h2>
 
-            <p className="mt-5 leading-8 text-slate-600">
-              Discover how software, automation and digital
-              solutions can support different business sectors.
+            <p className="mt-5 leading-8 text-[#526577]">
+              Discover how software, automation and digital solutions can
+              support different business sectors.
             </p>
           </div>
 
@@ -401,38 +419,38 @@ export default function IndustriesPage() {
               return (
                 <article
                   key={industry.number}
-                  className="group rounded-2xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#E7B30F]/70 hover:shadow-xl"
+                  className="group flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_18px_45px_rgba(38,60,80,0.08)]"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex rounded-xl bg-[#033505]/5 p-3 transition group-hover:bg-[#E7B30F]/15">
-                      <Icon className="h-7 w-7 text-[#265921]" />
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
+                      <Icon className="h-7 w-7" />
                     </div>
 
-                    <span className="text-sm font-black text-[#B88A00]">
+                    <span className="text-sm font-extrabold text-[#C6A052]">
                       {industry.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-bold text-[#033505]">
+                  <h3 className="mt-6 text-xl font-extrabold text-[#263C50]">
                     {industry.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                  <p className="mt-4 text-sm leading-7 text-[#526577]">
                     {industry.description}
                   </p>
 
-                  <div className="mt-6 border-t border-slate-100 pt-5">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#265921]">
+                  <div className="mt-6 border-t border-[#E5E9E3] pt-5">
+                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#075B3B]">
                       Relevant Solutions
                     </h4>
 
-                    <ul className="mt-4 space-y-3">
+                    <ul className="mt-4 space-y-2.5">
                       {industry.solutions.map((solution) => (
                         <li
                           key={solution}
-                          className="flex items-start gap-2 text-sm text-slate-600"
+                          className="flex items-start gap-2 text-sm text-[#526577]"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B88A00]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
                           {solution}
                         </li>
                       ))}
@@ -441,7 +459,7 @@ export default function IndustriesPage() {
 
                   <Link
                     href={industry.href}
-                    className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#265921] transition group-hover:text-[#B88A00]"
+                    className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#075B3B] transition group-hover:gap-3"
                   >
                     Explore Industry
                     <ArrowRight className="h-4 w-4" />
@@ -455,20 +473,19 @@ export default function IndustriesPage() {
 
       {/* CORE CAPABILITIES */}
       <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#B88A00]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Our Technology Capabilities
             </span>
 
-            <h2 className="mt-4 text-3xl font-extrabold text-[#033505] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
               One Technology Partner. Multiple Capabilities.
             </h2>
 
-            <p className="mt-5 leading-8 text-slate-600">
-              Combine relevant technology services to
-              address your business requirements and
-              digital transformation goals.
+            <p className="mt-5 leading-8 text-[#526577]">
+              Combine relevant technology services to address your business
+              requirements and digital transformation goals.
             </p>
           </div>
 
@@ -479,17 +496,17 @@ export default function IndustriesPage() {
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-slate-200 p-6 transition hover:border-[#E7B30F] hover:shadow-lg"
+                  className="group rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_14px_35px_rgba(38,60,80,0.07)]"
                 >
-                  <div className="inline-flex rounded-xl bg-[#033505]/5 p-3">
-                    <Icon className="h-7 w-7 text-[#265921]" />
+                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
+                    <Icon className="h-7 w-7" />
                   </div>
 
-                  <h3 className="mt-5 text-lg font-bold text-[#033505]">
+                  <h3 className="mt-5 text-lg font-extrabold text-[#263C50]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                  <p className="mt-3 text-sm leading-7 text-[#526577]">
                     {item.description}
                   </p>
                 </article>
@@ -500,45 +517,42 @@ export default function IndustriesPage() {
       </section>
 
       {/* REAL ESTATE FOCUS */}
-      <section className="bg-[#033505] py-20 text-white sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+      <section className="bg-[#075B3B] py-20 text-white sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
           <div>
-            <span className="text-sm font-bold uppercase tracking-widest text-[#F4D545]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#C6A052]">
               Our Flagship Industry Focus
             </span>
 
             <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
-              Real Estate Technology & Digital Platforms
+              Real Estate Technology &amp; Digital Platforms
             </h2>
 
-            <p className="mt-6 leading-8 text-white/75">
-              Real estate is an important industry focus
-              within OPV's technology ecosystem. Digital
-              property platforms can bring property
-              information, customer enquiries and business
-              workflows together.
+            <p className="mt-6 leading-8 text-white/80">
+              Real estate is an important industry focus within OPV&apos;s
+              technology ecosystem. Digital property platforms bring property
+              information, customer enquiries and business workflows together.
             </p>
 
-            <p className="mt-5 leading-8 text-white/75">
-              Through our real estate technology focus,
-              we aim to support property businesses with
-              digital experiences, application development,
+            <p className="mt-5 leading-8 text-white/80">
+              Through our real estate technology focus, we support property
+              businesses with digital experiences, application development,
               customer management and automation solutions.
             </p>
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-3 rounded-lg bg-[#E7B30F] px-7 py-4 font-bold text-[#111111] transition hover:bg-[#F4D545]"
+              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-white"
             >
               Discuss a Real Estate Project
               <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-white/15 bg-white/5 p-8 sm:p-10">
-            <Home className="h-12 w-12 text-[#F4D545]" />
+          <div className="rounded-3xl border border-white/15 bg-white/10 p-8 backdrop-blur-sm sm:p-10">
+            <Home className="h-12 w-12 text-[#C6A052]" />
 
-            <h3 className="mt-7 text-2xl font-bold">
+            <h3 className="mt-7 text-2xl font-extrabold">
               Real Estate Technology Solutions
             </h3>
 
@@ -552,8 +566,8 @@ export default function IndustriesPage() {
                 "AI-assisted business automation",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#F4D545]" />
-                  <span className="text-sm text-white/85">{item}</span>
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C6A052]" />
+                  <span className="text-sm text-white/90">{item}</span>
                 </div>
               ))}
             </div>
@@ -562,14 +576,14 @@ export default function IndustriesPage() {
       </section>
 
       {/* WHY OPV */}
-      <section className="bg-[#F8FAF7] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto mb-12 max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#B88A00]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Why OPV AI Realty Tech
             </span>
 
-            <h2 className="mt-4 text-3xl font-extrabold text-[#033505] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
               Technology Aligned with Business Objectives
             </h2>
           </div>
@@ -595,15 +609,15 @@ export default function IndustriesPage() {
             ].map((item) => (
               <article
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
               >
-                <CheckCircle2 className="h-7 w-7 text-[#B88A00]" />
+                <CheckCircle2 className="h-7 w-7 text-[#075B3B]" />
 
-                <h3 className="mt-5 text-lg font-bold text-[#033505]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#263C50]">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-slate-600">
+                <p className="mt-3 text-sm leading-7 text-[#526577]">
                   {item.text}
                 </p>
               </article>
@@ -614,28 +628,28 @@ export default function IndustriesPage() {
 
       {/* FAQ */}
       <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <div className="mx-auto max-w-4xl px-6 sm:px-10">
           <div className="mb-12 text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#B88A00]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Common Questions
             </span>
 
-            <h2 className="mt-4 text-3xl font-extrabold text-[#033505] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
               Industries We Serve FAQs
             </h2>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-4">
             {faqs.map((faq) => (
               <article
                 key={faq.question}
-                className="rounded-2xl border border-slate-200 bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
               >
-                <h3 className="text-lg font-bold text-[#033505]">
+                <h3 className="text-base font-extrabold text-[#263C50]">
                   {faq.question}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-slate-600">
+                <p className="mt-3 text-sm leading-7 text-[#526577]">
                   {faq.answer}
                 </p>
               </article>
@@ -645,29 +659,36 @@ export default function IndustriesPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#033505] px-5 py-20 text-center text-white sm:px-8">
-        <div className="mx-auto max-w-3xl">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E7B30F]/15">
-            <Lightbulb className="h-7 w-7 text-[#F4D545]" />
+      <section className="bg-white px-6 pb-24 sm:px-10">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-7 py-14 text-center sm:px-14">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
+            <Lightbulb className="h-7 w-7" />
           </div>
 
-          <h2 className="mt-6 text-3xl font-extrabold sm:text-4xl">
-            Let's Build the Right Technology for Your Industry
+          <h2 className="mt-6 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
+            Let&apos;s Build the Right Technology for Your Industry
           </h2>
 
-          <p className="mt-5 leading-8 text-white/70">
-            Tell us about your industry, business challenges
-            and digital goals. Let's explore how OPV AI
-            Realty Tech can support your next project.
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#526577]">
+            Tell us about your industry, business challenges and digital goals.
+            Let&apos;s explore how OPV AI Realty Tech can support your next
+            project.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-lg bg-[#E7B30F] px-7 py-4 font-bold text-[#111111] transition hover:bg-[#F4D545]"
-          >
-            Talk to Our Team
-            <ArrowRight className="h-5 w-5" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+            >
+              Talk to Our Team
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="card-outline"
+            />
+          </div>
         </div>
       </section>
     </main>

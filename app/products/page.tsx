@@ -1,6 +1,10 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
+import { SITE_CONFIG } from "@/lib/site";
+import CalendlyButton from "../components/contact/CalendlyButton";
+import JsonLd from "@/app/components/shared/JsonLd";
+import ReviewsSection from "../components/home/ReviewsSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,7 +16,6 @@ import {
   Database,
   MessageSquareText,
   ShieldCheck,
-  Workflow,
   Zap,
   CheckCircle2,
   Layers3,
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
     absolute: "Our Products | OPV AI Realty Tech Private Limited",
   },
   description:
-    "Explore OPV AI Realty Tech products and digital platforms, including Open Plots & Villas, Aarna GrowthOS, AI Sales Agents and Business Automation Systems.",
+    "Explore OPV AI Realty Tech products and digital platforms, including Open Plots & Villas, AARNA GrowthOS, OPV AI Solutions, and OPV Connect CPaaS.",
   alternates: {
     canonical: "/products",
   },
@@ -48,6 +51,24 @@ export const metadata: Metadata = {
 const products = [
   {
     number: "01",
+    name: "AARNA GrowthOS",
+    category: "Business Growth Platform",
+    status: "Live Platform",
+    description:
+      "A business growth and operations platform initiative focused on connecting digital workflows, operational activities and technology-enabled business management.",
+    icon: ChartNoAxesCombined,
+    features: [
+      "Digital business workflows",
+      "Growth-oriented technology",
+      "Business process integration",
+      "Technology-enabled operations",
+    ],
+    href: "https://www.aarnainfradevelopers.in/",
+    external: true,
+    label: "Explore Live Platform",
+  },
+  {
+    number: "02",
     name: "Open Plots & Villas",
     category: "Real Estate Technology",
     status: "Live Platform",
@@ -65,58 +86,40 @@ const products = [
     label: "Explore Live Platform",
   },
   {
-    number: "02",
-    name: "Aarna GrowthOS",
-    category: "Business Growth Platform",
-    status: "Product Initiative",
-    description:
-      "A business growth and operations platform initiative focused on connecting digital workflows, operational activities and technology-enabled business management.",
-    icon: ChartNoAxesCombined,
-    features: [
-      "Digital business workflows",
-      "Growth-oriented technology",
-      "Business process integration",
-      "Technology-enabled operations",
-    ],
-    href: "/contact",
-    external: false,
-    label: "Enquire About GrowthOS",
-  },
-  {
     number: "03",
-    name: "AI Sales Agents",
+    name: "OPV AI Solutions",
     category: "Artificial Intelligence",
-    status: "AI Solutions",
+    status: "Custom Solutions",
     description:
-      "AI-powered sales assistance solutions designed to support customer interactions, lead engagement and sales-related business workflows.",
+      "AI-powered sales agents, conversational chatbots, RAG assistants, and intelligent automation systems designed for customer engagement and operational workflows.",
     icon: BrainCircuit,
     features: [
-      "AI-assisted customer interactions",
-      "Lead engagement workflows",
-      "Sales process support",
-      "Business communication assistance",
+      "AI agents & virtual assistants",
+      "Website & WhatsApp chatbots",
+      "Lead qualification & routing",
+      "Intelligent workflow automation",
     ],
-    href: "/contact",
+    href: "/solutions/ai-intelligent-automation",
     external: false,
     label: "Explore AI Solutions",
   },
   {
     number: "04",
-    name: "Business Automation Systems",
-    category: "Business Technology",
-    status: "Automation Solutions",
+    name: "OPV Connect — CPaaS",
+    category: "Omnichannel CPaaS Platform",
+    status: "Multi-Tenant CPaaS",
     description:
-      "Technology solutions designed to help businesses streamline repetitive processes, organize operations and improve workflow efficiency.",
-    icon: Workflow,
+      "An AI-powered multi-tenant CPaaS platform uniting WhatsApp Business API, Smart OTP authentication fallback, SMS gateway, cloud Voice/IVR, Email APIs, DLT onboarding, and real-time delivery analytics.",
+    icon: MessageSquareText,
     features: [
-      "Workflow automation",
-      "Business process digitization",
-      "System integration",
-      "Operational workflow management",
+      "WhatsApp Business API & campaigns",
+      "Bulk, transactional SMS & Smart OTP",
+      "Voice API, Cloud IVR & Email APIs",
+      "Multi-tenant CPaaS, DLT & webhooks",
     ],
-    href: "/contact",
+    href: "/solutions/opv-connect",
     external: false,
-    label: "Discuss Your Requirements",
+    label: "Explore OPV Connect CPaaS",
   },
 ];
 
@@ -182,7 +185,12 @@ const faqs = [
   {
     question: "What products does OPV AI Realty Tech offer?",
     answer:
-      "OPV AI Realty Tech showcases Open Plots & Villas, Aarna GrowthOS, AI Sales Agents and Business Automation Systems.",
+      "OPV AI Realty Tech showcases Open Plots & Villas, AARNA GrowthOS, OPV AI Solutions, and OPV Connect (Omnichannel CPaaS Platform).",
+  },
+  {
+    question: "What is OPV Connect CPaaS?",
+    answer:
+      "OPV Connect is our multi-tenant CPaaS communication and authentication platform supporting WhatsApp Business API, bulk and transactional SMS, Smart OTP with WhatsApp fallback, Voice/IVR, Email APIs, developer webhooks, and DLT onboarding.",
   },
   {
     question: "What is Open Plots & Villas?",
@@ -190,9 +198,9 @@ const faqs = [
       "Open Plots & Villas is an AI-powered real estate discovery platform designed around property search, listings and digital property experiences.",
   },
   {
-    question: "What is Aarna GrowthOS?",
+    question: "What is AARNA GrowthOS?",
     answer:
-      "Aarna GrowthOS is a business growth platform initiative focused on digital operations, business workflows and technology-enabled growth activities.",
+      "AARNA GrowthOS is a business growth platform initiative focused on digital operations, business workflows and technology-enabled growth activities.",
   },
   {
     question: "Can OPV develop custom technology products?",
@@ -210,18 +218,14 @@ const faqs = [
 // FAQ STRUCTURED DATA
 // ==========================================
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
+const faqSchema = buildFaqSchema(faqs);
+const breadcrumbSchema = buildBreadcrumbSchema(
+  [
+    { name: "Home", item: "/" },
+    { name: "Products", item: "/products" },
+  ],
+  `${SITE_CONFIG.url}/products#breadcrumb`
+);
 
 // ==========================================
 // PRODUCTS PAGE
@@ -233,13 +237,10 @@ export default function ProductsPage() {
 
       {/* STRUCTURED DATA */}
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(
-            /</g,
-            "\\u003c"
-          ),
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [faqSchema, breadcrumbSchema],
         }}
       />
 
@@ -248,7 +249,19 @@ export default function ProductsPage() {
       ====================================== */}
 
       <section className="relative overflow-hidden border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 sm:pb-24 lg:pt-28">
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-14 sm:px-10 sm:pb-24 lg:pt-20">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-7 flex flex-wrap gap-2 text-xs text-[#647586]"
+          >
+            <Link href="/" className="hover:text-[#075B3B]">
+              Home
+            </Link>
+            <span>/</span>
+            <span aria-current="page" className="font-semibold text-[#075B3B]">
+              Products
+            </span>
+          </nav>
 
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
             <Zap className="h-4 w-4" />
@@ -332,12 +345,9 @@ export default function ProductsPage() {
           </div>
 
           <p className="text-sm leading-8 text-[#526577] sm:text-base">
-            Our product ecosystem brings together real
-            estate technology, business growth platforms,
-            AI-assisted sales solutions and intelligent
-            automation systems. Each offering reflects
-            our approach to solving business challenges
-            through practical digital technology.
+            Our product ecosystem brings together real estate discovery
+            platforms, business growth CRM systems, OPV AI Solutions, and OPV
+            Connect multi-tenant CPaaS communication infrastructure.
           </p>
         </div>
       </section>
@@ -538,10 +548,10 @@ export default function ProductsPage() {
             </p>
 
             <Link
-              href="/services"
+              href="/solutions"
               className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
             >
-              Explore Our Services
+              Explore Our Solutions
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -592,7 +602,7 @@ export default function ProductsPage() {
                 key={faq.question}
                 className="group rounded-2xl border border-[#E5E9E3] bg-white p-6"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-bold text-[#263C50] sm:text-base">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-bold text-[#263C50] sm:text-base [&::-webkit-details-marker]:hidden">
                   {faq.question}
 
                   <span
@@ -613,7 +623,13 @@ export default function ProductsPage() {
       </section>
 
       {/* ======================================
-          07 — FINAL CTA
+          07 — CLIENT REVIEWS
+      ====================================== */}
+
+      <ReviewsSection />
+
+      {/* ======================================
+          08 — FINAL CTA
       ====================================== */}
 
       <section className="bg-white px-6 pb-24 sm:px-10">
@@ -632,13 +648,20 @@ export default function ProductsPage() {
             product or technology solution.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
-          >
-            Talk to Our Team
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+            >
+              Talk to Our Team
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="card-outline"
+            />
+          </div>
         </div>
       </section>
     </main>

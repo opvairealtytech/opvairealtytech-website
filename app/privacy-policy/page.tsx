@@ -1,6 +1,7 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import JsonLd from "@/app/components/shared/JsonLd";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -205,24 +206,14 @@ const sections = [
 // STRUCTURED DATA
 // ==========================================
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://www.opvairealtytech.com/",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Privacy Policy",
-      item: "https://www.opvairealtytech.com/privacy-policy",
-    },
+const breadcrumbSchema = buildBreadcrumbSchema(
+  [
+    { name: "Home", item: "/" },
+    { name: "Privacy Policy", item: "/privacy-policy" },
   ],
-};
+  undefined,
+  true
+);
 
 // ==========================================
 // PAGE COMPONENT
@@ -231,15 +222,7 @@ const breadcrumbSchema = {
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={breadcrumbSchema} />
 
       {/* HERO */}
 
@@ -381,7 +364,7 @@ export default function PrivacyPolicyPage() {
                     {section.paragraphs.map(
                       (paragraph, index) => (
                         <p
-                          key={index}
+                          key={`${section.id}-p-${index}`}
                           className="text-sm leading-8 text-[#526577]"
                         >
                           {paragraph}

@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -27,7 +30,7 @@ import {
 // SEO CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 
 const PAGE_PATH =
   "/solutions/crm-erp-business-systems";
@@ -35,10 +38,10 @@ const PAGE_PATH =
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const PAGE_TITLE =
-  "CRM & ERP Software Development Company in Hyderabad | OPV AI";
+  "CRM, ERP & Business Systems in Hyderabad | OPV AI Realty Tech";
 
 const PAGE_DESCRIPTION =
-  "Custom CRM and ERP software development in Hyderabad. Explore lead management, sales automation, ERP integration and business systems from OPV AI Realty Tech.";
+  "Streamline business operations, customer relationships, sales processes and organizational management — custom CRM, ERP, lead & channel partner systems, HRMS, workforce, inventory, projects, support, and finance.";
 
 export const metadata: Metadata = {
   title: {
@@ -73,40 +76,74 @@ export const metadata: Metadata = {
 
 const services = [
   {
+    number: "01",
     icon: Users,
     title: "Custom CRM Development",
     description:
-      "Develop customer relationship management systems for lead tracking, customer records, sales pipelines, follow-ups and team collaboration.",
+      "Tailored customer relationship management platforms uniting customer records, interaction timelines, communication logs, and team collaboration.",
   },
   {
+    number: "02",
     icon: Building2,
     title: "ERP Software Development",
     description:
-      "Plan integrated enterprise resource planning systems that connect operational processes, business records and management reporting.",
+      "Integrated enterprise resource planning software connecting departments, operational workflows, approvals, and management reporting.",
   },
   {
+    number: "03",
+    icon: Handshake,
+    title: "Sales & Lead Management Systems",
+    description:
+      "Structured lead capture, qualification stages, automated follow-up reminders, pipeline visibility, and conversion tracking across teams.",
+  },
+  {
+    number: "04",
     icon: Workflow,
-    title: "Business Process Automation",
+    title: "Channel Partner Management",
     description:
-      "Automate suitable tasks, approvals, notifications, lead assignments and hand-offs between business teams.",
+      "Dedicated portals for partner onboarding, referral attribution, deal registration, commission workflows, and distributor coordination.",
   },
   {
-    icon: Database,
-    title: "CRM & ERP Integration",
+    number: "05",
+    icon: ShieldCheck,
+    title: "HRMS & Employee Management",
     description:
-      "Connect compatible business applications, APIs and data sources to improve information flow and reduce duplicate data entry.",
+      "Centralized human resource management covering employee directories, onboarding records, organizational roles, and internal workflows.",
   },
   {
+    number: "06",
     icon: ClipboardList,
-    title: "Operations Management Systems",
+    title: "Attendance & Workforce Management",
     description:
-      "Build applications for task management, operational tracking, employee workflows, approvals and internal administration.",
+      "Operational scheduling, attendance tracking, shift coordination, leave approvals, and field-force visibility in one connected module.",
   },
   {
-    icon: Settings,
-    title: "Custom Business Applications",
+    number: "07",
+    icon: Package,
+    title: "Inventory & Procurement Systems",
     description:
-      "Design business software around your specific operational requirements when standard products are not a suitable fit.",
+      "Real-time stock tracking, purchase requisitions, vendor management, order dispatch workflows, and supply coordination.",
+  },
+  {
+    number: "08",
+    icon: Database,
+    title: "Project & Task Management",
+    description:
+      "Coordinate project milestones, task ownership, resource allocation, deadlines, and cross-team delivery visibility.",
+  },
+  {
+    number: "09",
+    icon: Phone,
+    title: "Customer Support Management",
+    description:
+      "Structured service ticketing, enquiry routing, SLA tracking, and unified customer history for faster issue resolution.",
+  },
+  {
+    number: "10",
+    icon: Settings,
+    title: "Finance & Operational Management Systems",
+    description:
+      "Billing workflows, invoice tracking, expense approvals, audit logs, and management dashboards tailored to organizational controls.",
   },
 ];
 
@@ -283,7 +320,7 @@ const relatedSolutions = [
     href: "/solutions/ai-intelligent-automation",
   },
   {
-    title: "Software Engineering",
+    title: "Software & Product Engineering",
     href: "/solutions/software-engineering",
   },
   {
@@ -291,7 +328,7 @@ const relatedSolutions = [
     href: "/solutions/saas-cloud-devops",
   },
   {
-    title: "Data & Business Intelligence",
+    title: "Data, Analytics & Business Intelligence",
     href: "/solutions/data-business-intelligence",
   },
 ];
@@ -326,10 +363,7 @@ export default function CRMERPBusinessSystemsPage() {
         description: PAGE_DESCRIPTION,
         url: PAGE_URL,
         provider: {
-          "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
-          name: "OPV AI Realty Tech Private Limited",
-          url: SITE_URL,
         },
         areaServed: [
           {
@@ -340,6 +374,7 @@ export default function CRMERPBusinessSystemsPage() {
             "@type": "Country",
             name: "India",
           },
+          buildFaqSchema(faqs),
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -380,15 +415,7 @@ export default function CRMERPBusinessSystemsPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* ====================================
           HERO SECTION
@@ -430,33 +457,32 @@ export default function CRMERPBusinessSystemsPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Layers3 className="h-4 w-4" />
-                CRM • ERP • Business Automation
+                Service 04 · CRM, ERP &amp; Business Systems
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
-                CRM & ERP Software Development
+                CRM, ERP &amp; Business Systems
                 <span className="mt-3 block text-[#075B3B]">
-                  Company in Hyderabad
+                  Connect Your Business. Control Your Growth.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
-                Connect customer relationships, sales activities,
-                operational processes and business information
-                through custom CRM, ERP and integrated business
-                systems developed around your requirements.
+                Streamline business operations, customer relationships, sales
+                processes and organizational management through connected
+                business systems.
               </p>
 
               <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                OPV AI Realty Tech helps startups, SMEs and
-                enterprises plan software solutions for
-                customer management, workflow automation,
-                reporting and connected business operations.
+                From custom CRM and sales lead pipelines to channel partner
+                portals, HRMS, attendance tracking, inventory, project execution,
+                customer support, and finance workflows, OPV AI Realty Tech builds
+                systems tailored around how your teams work.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your CRM or ERP Project
@@ -684,21 +710,21 @@ export default function CRMERPBusinessSystemsPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
-              Our Capabilities
+              Key Capabilities
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              CRM, ERP & Business Software Development Services
+              CRM, ERP &amp; Business System Capabilities
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Explore custom business technology solutions
-              for customer management, enterprise operations,
-              application integration and process automation.
+              Streamline business operations, customer relationships, sales
+              processes and organizational management through connected business
+              systems.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
@@ -707,8 +733,13 @@ export default function CRMERPBusinessSystemsPage() {
                   key={service.title}
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
-                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {service.number}
+                    </span>
                   </div>
 
                   <h3 className="mt-6 text-xl font-extrabold">
@@ -838,12 +869,6 @@ export default function CRMERPBusinessSystemsPage() {
                 description:
                   "Admission enquiries, student administration and institutional reporting.",
                 href: "/industries/education",
-              },
-              {
-                title: "Startups & SMEs",
-                description:
-                  "Sales pipelines, team workflows, customer management and scalable business applications.",
-                href: "/industries/startups-smes",
               },
             ].map((industry) => (
               <article
@@ -1133,19 +1158,24 @@ export default function CRMERPBusinessSystemsPage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your Requirements
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

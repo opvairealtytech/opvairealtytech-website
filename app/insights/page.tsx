@@ -1,24 +1,32 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import CalendlyButton from "../components/contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   BrainCircuit,
+  Building2,
   CheckCircle2,
   Clock3,
   Code2,
   Database,
   Globe2,
+  Layers3,
   Lightbulb,
+  MessageCircle,
   Search,
   ShieldCheck,
   Sparkles,
   Target,
   TrendingUp,
   Workflow,
+  type LucideIcon,
 } from "lucide-react";
+import { hubInsights, type Article } from "@/lib/content/articles";
+import { SITE_CONFIG } from "@/lib/site";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import JsonLd from "../components/shared/JsonLd";
 
 // ==========================================
 // SEO METADATA
@@ -56,224 +64,26 @@ const topics = [
   "Digital Transformation",
   "Business Intelligence",
   "Digital Growth",
+  "PropTech & Real Estate",
+  "CRM & GrowthOS",
+  "Omnichannel CPaaS",
 ];
 
 // ==========================================
-// KNOWLEDGE ARTICLES
+// KNOWLEDGE ARTICLES (SOURCE: lib/content/articles.ts)
 // ==========================================
 
-const articles = [
-  {
-    id: "ai-business",
-    category: "Artificial Intelligence",
-    readTime: "5 min read",
-    title: "How AI Is Changing the Way Businesses Operate",
-    excerpt:
-      "Discover how artificial intelligence can support better decisions, improve customer experiences and make everyday business operations more efficient.",
-    icon: BrainCircuit,
-    intro:
-      "Artificial intelligence is becoming an important part of how modern organisations analyse information, support customers and manage everyday work. Rather than viewing AI as a standalone technology, businesses can consider it as a capability that supports people, processes and decisions.",
-    points: [
-      {
-        title: "More informed decisions",
-        description:
-          "AI-supported analysis can help teams identify patterns in business information, understand trends and explore possible actions.",
-      },
-      {
-        title: "Improved customer experiences",
-        description:
-          "Conversational assistants and intelligent support tools can help businesses respond to common customer needs more efficiently.",
-      },
-      {
-        title: "Smarter everyday operations",
-        description:
-          "AI can assist with repetitive information tasks, document workflows, content preparation and internal knowledge access.",
-      },
-      {
-        title: "A role for human oversight",
-        description:
-          "Business context, accountability and human judgement remain important when designing and using AI-enabled processes.",
-      },
-    ],
-    takeaway:
-      "Start with a specific business challenge, define what success looks like and select AI capabilities that support the people responsible for the outcome.",
-  },
-  {
-    id: "business-automation",
-    category: "Business Automation",
-    readTime: "4 min read",
-    title: "From Manual Work to Intelligent Automation",
-    excerpt:
-      "Understand how connected workflows and automation can reduce repetitive tasks and help teams focus on higher-value work.",
-    icon: Workflow,
-    intro:
-      "Many business processes involve repeated actions across emails, spreadsheets, forms and different software tools. Intelligent automation connects these activities into more consistent workflows, helping teams reduce manual coordination and focus on work that requires human attention.",
-    points: [
-      {
-        title: "Map the process first",
-        description:
-          "Understand how work currently moves between people and systems before deciding what should be automated.",
-      },
-      {
-        title: "Connect the right tools",
-        description:
-          "Integrations can help information move between business applications without repeated manual entry.",
-      },
-      {
-        title: "Build clear workflow rules",
-        description:
-          "Define triggers, responsibilities, approvals and exception handling so automated processes remain understandable.",
-      },
-      {
-        title: "Measure and improve",
-        description:
-          "Review process time, errors and user feedback to understand whether the automation is delivering meaningful value.",
-      },
-    ],
-    takeaway:
-      "Good automation is not simply about removing human involvement. It is about designing a better process with appropriate checks, ownership and visibility.",
-  },
-  {
-    id: "connected-systems",
-    category: "Software & Technology",
-    readTime: "5 min read",
-    title: "Why Businesses Need Connected Digital Systems",
-    excerpt:
-      "Explore why disconnected tools create operational friction and how integrated business systems provide a clearer view of operations.",
-    icon: Code2,
-    intro:
-      "As organisations grow, they often adopt different tools for customer management, operations, finance, communication and reporting. When these systems do not work together, teams may face duplicate data, disconnected workflows and an incomplete view of business performance.",
-    points: [
-      {
-        title: "A more consistent information flow",
-        description:
-          "Connected systems can reduce repeated data entry and help relevant information reach the teams that need it.",
-      },
-      {
-        title: "Better operational visibility",
-        description:
-          "Integrated information can give decision-makers a clearer picture of customer activity and business processes.",
-      },
-      {
-        title: "A more joined-up customer journey",
-        description:
-          "When customer-facing and internal systems are connected, teams can work from more consistent information.",
-      },
-      {
-        title: "A foundation for future growth",
-        description:
-          "A well-planned technology architecture can make it easier to add services, workflows and capabilities over time.",
-      },
-    ],
-    takeaway:
-      "Choose systems based on how your business works, how information needs to flow and how the technology can scale with future requirements.",
-  },
-  {
-    id: "seo-aeo-geo",
-    category: "Digital Growth",
-    readTime: "6 min read",
-    title: "Understanding SEO, AEO and GEO",
-    excerpt:
-      "Learn how search engine optimisation, answer engine optimisation and generative engine optimisation support digital visibility.",
-    icon: Search,
-    intro:
-      "People discover information through different kinds of search experiences. Traditional search engines, answer-focused experiences and generative AI tools each influence how content is found and understood. Businesses can create a stronger digital foundation by making their information useful, accessible and clearly structured.",
-    points: [
-      {
-        title: "SEO: Search Engine Optimisation",
-        description:
-          "SEO focuses on improving a website's visibility in search engine results through useful content, technical quality and relevant site structure.",
-      },
-      {
-        title: "AEO: Answer Engine Optimisation",
-        description:
-          "AEO focuses on making content clear and useful for direct-answer experiences, including concise explanations and structured information.",
-      },
-      {
-        title: "GEO: Generative Engine Optimisation",
-        description:
-          "GEO focuses on making content understandable and useful in generative AI discovery experiences through clarity, relevance and credible information.",
-      },
-      {
-        title: "A connected content strategy",
-        description:
-          "Useful pages, consistent business information, accessible site architecture and genuine expertise support a stronger overall presence.",
-      },
-    ],
-    takeaway:
-      "SEO, AEO and GEO should support one another. Focus on creating accurate, helpful content for people rather than chasing search visibility alone.",
-  },
-  {
-    id: "digital-foundation",
-    category: "Digital Transformation",
-    readTime: "5 min read",
-    title: "Building a Digital Foundation for Business Growth",
-    excerpt:
-      "A practical look at the technology foundations businesses need to improve customer journeys and support sustainable growth.",
-    icon: Globe2,
-    intro:
-      "A business's digital foundation includes more than its website. It also includes the systems, data, customer touchpoints and operational processes that support daily work. A thoughtful foundation helps organisations improve their current operations while preparing for future opportunities.",
-    points: [
-      {
-        title: "A clear digital presence",
-        description:
-          "A professional website and consistent digital identity help people understand the business and its offerings.",
-      },
-      {
-        title: "Reliable business systems",
-        description:
-          "Choose software and platforms that support essential workflows and fit the organisation's actual requirements.",
-      },
-      {
-        title: "Secure and organised data",
-        description:
-          "Establish suitable access controls, data practices, backups and security measures for business information.",
-      },
-      {
-        title: "Room to adapt",
-        description:
-          "Plan for changing customer expectations, new integrations and evolving business needs.",
-      },
-    ],
-    takeaway:
-      "Build a digital foundation around business priorities. A practical, well-connected starting point is more useful than adopting tools without a clear purpose.",
-  },
-  {
-    id: "business-intelligence",
-    category: "Business Intelligence",
-    readTime: "4 min read",
-    title: "Turning Business Data into Useful Insights",
-    excerpt:
-      "See how dashboards, reporting and business intelligence can turn operational data into more informed decisions.",
-    icon: Database,
-    intro:
-      "Businesses generate information through sales activity, customer interactions, operations and digital channels. Business intelligence helps organise and present relevant information so teams can understand performance, identify patterns and make more informed decisions.",
-    points: [
-      {
-        title: "Bring relevant data together",
-        description:
-          "Identify important information sources and understand how data is collected, maintained and accessed.",
-      },
-      {
-        title: "Choose meaningful metrics",
-        description:
-          "Select measures that connect to business objectives instead of filling dashboards with numbers that do not guide action.",
-      },
-      {
-        title: "Make information easy to understand",
-        description:
-          "Well-designed dashboards and reports help users interpret trends, compare results and identify areas that need attention.",
-      },
-      {
-        title: "Turn findings into action",
-        description:
-          "Use insights to ask better questions, investigate performance and evaluate business decisions over time.",
-      },
-    ],
-    takeaway:
-      "Business intelligence creates value when reliable data is connected to meaningful questions and used as part of everyday decision-making.",
-  },
-];
+const articleIcons: Record<string, LucideIcon> = {
+  "ai-business": BrainCircuit,
+  "business-automation": Workflow,
+  "connected-systems": Code2,
+  "seo-aeo-geo": Search,
+  "digital-foundation": Globe2,
+  "business-intelligence": Database,
+  "open-plots-and-villas-property-discovery": Building2,
+  "aarna-growthos-operations-crm": Layers3,
+  "opv-connect-omnichannel-cpaas": MessageCircle,
+};
 
 // ==========================================
 // OPV PRINCIPLES
@@ -310,8 +120,6 @@ const principles = [
 // ARTICLE CONTENT COMPONENT
 // ==========================================
 
-type Article = (typeof articles)[number];
-
 function ArticleSection({
   article,
   number,
@@ -321,7 +129,7 @@ function ArticleSection({
 }) {
   return (
     <article
-      id={article.id}
+      id={article.slug}
       className="scroll-mt-28 border-b border-[#E5E9E3] py-14 last:border-b-0 md:py-16"
     >
       <div className="grid gap-8 md:grid-cols-[160px_minmax(0,1fr)]">
@@ -338,36 +146,53 @@ function ArticleSection({
             {article.title}
           </h2>
 
-          <p className="mt-5 max-w-3xl text-base leading-8 text-[#526577]">
-            {article.intro}
-          </p>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {article.points.map((point) => (
-              <div
-                key={point.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:border-[#075B3B]/25 hover:shadow-sm"
-              >
-                <h3 className="font-extrabold text-[#263C50]">
-                  {point.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-[#526577]">
-                  {point.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-7 rounded-2xl border border-[#E5E9E3] border-l-4 border-l-[#C6A052] bg-[#F8F6F0] p-6">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#075B3B]">
-              Key Takeaway
+          {article.content.map((paragraph) => (
+            <p
+              key={paragraph}
+              className="mt-5 max-w-3xl text-base leading-8 text-[#526577]"
+            >
+              {paragraph}
             </p>
+          ))}
 
-            <p className="mt-3 text-sm leading-7 text-[#526577]">
-              {article.takeaway}
-            </p>
-          </div>
+          {article.points && article.points.length > 0 && (
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {article.points.map((point) => (
+                <div
+                  key={point.title}
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:border-[#075B3B]/25 hover:shadow-sm"
+                >
+                  <h3 className="font-extrabold text-[#263C50]">
+                    {point.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-[#526577]">
+                    {point.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {article.takeaway && (
+            <div className="mt-7 rounded-2xl border border-[#E5E9E3] border-l-4 border-l-[#C6A052] bg-[#F8F6F0] p-6">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#075B3B]">
+                Key Takeaway
+              </p>
+
+              <p className="mt-3 text-sm leading-7 text-[#526577]">
+                {article.takeaway}
+              </p>
+            </div>
+          )}
+
+          <Link
+            href={`/insights/${article.slug}`}
+            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] hover:underline"
+          >
+            Open Dedicated Article Page
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </article>
@@ -379,11 +204,41 @@ function ArticleSection({
 // ==========================================
 
 export default function InsightsPage() {
+  const pageUrl = `${SITE_CONFIG.url}/insights`;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: "Insights & Technology Perspectives | OPV AI Realty Tech",
+        description:
+          "Explore insights from OPV AI Realty Tech on artificial intelligence, business automation, software engineering, digital transformation, data intelligence and business growth.",
+        isPartOf: {
+          "@id": `${SITE_CONFIG.url}/#website`,
+        },
+        breadcrumb: {
+          "@id": `${pageUrl}#breadcrumb`,
+        },
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: "Home", item: "/" },
+          { name: "Insights", item: "/insights" },
+        ],
+        `${pageUrl}#breadcrumb`
+      ),
+    ],
+  };
+
   return (
     <main
       id="insights"
-      className="min-h-screen overflow-hidden bg-white text-[#263C50]"
+      className="min-h-screen overflow-x-clip bg-white text-[#263C50]"
     >
+      <JsonLd data={schema} />
 
       {/* ======================================
           01 — HERO
@@ -395,6 +250,19 @@ export default function InsightsPage() {
           {/* HERO CONTENT */}
 
           <div>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex flex-wrap gap-2 text-xs text-[#647586]"
+            >
+              <Link href="/" className="hover:text-[#075B3B]">
+                Home
+              </Link>
+              <span>/</span>
+              <span aria-current="page" className="font-semibold text-[#075B3B]">
+                Insights
+              </span>
+            </nav>
+
             <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               <Sparkles className="h-4 w-4" />
               OPV Knowledge Hub
@@ -580,7 +448,7 @@ export default function InsightsPage() {
             </p>
 
             <Link
-              href="#ai-business"
+              href="/insights/ai-business"
               className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-bold text-[#075B3B] transition hover:gap-3"
             >
               Read the Perspective
@@ -619,17 +487,17 @@ export default function InsightsPage() {
             </div>
 
             <span className="text-sm font-semibold text-[#647586]">
-              {articles.length} Knowledge Articles
+              {hubInsights.length} Knowledge Articles
             </span>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article, index) => {
-              const Icon = article.icon;
+            {hubInsights.map((article, index) => {
+              const Icon = articleIcons[article.slug] ?? BookOpen;
 
               return (
                 <article
-                  key={article.id}
+                  key={article.slug}
                   className="group flex h-full flex-col rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-[0_15px_40px_rgba(38,60,80,0.06)]"
                 >
                   <div className="flex items-center justify-between">
@@ -638,18 +506,18 @@ export default function InsightsPage() {
                     </div>
 
                     <span className="text-xs font-bold text-[#C6A052]">
-                      0{index + 1}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#075B3B]">
-                    <span>{article.category}</span>
+                    <span>{article.category ?? "Technology Perspective"}</span>
 
                     <span className="text-[#C6A052]">•</span>
 
                     <span className="flex items-center gap-1 text-[#647586]">
                       <Clock3 className="h-3 w-3" />
-                      {article.readTime}
+                      {article.readTime ?? "5 min read"}
                     </span>
                   </div>
 
@@ -658,11 +526,11 @@ export default function InsightsPage() {
                   </h3>
 
                   <p className="mt-4 flex-1 text-sm leading-7 text-[#526577]">
-                    {article.excerpt}
+                    {article.description}
                   </p>
 
                   <Link
-                    href={`#${article.id}`}
+                    href={`/insights/${article.slug}`}
                     className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] transition group-hover:gap-3"
                   >
                     Read Article
@@ -698,14 +566,14 @@ export default function InsightsPage() {
               aria-label="Article navigation"
               className="mt-6 flex flex-col gap-2"
             >
-              {articles.map((article, index) => (
+              {hubInsights.map((article, index) => (
                 <Link
-                  key={article.id}
-                  href={`#${article.id}`}
+                  key={article.slug}
+                  href={`/insights/${article.slug}`}
                   className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#526577] transition hover:bg-[#F0F6F1] hover:text-[#075B3B]"
                 >
                   <span className="mr-2 text-xs font-extrabold text-[#C6A052]">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   {article.title}
@@ -714,12 +582,12 @@ export default function InsightsPage() {
             </nav>
           </aside>
 
-          {/* ALL SIX FULL ARTICLES */}
+          {/* ALL PERSPECTIVE ARTICLES */}
 
           <div className="min-w-0">
-            {articles.map((article, index) => (
+            {hubInsights.map((article, index) => (
               <ArticleSection
-                key={article.id}
+                key={article.slug}
                 article={article}
                 number={String(index + 1).padStart(2, "0")}
               />
@@ -806,7 +674,7 @@ export default function InsightsPage() {
               </p>
             </div>
 
-            <div>
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -814,6 +682,11 @@ export default function InsightsPage() {
                 Talk to OPV
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
+
+              <CalendlyButton
+                label="Book 30-Min Call"
+                variant="card-outline"
+              />
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import CalendlyButton from "../components/contact/CalendlyButton";
 import {
   ArrowRight,
   BrainCircuit,
@@ -18,6 +18,9 @@ import {
   Users,
   Workflow,
 } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import JsonLd from "../components/shared/JsonLd";
 
 // ==========================================
 // ABOUT PAGE SEO METADATA
@@ -154,8 +157,41 @@ const industries = [
 // ==========================================
 
 export default function AboutPage() {
+  const pageUrl = `${SITE_CONFIG.url}/about`;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: "About OPV AI Realty Tech | AI & Business Technology Company",
+        description:
+          "Learn about OPV AI Realty Tech Private Limited, a Hyderabad-based AI and software development company focused on intelligent automation, SaaS, CRM, ERP, cloud technology and digital business growth.",
+        isPartOf: {
+          "@id": `${SITE_CONFIG.url}/#website`,
+        },
+        about: {
+          "@id": `${SITE_CONFIG.url}/#organization`,
+        },
+        breadcrumb: {
+          "@id": `${pageUrl}#breadcrumb`,
+        },
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: "Home", item: "/" },
+          { name: "About Us", item: "/about" },
+        ],
+        `${pageUrl}#breadcrumb`
+      ),
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-white text-[#263C50]">
+      <JsonLd data={schema} />
 
       {/* ======================================
           01 — ABOUT HERO
@@ -172,6 +208,19 @@ export default function AboutPage() {
           {/* HERO CONTENT */}
 
           <div>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex flex-wrap gap-2 text-xs text-[#647586]"
+            >
+              <Link href="/" className="hover:text-[#075B3B]">
+                Home
+              </Link>
+              <span>/</span>
+              <span aria-current="page" className="font-semibold text-[#075B3B]">
+                About Us
+              </span>
+            </nav>
+
             <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold text-[#075B3B]">
               <span className="h-2 w-2 rounded-full bg-[#C6A052]" />
               About OPV AI Realty Tech
@@ -202,7 +251,7 @@ export default function AboutPage() {
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
-                href="/#solutions"
+                href="/solutions"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
               >
                 Explore Our Solutions
@@ -516,7 +565,7 @@ export default function AboutPage() {
 
         <div className="mt-10 text-center">
           <Link
-            href="/#solutions"
+            href="/solutions"
             className="inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] transition hover:underline"
           >
             Explore All Solutions
@@ -664,7 +713,7 @@ export default function AboutPage() {
 
         <div className="mt-9 text-center">
           <Link
-            href="/#industries"
+            href="/industries"
             className="inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] transition hover:underline"
           >
             Explore Industries
@@ -746,13 +795,20 @@ export default function AboutPage() {
             practical technology solution.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
-          >
-            Connect With OPV
-            <ArrowRight size={18} />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+            >
+              Connect With OPV
+              <ArrowRight size={18} />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="card-outline"
+            />
+          </div>
         </div>
       </section>
 

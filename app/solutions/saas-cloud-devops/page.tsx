@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -26,15 +29,15 @@ import {
 // SEO CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 const PAGE_PATH = "/solutions/saas-cloud-devops";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const PAGE_TITLE =
-  "SaaS Development, Cloud & DevOps Services in Hyderabad | OPV AI";
+  "SaaS, Cloud & DevOps Services in Hyderabad | OPV AI Realty Tech";
 
 const PAGE_DESCRIPTION =
-  "Explore SaaS development, cloud architecture and DevOps services in Hyderabad. Cloud infrastructure, CI/CD, migration and deployment automation by OPV AI Realty Tech.";
+  "Develop scalable cloud-native applications and subscription-based software platforms — SaaS platform development, multi-tenant architecture, cloud migration, serverless, DevOps, CI/CD, containers, and cloud cost optimization.";
 
 export const metadata: Metadata = {
   title: {
@@ -91,40 +94,74 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    icon: Cloud,
-    title: "Cloud Strategy & Architecture",
-    description:
-      "Plan cloud environments around application requirements, workloads, infrastructure needs, security considerations and business objectives.",
-  },
-  {
-    icon: Server,
-    title: "Cloud Infrastructure",
-    description:
-      "Design and configure infrastructure components for application hosting, storage, networking and business workloads.",
-  },
-  {
+    number: "01",
     icon: Code2,
-    title: "SaaS Product Development",
+    title: "SaaS Platform Development",
     description:
-      "Plan and develop software-as-a-service products, subscription platforms, multi-user applications and business software solutions.",
+      "Design and engineer subscription-based software platforms built around user onboarding, billing workflows, role permissions, and reliable cloud delivery.",
   },
   {
-    icon: GitBranch,
-    title: "DevOps & CI/CD",
+    number: "02",
+    icon: LockKeyhole,
+    title: "Multi-Tenant SaaS Architecture",
     description:
-      "Develop structured build, testing and deployment workflows to support consistent application releases and coordinated engineering processes.",
+      "Architect clean tenant isolation, organization-level controls, data boundaries, and configurable settings to serve multiple clients from a unified codebase.",
   },
   {
+    number: "03",
+    icon: Cloud,
+    title: "Cloud-Native Application Development",
+    description:
+      "Develop resilient applications built specifically for modern cloud environments with modular services, fault tolerance, and elastic capacity.",
+  },
+  {
+    number: "04",
+    icon: Server,
+    title: "Cloud Architecture & Consulting",
+    description:
+      "Plan dependable compute, storage, networking, availability zones, and governance structures matched to organizational growth targets.",
+  },
+  {
+    number: "05",
     icon: CloudCog,
-    title: "Cloud Migration & Modernization",
+    title: "Cloud Migration Services",
     description:
-      "Assess existing applications and infrastructure to plan appropriate cloud migration, modernization and deployment approaches.",
+      "Assess existing workloads and execute structured cloud migrations that modernize infrastructure while safeguarding operational continuity.",
   },
   {
-    icon: Network,
-    title: "Infrastructure Automation",
+    number: "06",
+    icon: Workflow,
+    title: "Serverless Architecture",
     description:
-      "Automate suitable infrastructure provisioning, environment configuration and operational tasks to reduce repetitive manual processes.",
+      "Implement event-driven serverless workflows and managed compute functions that automatically scale on demand without idle server overhead.",
+  },
+  {
+    number: "07",
+    icon: GitBranch,
+    title: "DevOps Engineering",
+    description:
+      "Unify development and operations through automated environment provisioning, repeatable configurations, and proactive observability.",
+  },
+  {
+    number: "08",
+    icon: Rocket,
+    title: "CI/CD Automation",
+    description:
+      "Establish automated build, testing, and deployment pipelines enabling faster, reliable, and low-risk software releases.",
+  },
+  {
+    number: "09",
+    icon: Network,
+    title: "Containerization & Orchestration",
+    description:
+      "Package services cleanly for portable execution and coordinated multi-service scaling across staging and production clusters.",
+  },
+  {
+    number: "10",
+    icon: Gauge,
+    title: "Cloud Performance & Cost Optimization",
+    description:
+      "Monitor utilization, tune throughput and latency, right-size workloads, and reduce wasted infrastructure spend as demand scales.",
   },
 ];
 
@@ -274,7 +311,7 @@ const relatedSolutions = [
     href: "/solutions/crm-erp-business-systems",
   },
   {
-    title: "Cybersecurity & IT Solutions",
+    title: "Cybersecurity & IT Infrastructure",
     href: "/solutions/cybersecurity-it-solutions",
   },
 ];
@@ -286,19 +323,6 @@ const relatedSolutions = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "OPV AI Realty Tech Private Limited",
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
     {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
@@ -337,6 +361,7 @@ const structuredData = {
           "@type": "Country",
           name: "India",
         },
+        buildFaqSchema(faqs),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -382,15 +407,7 @@ const structuredData = {
 export default function SaaSCloudDevOpsPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* HERO SECTION */}
 
@@ -434,41 +451,32 @@ export default function SaaSCloudDevOpsPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Cloud className="h-4 w-4" />
-                SaaS, Cloud & DevOps Solutions
+                Service 03 · SaaS, Cloud &amp; DevOps
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
-                SaaS Development,
-                <span className="block text-[#075B3B]">
-                  Cloud & DevOps
-                </span>
-                <span className="mt-3 block text-2xl font-bold text-[#526577] sm:text-3xl">
-                  Solutions in Hyderabad
+                SaaS, Cloud &amp; DevOps
+                <span className="mt-3 block text-[#075B3B]">
+                  Build for Today. Scale for Tomorrow.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
-                Build. Deploy. Scale with Confidence.
+                Develop scalable cloud-native applications and subscription-based
+                software platforms with reliable infrastructure and efficient
+                deployment systems.
               </p>
 
               <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                Create a stronger foundation for your
-                digital business with cloud-ready
-                applications, SaaS platforms and
-                modern development workflows.
-              </p>
-
-              <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                OPV AI Realty Tech helps organizations
-                plan cloud infrastructure, software
-                delivery processes and scalable
-                application architectures aligned
-                with business requirements.
+                From multi-tenant SaaS platforms and serverless architectures to
+                cloud migration, CI/CD automation, container orchestration, and
+                cost optimization, OPV AI Realty Tech builds dependable cloud
+                foundations aligned with business growth.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your Cloud Project
@@ -609,21 +617,21 @@ export default function SaaSCloudDevOpsPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
-              Our Technology Services
+              Key Capabilities
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              SaaS Development, Cloud & DevOps Services
+              SaaS, Cloud &amp; DevOps Capabilities
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Explore technology capabilities for
-              developing, deploying and operating
-              modern digital applications.
+              Develop scalable cloud-native applications and subscription-based
+              software platforms with reliable infrastructure and efficient
+              deployment systems.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
@@ -632,8 +640,13 @@ export default function SaaSCloudDevOpsPage() {
                   key={service.title}
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
-                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {service.number}
+                    </span>
                   </div>
 
                   <h3 className="mt-6 text-xl font-extrabold">
@@ -677,7 +690,7 @@ export default function SaaSCloudDevOpsPage() {
             </p>
 
             <Link
-              href="/#contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Infrastructure Needs
@@ -966,19 +979,24 @@ export default function SaaSCloudDevOpsPage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your Cloud Project
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

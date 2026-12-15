@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import { buildFaqSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -26,17 +29,17 @@ import {
 // SEO CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 
 const PAGE_PATH = "/solutions/data-business-intelligence";
 
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const PAGE_TITLE =
-  "Data Analytics & Business Intelligence in Hyderabad | OPV AI";
+  "Data, Analytics & Business Intelligence in Hyderabad | OPV AI Realty Tech";
 
 const PAGE_DESCRIPTION =
-  "Explore data analytics and business intelligence services in Hyderabad. Custom BI dashboards, data integration, automated reporting and AI-assisted insights by OPV AI Realty Tech.";
+  "Convert complex business data into meaningful insights and actionable intelligence — data engineering, BI solutions, predictive analytics, real-time dashboards, forecasting, AI reporting, and data governance.";
 
 export const metadata: Metadata = {
   title: {
@@ -93,40 +96,74 @@ export const metadata: Metadata = {
 
 const services = [
   {
+    number: "01",
     icon: Database,
-    title: "Data Management & Integration",
+    title: "Data Engineering & Integration",
     description:
-      "Organize information from relevant business applications, databases and other sources to create a more connected view of your operations.",
+      "Unify disconnected databases, CRM records, ERP logs, and operational systems through structured integration and transformation pipelines.",
   },
   {
+    number: "02",
     icon: BarChart3,
-    title: "Business Intelligence Dashboards",
+    title: "Business Intelligence Solutions",
     description:
-      "Design custom business intelligence dashboards that present key performance indicators, business metrics and operational information in clear visual formats.",
+      "Implement company-wide business intelligence systems organizing core performance indicators for executives and operational teams.",
   },
   {
-    icon: FileBarChart,
-    title: "Business Reporting Solutions",
-    description:
-      "Create structured reports to help management and teams review sales activity, operational performance, customer information and business results.",
-  },
-  {
+    number: "03",
     icon: LineChart,
-    title: "Data Analytics Services",
+    title: "Advanced Data Analytics",
     description:
-      "Explore historical and current business data to identify patterns, trends, performance changes and opportunities for further analysis.",
+      "Examine historical and live operational trends to reveal performance drivers, bottlenecks, and new strategic opportunities.",
   },
   {
+    number: "04",
+    icon: Search,
+    title: "Predictive & Prescriptive Analytics",
+    description:
+      "Leverage statistical and predictive modeling to anticipate business outcomes and guide data-backed planning decisions.",
+  },
+  {
+    number: "05",
+    icon: Gauge,
+    title: "Real-Time Business Dashboards",
+    description:
+      "Interactive live executive and team dashboards monitoring revenue, operations, conversions, and daily performance metrics.",
+  },
+  {
+    number: "06",
+    icon: PieChart,
+    title: "Data Visualization",
+    description:
+      "Present complex multi-dimensional metrics through clear, intuitive visual charts, trend views, and comparative scorecards.",
+  },
+  {
+    number: "07",
+    icon: Users,
+    title: "Customer Behaviour Analytics",
+    description:
+      "Analyze customer journeys, retention cohorts, channel interactions, and engagement signals across touchpoints.",
+  },
+  {
+    number: "08",
+    icon: FileBarChart,
+    title: "Sales & Revenue Forecasting",
+    description:
+      "Track pipeline velocity, seasonality, deal stages, and revenue projections to improve commercial planning.",
+  },
+  {
+    number: "09",
     icon: BrainCircuit,
-    title: "AI-Powered Data Insights",
+    title: "AI-Powered Reporting",
     description:
-      "Explore AI-assisted approaches for querying business information, summarizing datasets and supporting analytical workflows.",
+      "Automate management summaries, anomaly alerts, and natural-language reporting workflows powered by intelligent AI.",
   },
   {
+    number: "10",
     icon: Workflow,
-    title: "Reporting Automation",
+    title: "Data Governance & Quality Management",
     description:
-      "Reduce repetitive reporting tasks through suitable data workflows, scheduled reporting processes and business system integrations.",
+      "Establish reliable metric definitions, validation checks, audit readiness, and access discipline across data assets.",
   },
 ];
 
@@ -322,19 +359,6 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "OPV AI Realty Tech Private Limited",
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
-    {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
       url: PAGE_URL,
@@ -371,6 +395,7 @@ const structuredData = {
           "@type": "Country",
           name: "India",
         },
+        buildFaqSchema(faqs),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -416,15 +441,7 @@ const structuredData = {
 export default function DataBusinessIntelligencePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* HERO SECTION */}
 
@@ -468,36 +485,31 @@ export default function DataBusinessIntelligencePage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <BarChart3 className="h-4 w-4" />
-                Data & Business Intelligence
+                Service 05 · Data, Analytics &amp; Business Intelligence
               </div>
 
               <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
-                Data Analytics &
-                <span className="block text-[#075B3B]">
-                  Business Intelligence
-                </span>
-                <span className="mt-2 block text-2xl font-bold text-[#526577] sm:text-3xl">
-                  Solutions in Hyderabad
+                Data, Analytics &amp; Business Intelligence
+                <span className="mt-3 block text-[#075B3B]">
+                  Transform Data Into Business Advantage.
                 </span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
-                Transform scattered business information
-                into connected dashboards, meaningful
-                reports and actionable insights.
+                Convert complex business data into meaningful insights,
+                actionable intelligence and informed strategic decisions.
               </p>
 
               <p className="mt-4 max-w-xl leading-8 text-[#526577]">
-                OPV AI Realty Tech helps organizations
-                explore data integration, business
-                intelligence dashboards, analytics
-                and reporting automation solutions
-                aligned with their operational needs.
+                From data engineering and predictive analytics to real-time
+                business dashboards, customer behaviour insights, revenue
+                forecasting, AI-powered reporting, and data governance, OPV AI
+                Realty Tech turns enterprise data into measurable clarity.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
                 >
                   Discuss Your Data Project
@@ -559,7 +571,7 @@ export default function DataBusinessIntelligencePage() {
                     {[35, 55, 42, 75, 60, 88, 70, 100].map(
                       (height, index) => (
                         <div
-                          key={index}
+                          key={`bar-${height}-${index}`}
                           className="flex-1 rounded-t-sm bg-[#075B3B]/75"
                           style={{ height: `${height}%` }}
                         />
@@ -690,21 +702,20 @@ export default function DataBusinessIntelligencePage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
-              Our Capabilities
+              Key Capabilities
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Data Analytics & Business Intelligence Services
+              Data, Analytics &amp; Business Intelligence Capabilities
             </h2>
 
             <p className="mt-5 leading-8 text-[#526577]">
-              Explore practical ways to organize,
-              analyze and present your organization's
-              business information.
+              Convert complex business data into meaningful insights,
+              actionable intelligence and informed strategic decisions.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
@@ -713,8 +724,13 @@ export default function DataBusinessIntelligencePage() {
                   key={service.title}
                   className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
-                  <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
+                      {service.number}
+                    </span>
                   </div>
 
                   <h3 className="mt-6 text-xl font-extrabold">
@@ -800,7 +816,7 @@ export default function DataBusinessIntelligencePage() {
             </p>
 
             <Link
-              href="/#contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Analytics Requirements
@@ -1086,19 +1102,24 @@ export default function DataBusinessIntelligencePage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
             >
               Discuss Your Data Project
               <ArrowRight className="h-4 w-4" />
             </Link>
 
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="dark-surface"
+            />
+
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

@@ -1,6 +1,9 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
+import JsonLd from "@/app/components/shared/JsonLd";
+import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -18,7 +21,7 @@ import {
 // SEO METADATA
 // ==========================================
 
-const siteUrl = "https://www.opvairealtytech.com";
+const siteUrl = SITE_CONFIG.url;
 
 export const metadata: Metadata = {
   title: {
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
       "Projects & Technology Initiatives | OPV AI Realty Tech",
   },
   description:
-    "Explore OPV AI Realty Tech projects and technology initiatives, including Open Plots & Villas, AARNA GrowthOS, custom software development, AI-powered platforms and digital business solutions.",
+    "Explore OPV AI Realty Tech projects and technology initiatives, including the OPV mobile app, Open Plots & Villas, AARNA GrowthOS, custom software development and digital business solutions.",
   alternates: {
     canonical: "/case-studies",
   },
@@ -60,11 +63,11 @@ const projects = [
       "Real Estate Technology",
       "AI Integration",
     ],
-    technologies: [
-      "Next.js",
-      "React",
-      "Tailwind CSS",
-      "Supabase",
+    capabilities: [
+      "Property Discovery Portals",
+      "Search & Map Filtering",
+      "Buyer & Seller Enquiries",
+      "AI-Assisted Real Estate UX",
     ],
     href: "https://www.openplotsandvillas.com",
     icon: Building2,
@@ -86,11 +89,11 @@ const projects = [
       "Web Applications",
       "UI/UX",
     ],
-    technologies: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
+    capabilities: [
+      "Responsive User Interfaces",
+      "Role-Based Customer Portals",
+      "Workflow & Process Design",
+      "System & API Connectivity",
     ],
     href: "/contact",
     icon: Code2,
@@ -99,7 +102,7 @@ const projects = [
   {
     number: "03",
     category: "SaaS & Business Systems",
-    status: "Product Initiative",
+    status: "Live Platform",
     title: "AARNA GrowthOS",
     description:
       "A business growth and management platform initiative focused on connecting workflows, business insights and operational processes.",
@@ -112,14 +115,66 @@ const projects = [
       "Business Systems",
       "Product Strategy",
     ],
-    technologies: [
-      "Web Applications",
+    capabilities: [
+      "Sales & Lead Management",
       "Business Workflows",
-      "Database Systems",
-      "Cloud Technology",
+      "Performance Reporting",
+      "Connected Operations",
     ],
-    href: "/contact",
+    href: "https://www.aarnainfradevelopers.in/",
     icon: Layers3,
+    featured: false,
+  },
+  {
+    number: "04",
+    category: "Real Estate Website & Property Discovery",
+    status: "Live Platform",
+    title: "Aarna Infra Developers",
+    description:
+      "A property website helping buyers explore open plots, farm lands, villas and apartments around Hyderabad, review location information and contact the property team.",
+    challenge:
+      "Property buyers need a clear online way to explore different property types, compare locations and request information from the real estate team.",
+    solution:
+      "A responsive property discovery experience presenting property categories, location guides and direct enquiry paths in one website.",
+    services: [
+      "Website Development",
+      "Real Estate Technology",
+      "Responsive Web Experience",
+    ],
+    capabilities: [
+      "Property Categories & Listings",
+      "Location-Based Discovery",
+      "Property Information & Enquiries",
+      "Responsive Browsing",
+    ],
+    href: "https://www.aarnainfradevelopers.com/",
+    icon: Building2,
+    featured: false,
+  },
+  {
+    number: "05",
+    category: "Mobile App & Real Estate Technology",
+    status: "Live Android App",
+    title: "OPV Mobile App",
+    description:
+      "An Android real estate app for discovering residential and commercial plots, villas, apartments and agricultural land, with location search, property details and direct enquiries.",
+    challenge:
+      "Property seekers need a convenient way to explore different property types, compare listings and contact property owners from a mobile device.",
+    solution:
+      "The OPV app brings property discovery to Android with location-based search, listing photos and details, saved favourites and owner contact options.",
+    services: [
+      "Android App Development",
+      "Real Estate Technology",
+      "Property Discovery",
+    ],
+    capabilities: [
+      "Search Properties by Location",
+      "Residential & Commercial Listings",
+      "Property Photos & Details",
+      "Saved Favourites & Owner Contact",
+    ],
+    href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+    icon: Smartphone,
     featured: false,
   },
 ];
@@ -207,26 +262,41 @@ const faqs = [
 
 const caseStudySchema = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${siteUrl}/case-studies/#webpage`,
-  name: "Projects & Technology Initiatives | OPV AI Realty Tech",
-  url: `${siteUrl}/case-studies`,
-  description:
-    "Digital platforms, technology initiatives and custom development capabilities of OPV AI Realty Tech Private Limited.",
-  publisher: {
-    "@id": `${siteUrl}/#organization`,
-  },
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: projects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: project.title,
-      url: project.href.startsWith("http")
-        ? project.href
-        : `${siteUrl}/case-studies#projects`,
-    })),
-  },
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${siteUrl}/case-studies/#webpage`,
+      name: "Projects & Technology Initiatives | OPV AI Realty Tech",
+      url: `${siteUrl}/case-studies`,
+      description:
+        "Digital platforms, technology initiatives and custom development capabilities of OPV AI Realty Tech Private Limited.",
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      breadcrumb: {
+        "@id": `${siteUrl}/case-studies#breadcrumb`,
+      },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: project.title,
+          url: project.href.startsWith("http")
+            ? project.href
+            : `${siteUrl}/case-studies#projects`,
+        })),
+      },
+    },
+    buildBreadcrumbSchema(
+      [
+        { name: "Home", item: "/" },
+        { name: "Case Studies", item: "/case-studies" },
+      ],
+      `${siteUrl}/case-studies#breadcrumb`
+    ),
+    buildFaqSchema(faqs),
+  ],
 };
 
 // ==========================================
@@ -237,22 +307,26 @@ export default function CaseStudiesPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(caseStudySchema).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+      <JsonLd data={caseStudySchema} />
 
       {/* ======================================
           01 — HERO
       ====================================== */}
 
       <section className="relative overflow-hidden border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 sm:pb-24 lg:pt-28">
+        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-14 sm:px-10 sm:pb-24 lg:pt-20">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-7 flex flex-wrap gap-2 text-xs text-[#647586]"
+          >
+            <Link href="/" className="hover:text-[#075B3B]">
+              Home
+            </Link>
+            <span>/</span>
+            <span aria-current="page" className="font-semibold text-[#075B3B]">
+              Case Studies
+            </span>
+          </nav>
 
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
             <Sparkles className="h-4 w-4" />
@@ -481,16 +555,16 @@ export default function CaseStudiesPage() {
 
                     <div className="mt-7">
                       <p className="text-xs font-extrabold uppercase tracking-wider text-[#263C50]">
-                        Technologies &amp; Capabilities
+                        Core Capabilities
                       </p>
 
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
+                        {project.capabilities.map((capability) => (
                           <span
-                            key={tech}
+                            key={capability}
                             className="rounded-full border border-[#E5E9E3] bg-[#F8F6F0] px-3 py-2 text-[11px] font-semibold text-[#526577]"
                           >
-                            {tech}
+                            {capability}
                           </span>
                         ))}
                       </div>
@@ -633,7 +707,7 @@ export default function CaseStudiesPage() {
                 key={faq.q}
                 className="group rounded-xl border border-[#E5E9E3] bg-white p-5"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#263C50]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#263C50] [&::-webkit-details-marker]:hidden">
                   {faq.q}
 
                   <span
@@ -677,13 +751,20 @@ export default function CaseStudiesPage() {
             that support your business goals.
           </p>
 
-          <Link
-            href="/contact"
-            className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
-          >
-            Discuss Your Project
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+            >
+              Discuss Your Project
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+
+            <CalendlyButton
+              label="Book 30-Min Call"
+              variant="card-outline"
+            />
+          </div>
         </div>
       </section>
     </main>

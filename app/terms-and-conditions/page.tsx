@@ -1,6 +1,7 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
+import JsonLd from "@/app/components/shared/JsonLd";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,9 +21,8 @@ import {
 // CONFIGURATION
 // ==========================================
 
-const SITE_URL = "https://www.opvairealtytech.com";
+const SITE_URL = SITE_CONFIG.url;
 const PAGE_URL = `${SITE_URL}/terms-and-conditions`;
-const COMPANY = "OPV AI Realty Tech Private Limited";
 const LAST_UPDATED = "November 6, 2026";
 
 export const metadata: Metadata = {
@@ -207,19 +207,6 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: COMPANY,
-      url: SITE_URL,
-      telephone: "+91-9963513939",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    },
-    {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
       name: "Terms and Conditions",
@@ -262,16 +249,8 @@ const structuredData = {
 
 export default function TermsAndConditionsPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-[#263C50]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
+    <main className="min-h-screen overflow-x-clip bg-white text-[#263C50]">
+      <JsonLd data={structuredData} />
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
@@ -465,7 +444,7 @@ export default function TermsAndConditionsPage() {
                     <div className="space-y-4 sm:pl-[60px]">
                       {section.paragraphs.map((paragraph, index) => (
                         <p
-                          key={index}
+                          key={`${section.id}-p-${index}`}
                           className="text-sm leading-8 text-[#526577] sm:text-[15px]"
                         >
                           {paragraph}
@@ -504,10 +483,10 @@ export default function TermsAndConditionsPage() {
                               <Phone className="h-5 w-5 shrink-0 text-[#075B3B]" />
 
                               <a
-                                href="tel:+919963513939"
+                                href={SITE_CONFIG.phoneHref}
                                 className="text-sm font-semibold hover:text-[#075B3B]"
                               >
-                                +91 99635 13939
+                                {SITE_CONFIG.displayPhone}
                               </a>
                             </div>
 
@@ -671,11 +650,11 @@ export default function TermsAndConditionsPage() {
             </Link>
 
             <a
-              href="tel:+919963513939"
+              href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              +91 99635 13939
+              {SITE_CONFIG.displayPhone}
             </a>
           </div>
 

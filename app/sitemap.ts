@@ -1,63 +1,92 @@
-
 import type { MetadataRoute } from "next";
+import { SITE_CONFIG } from "@/lib/site";
+import { insights } from "@/lib/content/articles";
+import { blogArticles, blogCategories } from "@/lib/content/blog";
 
-const BASE_URL = "https://www.opvairealtytech.com";
-
-const solutionPages = [
-  "/solutions/ai-intelligent-automation",
-  "/solutions/software-engineering",
-  "/solutions/saas-cloud-devops",
-  "/solutions/crm-erp-business-systems",
-  "/solutions/data-business-intelligence",
-  "/solutions/web-mobile-experiences",
-  "/solutions/cybersecurity-it-solutions",
-  "/solutions/digital-growth-marketing",
-];
-
-const industryPages = [
-  "/industries/real-estate",
-  "/industries/retail-ecommerce",
-  "/industries/healthcare",
-  "/industries/education",
-  "/industries/manufacturing",
-  "/industries/logistics",
-  "/industries/startups-smes",
-  "/industries/enterprise-corporate",
-];
-
-const mainPages = [
+const routes = [
   "",
   "/about",
   "/approach",
-  "/insights",
   "/contact",
+  "/products",
+  "/case-studies",
+  "/blog",
+  "/insights",
+  "/services/seo-services",
+  "/industries",
+  "/industries/banking-finance",
+  "/industries/education",
+  "/industries/enterprise-corporate",
+  "/industries/healthcare",
+  "/industries/it-technology",
+  "/industries/logistics",
+  "/industries/manufacturing",
+  "/industries/real-estate",
+  "/industries/retail-ecommerce",
+  "/industries/travel-tourism",
+  "/solutions",
+  "/solutions/ai-intelligent-automation",
+  "/solutions/crm-erp-business-systems",
+  "/solutions/cybersecurity-it-solutions",
+  "/solutions/data-business-intelligence",
+  "/solutions/digital-growth-marketing",
+  "/solutions/exclusive-branding",
+  "/solutions/opv-connect",
+  "/solutions/saas-cloud-devops",
+  "/solutions/software-engineering",
+  "/solutions/web-mobile-experiences",
+  "/privacy-policy",
+  "/terms-and-conditions",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const currentDate = new Date();
 
-  const pages = [
-    ...mainPages.map((path) => ({
-      url: `${BASE_URL}${path}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: path === "" ? 1 : 0.8,
-    })),
+  const staticPages = routes.map((route) => ({
+    url: `${SITE_CONFIG.url}${route}`,
+    lastModified: currentDate,
+    changeFrequency:
+      route === "" || route === "/blog" || route === "/insights"
+        ? ("weekly" as const)
+        : route === "/contact" || route === "/about"
+          ? ("monthly" as const)
+          : ("monthly" as const),
+    priority:
+      route === ""
+        ? 1.0
+        : route === "/solutions" ||
+            route === "/products" ||
+            route === "/industries" ||
+            route === "/services/seo-services" ||
+            route === "/case-studies"
+          ? 0.9
+          : route.startsWith("/solutions/") || route.startsWith("/industries/")
+            ? 0.8
+            : route === "/contact" || route === "/about"
+              ? 0.7
+              : 0.5,
+  }));
 
-    ...solutionPages.map((path) => ({
-      url: `${BASE_URL}${path}`,
-      lastModified: now,
+  const dynamicPages = [
+    ...insights.map((article) => ({
+      url: `${SITE_CONFIG.url}/insights/${article.slug}`,
+      lastModified: currentDate,
       changeFrequency: "monthly" as const,
-      priority: 0.75,
+      priority: 0.7,
     })),
-
-    ...industryPages.map((path) => ({
-      url: `${BASE_URL}${path}`,
-      lastModified: now,
+    ...blogCategories.map((category) => ({
+      url: `${SITE_CONFIG.url}/blog/category/${category.slug}`,
+      lastModified: currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    ...blogArticles.map((article) => ({
+      url: `${SITE_CONFIG.url}/blog/${article.slug}`,
+      lastModified: currentDate,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
   ];
 
-  return pages;
+  return [...staticPages, ...dynamicPages];
 }

@@ -1,0 +1,62 @@
+# OPV AI Realty Tech Private Limited
+
+> End-to-end AI, Software Engineering, Omnichannel CPaaS, Branding & Business Growth Technology Partner headquartered in Madhapur, Hyderabad, India. Build Smarter. Automate Better. Grow Faster.
+
+OPV AI Realty Tech Private Limited empowers businesses across India and globally with Artificial Intelligence, Intelligent Automation, Custom Software & Product Engineering, SaaS & Cloud DevOps, CRM/ERP Systems, Data Analytics & BI, Web & Mobile Development, Cybersecurity & IT Infrastructure, Digital Marketing (SEO, AEO & GEO), OPV Connect (Multi-Tenant CPaaS), and Personal & Corporate Brand Strategy.
+
+## Core Products & Platforms
+
+- [Open Plots & Villas](https://www.openplotsandvillas.com): AI-powered real estate discovery platform connecting property buyers, sellers, tenants, promoters, agents, builders, and developers across India.
+- [AARNA GrowthOS](https://www.aarnainfradevelopers.in/): Real estate CRM, operations management, workflow automation, and business growth platform.
+- [OPV AI Solutions](https://www.opvairealtytech.com/solutions/ai-intelligent-automation): Custom autonomous AI agents, conversational website/WhatsApp chatbots, AI voice calling agents, and LLM/RAG workflow systems.
+- [OPV Connect — CPaaS](https://www.opvairealtytech.com/solutions/opv-connect): AI-powered multi-tenant omnichannel CPaaS platform uniting WhatsApp Business API, bulk & transactional SMS, Smart OTP fallback, Voice IVR, Email APIs, DLT onboarding, and webhooks.
+
+## 10 Core Solution Verticals
+
+- [AI & Intelligent Automation](https://www.opvairealtytech.com/solutions/ai-intelligent-automation): Generative AI, autonomous AI agents, chatbots, AI voice calling, RAG systems, and process automation.
+- [CRM, ERP & Business Systems](https://www.opvairealtytech.com/solutions/crm-erp-business-systems): Custom CRM, ERP, sales pipelines, channel partner portals, HRMS, inventory, and operations systems.
+- [Cybersecurity & IT Infrastructure](https://www.opvairealtytech.com/solutions/cybersecurity-it-solutions): Application & API security, cloud security, vulnerability assessments, IAM, backups, and managed IT consulting.
+- [Data, Analytics & Business Intelligence](https://www.opvairealtytech.com/solutions/data-business-intelligence): Data integration, executive dashboards, predictive analytics, revenue forecasting, and BI reporting.
+- [Digital Marketing & Revenue Growth](https://www.opvairealtytech.com/solutions/digital-growth-marketing): SEO, AEO (Answer Engine Optimization), GEO (Generative Engine Optimization), Google Ads, Meta Ads, and funnel conversion optimization.
+- [OPV Connect — Communication & Authentication (CPaaS)](https://www.opvairealtytech.com/solutions/opv-connect): Multi-tenant WhatsApp API, bulk SMS, Smart OTP fallback, voice IVR, email APIs, and delivery analytics.
+- [Personal & Corporate Brand Strategy](https://www.opvairealtytech.com/solutions/exclusive-branding): Executive branding, personal branding, corporate visual identity, thought leadership, PR, reputation intelligence, and employer branding.
+- [SaaS, Cloud & DevOps](https://www.opvairealtytech.com/solutions/saas-cloud-devops): Multi-tenant SaaS platforms, cloud architecture, cloud migration, CI/CD, and infrastructure optimization.
+- [Software & Product Engineering](https://www.opvairealtytech.com/solutions/software-engineering): Custom enterprise software, digital products, startup MVPs, APIs, modernization, and QA.
+- [Web & Mobile Development](https://www.opvairealtytech.com/solutions/web-mobile-experiences): Corporate websites, e-commerce, dynamic web apps, PWAs, Android & iOS apps, and UI/UX design.
+
+## Industries Served (10 Sectors)
+
+- [Banking & Financial Services](https://www.opvairealtytech.com/industries/banking-finance)
+- [Education & EdTech](https://www.opvairealtytech.com/industries/education)
+- [Enterprise & Corporate](https://www.opvairealtytech.com/industries/enterprise-corporate)
+- [Healthcare & Wellness](https://www.opvairealtytech.com/industries/healthcare)
+- [Hospitality, Travel & Tourism](https://www.opvairealtytech.com/industries/travel-tourism)
+- [IT & Technology](https://www.opvairealtytech.com/industries/it-technology)
+- [Logistics & Supply Chain](https://www.opvairealtytech.com/industries/logistics)
+- [Manufacturing & Industrial](https://www.opvairealtytech.com/industries/manufacturing)
+- [Real Estate & Infrastructure](https://www.opvairealtytech.com/industries/real-estate)
+- [Retail & E-commerce](https://www.opvairealtytech.com/industries/retail-ecommerce)
+
+## Knowledge Hub & Case Studies
+
+- [Products Overview](https://www.opvairealtytech.com/products)
+- [Case Studies](https://www.opvairealtytech.com/case-studies)
+- [SEO Services](https://www.opvairealtytech.com/services/seo-services)
+- [Our 8-Stage Approach](https://www.opvairealtytech.com/approach)
+- [Technology Insights](https://www.opvairealtytech.com/insights)
+- [Blog & Articles](https://www.opvairealtytech.com/blog)
+- [About OPV AI Realty Tech](https://www.opvairealtytech.com/about)
+- [Contact Us](https://www.opvairealtytech.com/contact)
+
+## Extended Documentation
+
+- [Full Company & Capability Reference (llms-full.txt)](https://www.opvairealtytech.com/llms-full.txt)
+
+## Official Contact Details
+
+- Legal Name: OPV AI Realty Tech Private Limited
+- Website: https://www.opvairealtytech.com
+- Email: info@opvairealtytech.com
+- Phone: +91 99635 13939, 040-4563-5052
+- Consultation Booking (Calendly): https://calendly.com/opvairealtytech/30min (Mon – Sat, 9:00 AM – 9:00 PM IST, 30-minute sessions)
+- Office: #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur, Hyderabad, Telangana 500081, India
