@@ -75,32 +75,6 @@ const projects = [
   },
   {
     number: "02",
-    category: "Business & Digital Solutions",
-    status: "Custom Solutions",
-    title: "Custom Digital Platforms",
-    description:
-      "Business-focused websites, applications and digital platforms designed around different operational requirements and customer experiences.",
-    challenge:
-      "Organizations need flexible digital platforms that support their business processes, customer engagement and evolving requirements.",
-    solution:
-      "Our custom development approach combines responsive interfaces, software engineering and integration planning to create suitable digital solutions.",
-    services: [
-      "Frontend Engineering",
-      "Web Applications",
-      "UI/UX",
-    ],
-    capabilities: [
-      "Responsive User Interfaces",
-      "Role-Based Customer Portals",
-      "Workflow & Process Design",
-      "System & API Connectivity",
-    ],
-    href: "/contact",
-    icon: Code2,
-    featured: false,
-  },
-  {
-    number: "03",
     category: "SaaS & Business Systems",
     status: "Live Platform",
     title: "AARNA GrowthOS",
@@ -123,6 +97,32 @@ const projects = [
     ],
     href: "https://www.aarnainfradevelopers.in/",
     icon: Layers3,
+    featured: false,
+  },
+  {
+    number: "03",
+    category: "Mobile App & Real Estate Technology",
+    status: "Live Android App",
+    title: "OPV Mobile App",
+    description:
+      "An Android real estate app for discovering residential and commercial plots, villas, apartments and agricultural land, with location search, property details and direct enquiries.",
+    challenge:
+      "Property seekers need a convenient way to explore different property types, compare listings and contact property owners from a mobile device.",
+    solution:
+      "The OPV app brings property discovery to Android with location-based search, listing photos and details, saved favourites and owner contact options.",
+    services: [
+      "Android App Development",
+      "Real Estate Technology",
+      "Property Discovery",
+    ],
+    capabilities: [
+      "Search Properties by Location",
+      "Residential & Commercial Listings",
+      "Property Photos & Details",
+      "Saved Favourites & Owner Contact",
+    ],
+    href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+    icon: Smartphone,
     featured: false,
   },
   {
@@ -153,28 +153,28 @@ const projects = [
   },
   {
     number: "05",
-    category: "Mobile App & Real Estate Technology",
-    status: "Live Android App",
-    title: "OPV Mobile App",
+    category: "Business & Digital Solutions",
+    status: "Custom Solutions",
+    title: "Custom Digital Platforms",
     description:
-      "An Android real estate app for discovering residential and commercial plots, villas, apartments and agricultural land, with location search, property details and direct enquiries.",
+      "Business-focused websites, applications and digital platforms designed around different operational requirements and customer experiences.",
     challenge:
-      "Property seekers need a convenient way to explore different property types, compare listings and contact property owners from a mobile device.",
+      "Organizations need flexible digital platforms that support their business processes, customer engagement and evolving requirements.",
     solution:
-      "The OPV app brings property discovery to Android with location-based search, listing photos and details, saved favourites and owner contact options.",
+      "Our custom development approach combines responsive interfaces, software engineering and integration planning to create suitable digital solutions.",
     services: [
-      "Android App Development",
-      "Real Estate Technology",
-      "Property Discovery",
+      "Frontend Engineering",
+      "Web Applications",
+      "UI/UX",
     ],
     capabilities: [
-      "Search Properties by Location",
-      "Residential & Commercial Listings",
-      "Property Photos & Details",
-      "Saved Favourites & Owner Contact",
+      "Responsive User Interfaces",
+      "Role-Based Customer Portals",
+      "Workflow & Process Design",
+      "System & API Connectivity",
     ],
-    href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
-    icon: Smartphone,
+    href: "/contact",
+    icon: Code2,
     featured: false,
   },
 ];
