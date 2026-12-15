@@ -10,6 +10,7 @@ const routes = [
   "/contact",
   "/products",
   "/case-studies",
+  "/valued-clients",
   "/blog",
   "/insights",
   "/services/seo-services",

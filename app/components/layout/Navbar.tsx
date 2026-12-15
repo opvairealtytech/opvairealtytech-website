@@ -106,7 +106,7 @@ const ourWorkLinks = [
   {
     title: "Our Valued Clients",
     description: "Businesses who trust OPV AI Realty Tech",
-    href: "/#valued-clients",
+    href: "/valued-clients",
   },
   {
     title: "Client Success Stories",
