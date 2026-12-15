@@ -401,7 +401,7 @@ export default function ContactSection() {
                 }`}
               >
                 <Calendar className="h-4 w-4 shrink-0" />
-                <span>Book Call (Calendly)</span>
+                <span>Book A Call (Calendly)</span>
               </button>
             </div>
 
