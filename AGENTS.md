@@ -63,4 +63,40 @@ Required env variables in `.env.local`:
 - Clients: `lib/content/clients.ts`
 - Blog: `lib/content/blog.ts`
 - Articles: `lib/content/articles.ts`
-- AI Assistant knowledge: `lib/content/ai-assistant.ts`
+- AI Assistant knowledge: `lib/ai/dynamic-knowledge.ts` (auto-updating)
+
+## AI Assistant Auto-Training
+The AI assistant now uses a dynamic knowledge base that automatically learns from website content:
+
+### How It Works
+1. The knowledge base is generated from:
+   - Solutions (from navigation.ts)
+   - Industries (from navigation.ts)
+   - Products (from navigation.ts)
+   - Clients (from clients.ts)
+   - Blog articles (from blog.ts)
+   - Insights (from articles.ts)
+
+2. When you add new content, the AI automatically learns it
+
+### After Adding New Content
+After updating any content files, call the refresh endpoint:
+```bash
+curl -X POST https://your-domain.com/api/refresh-ai-knowledge
+```
+
+Or manually in code:
+```typescript
+import { refreshKnowledgeBase } from "@/lib/ai/dynamic-knowledge";
+refreshKnowledgeBase();
+```
+
+### Files to Update for AI Training
+- Add new solution: Update `lib/content/navigation.ts` CORE_SOLUTIONS
+- Add new industry: Update `lib/content/navigation.ts` CORE_INDUSTRIES
+- Add new product: Update `lib/content/navigation.ts` CORE_PRODUCTS
+- Add new client: Update `lib/content/clients.ts` CLIENT_PARTNERS
+- Add new blog: Update `lib/content/blog.ts` blogArticles
+- Add new insight: Update `lib/content/articles.ts` insights
+
+The AI will automatically include new content in its responses after refresh.

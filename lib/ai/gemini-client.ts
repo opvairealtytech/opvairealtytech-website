@@ -1,12 +1,90 @@
 /**
- * Google Gemini AI Client - Intelligence Upgraded  
+ * Google Gemini AI Client - Intelligence Upgraded
  * Uses @google/generative-ai package with custom model fallback
+ * Dynamic knowledge base integration for auto-learning
  */
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { getKnowledgeBase } from "./dynamic-knowledge";
+import {
+  CORE_INDUSTRIES,
+  CORE_PRODUCTS,
+  CORE_SOLUTIONS,
+} from "@/lib/content/navigation";
+import { SITE_CONFIG } from "@/lib/site";
 
 // Initialize Gemini client
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY!);
+
+/**
+ * Generate dynamic company context from knowledge base
+ * This ensures AI always has the latest website content
+ */
+function generateDynamicContext(): string {
+  const knowledgeBase = getKnowledgeBase();
+
+  // Extract solutions from knowledge base
+  const solutions = knowledgeBase
+    .filter((entry) => entry.badge === "Solution")
+    .map((entry) => `- ${entry.title}: ${entry.summary.substring(0, 100)}...`)
+    .join("\n");
+
+  // Extract industries from knowledge base
+  const industries = knowledgeBase
+    .filter((entry) => entry.badge === "Industry")
+    .map((entry) => entry.title)
+    .join(", ");
+
+  // Extract products from knowledge base
+  const products = knowledgeBase
+    .filter((entry) => entry.badge === "Product")
+    .map((entry) => entry.title)
+    .join(", ");
+
+  // Extract recent blog articles
+  const recentBlogs = knowledgeBase
+    .filter((entry) => entry.badge === "Blog")
+    .slice(0, 5)
+    .map((entry) => `- ${entry.title}`)
+    .join("\n");
+
+  // Extract recent insights
+  const recentInsights = knowledgeBase
+    .filter((entry) => entry.badge === "Insight")
+    .slice(0, 5)
+    .map((entry) => entry.title)
+    .join(", ");
+
+  return `
+## DYNAMIC WEBSITE CONTENT (Auto-Updated)
+
+**Company:** ${SITE_CONFIG.legalName}
+**Tagline:** ${SITE_CONFIG.tagline}
+**Website:** ${SITE_CONFIG.url}
+
+**Contact:**
+- Phone: ${SITE_CONFIG.displayPhones}
+- Email: ${SITE_CONFIG.email}
+- Location: ${SITE_CONFIG.location}
+
+**Solutions (${CORE_SOLUTIONS.length}):**
+${solutions}
+
+**Industries Served (${CORE_INDUSTRIES.length}):**
+${industries}
+
+**Products (${CORE_PRODUCTS.length}):**
+${products}
+
+**Recent Blog Articles:**
+${recentBlogs}
+
+**Recent Insights:**
+${recentInsights}
+
+**Total Knowledge Base Entries:** ${knowledgeBase.length}
+`;
+}
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -504,6 +582,8 @@ Would you like to explore any specific solution?
 5. Official company contact information
 
 DO NOT use general AI knowledge to answer unrelated business or real-estate questions. General knowledge may ONLY be used to explain a concept when directly relevant to an OPV service.
+
+${generateDynamicContext()}
 
 Ready to assist intelligently within strict business scope! 🚀`;
 
