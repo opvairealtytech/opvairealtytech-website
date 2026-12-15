@@ -63,7 +63,7 @@ Required env variables in `.env.local`:
 - Clients: `lib/content/clients.ts`
 - Blog: `lib/content/blog.ts`
 - Articles: `lib/content/articles.ts`
-- AI Assistant knowledge: `lib/ai/dynamic-knowledge.ts` (auto-updating)
+- AI Assistant knowledge: `lib/ai/dynamic-knowledge.ts` (auto-updating from all content files)
 
 ## AI Assistant Auto-Training
 The AI assistant now uses a dynamic knowledge base that automatically learns from website content:
