@@ -49,10 +49,10 @@ const reviews = [
     id: 4,
     author: "Mukunda Naidu G",
     rating: 5,
-    date: "2026-12-11",
-    dateDisplay: "11/12/2026",
+    date: "2026-12-12",
+    dateDisplay: "3 days ago",
     platform: "Google Business",
-    text: "Technically great scope for this company as realty ai enabled platform wonderful services",
+    text: "Technically great scope for this company as realty ai enabled platform wonderful services I am using this product excellent communication and network for my business everyone buyer/seller can unlock the benefits",
     helpful: null,
   },
   {
