@@ -123,6 +123,11 @@ const ourWorkLinks = [
     description: "Client feedback and experiences",
     href: "/#reviews",
   },
+  {
+    title: "OPV Edge Overview",
+    description: "View all our work and success stories",
+    href: "/opv-edge",
+  },
 ];
 
 // ==========================================
