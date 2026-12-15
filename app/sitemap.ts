@@ -11,7 +11,6 @@ const routes = [
   "/products",
   "/case-studies",
   "/valued-clients",
-  "/opv-edge",
   "/blog",
   "/insights",
   "/services/seo-services",
