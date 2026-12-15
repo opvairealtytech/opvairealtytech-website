@@ -51,6 +51,9 @@ Required env variables in `.env.local`:
 - `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` - For contact forms
 - `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` - For contact forms
 
+## Repository
+- GitHub: https://github.com/opvairealtytech/opvairealtytech-website
+
 ## Key Components
 - Navbar: `app/components/layout/Navbar.tsx`
 - Footer: `app/components/layout/Footer.tsx`

@@ -37,7 +37,7 @@ The official website for OPV AI Realty Tech Private Limited - a Hyderabad-based 
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/residentialplotsandvillas-hub/opv-ai-realty-tech.git
+git clone https://github.com/opvairealtytech/opvairealtytech-website.git
 cd opv-ai-realty-tech
 ```
 
