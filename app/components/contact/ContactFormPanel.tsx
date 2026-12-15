@@ -289,14 +289,13 @@ export default function ContactFormPanel({
           <div className={`grid ${compact ? "gap-2" : "gap-5"} sm:grid-cols-2`}>
             <div>
               <label htmlFor={`${idPrefix}-phone`} className={fieldLabelClass}>
-                Phone Number *
+                Phone Number
               </label>
 
               <input
                 suppressHydrationWarning
                 id={`${idPrefix}-phone`}
                 type="tel"
-                required
                 maxLength={25}
                 autoComplete="tel"
                 value={form.phone}
@@ -359,7 +358,7 @@ export default function ContactFormPanel({
               suppressHydrationWarning
               id={`${idPrefix}-message`}
               required
-              minLength={10}
+              minLength={5}
               maxLength={5000}
               rows={compact ? 3 : 6}
               value={form.message}

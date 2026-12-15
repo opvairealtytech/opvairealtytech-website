@@ -30,14 +30,23 @@ export function validateContactInput(fields: {
   service: string;
   message: string;
 }): string | null {
-  if (
-    fields.name.trim().length < 2 ||
-    !fields.email.trim() ||
-    !fields.phone.trim() ||
-    !fields.service ||
-    fields.message.trim().length < 10
-  ) {
-    return "Please complete all required fields and provide at least 10 characters in your project details.";
+  const missingFields: string[] = [];
+
+  if (fields.name.trim().length < 2) {
+    missingFields.push("name (minimum 2 characters)");
+  }
+  if (!fields.email.trim()) {
+    missingFields.push("email address");
+  }
+  if (!fields.service) {
+    missingFields.push("service selection");
+  }
+  if (fields.message.trim().length < 5) {
+    missingFields.push("message (minimum 5 characters)");
+  }
+
+  if (missingFields.length > 0) {
+    return `Please complete: ${missingFields.join(", ")}.`;
   }
 
   return null;
