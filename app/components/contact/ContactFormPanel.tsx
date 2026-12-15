@@ -171,15 +171,6 @@ export default function ContactFormPanel({
               Complete the form below and share your business or technology
               requirements.
             </p>
-
-            <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#075B3B]/10 bg-[#F0F6F1] p-4">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#075B3B]" />
-
-              <p className="text-xs leading-6 text-[#526577]">
-                Your enquiry is processed using EmailJS. Please avoid including
-                passwords or sensitive financial information.
-              </p>
-            </div>
           </>
         )}
       </div>
@@ -191,17 +182,6 @@ export default function ContactFormPanel({
             : ""
         }
       >
-        {compact && !submitted && (
-          <div className="mb-3 flex items-center gap-2.5 rounded-xl border border-[#075B3B]/10 bg-[#F0F6F1] px-3 py-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#075B3B]" />
-
-            <p className="text-[10px] leading-4 text-[#526577]">
-              Processed via EmailJS. Please avoid including passwords or
-              sensitive financial information.
-            </p>
-          </div>
-        )}
-
       {submitted ? (
         <div
           role="status"
