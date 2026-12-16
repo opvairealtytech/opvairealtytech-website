@@ -184,7 +184,7 @@ export const CORE_INDUSTRIES: IndustryCatalogItem[] = [
   },
 ];
 
-// PRODUCTS - ALPHABETICALLY SORTED BY TITLE
+// PRODUCTS - 6 PRODUCTS WITH OPV CONNECT LAST
 export const CORE_PRODUCTS: ProductCatalogItem[] = [
   {
     title: "AARNA GrowthOS",
@@ -196,6 +196,18 @@ export const CORE_PRODUCTS: ProductCatalogItem[] = [
     title: "Open Plots & Villas",
     description: "AI-Powered Real Estate Discovery Platform",
     href: "https://www.openplotsandvillas.com",
+    external: true,
+  },
+  {
+    title: "OPV App",
+    description: "Android Real Estate Discovery App on Google Play",
+    href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+    external: true,
+  },
+  {
+    title: "Aarna Infra Developers",
+    description: "Real Estate Property Showcase & Location Discovery Portal",
+    href: "https://www.aarnainfradevelopers.com/",
     external: true,
   },
   {

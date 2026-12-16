@@ -17,7 +17,9 @@ import {
   ShieldCheck,
   Zap,
   CheckCircle2,
+  Globe2,
   Layers3,
+  Smartphone,
 } from "lucide-react";
 
 // ==========================================
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
     absolute: "Our Products | OPV AI Realty Tech Private Limited",
   },
   description:
-    "Explore OPV AI Realty Tech products and digital platforms, including AARNA GrowthOS, Open Plots & Villas, OPV AI Solutions, and OPV Connect CPaaS.",
+    "Explore OPV AI Realty Tech products and digital platforms, including AARNA GrowthOS, Open Plots & Villas, OPV App, Aarna Infra Developers, OPV AI Solutions, and OPV Connect CPaaS.",
   alternates: {
     canonical: "/products",
   },
@@ -87,8 +89,46 @@ const products = [
     label: "Explore Live Platform",
   },
   {
-    id: "opv-ai-solutions",
+    id: "opv-app",
     number: "03",
+    name: "OPV App",
+    category: "Mobile Property App",
+    status: "Live Android App",
+    description:
+      "An Android real estate mobile application for discovering residential and commercial plots, villas, apartments, and agricultural land with location search, property photos, saved favourites, and direct owner contact.",
+    icon: Smartphone,
+    features: [
+      "Search properties by location",
+      "Plots, villas, apartments & land",
+      "Property photos & full details",
+      "Saved favourites & owner contact",
+    ],
+    href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+    external: true,
+    label: "View on Google Play",
+  },
+  {
+    id: "aarna-infra-developers",
+    number: "04",
+    name: "Aarna Infra Developers",
+    category: "Real Estate Web Platform",
+    status: "Live Client Platform",
+    description:
+      "A responsive property discovery website showcasing open plots, farm lands, villas, and apartments around Hyderabad with location guides and direct CRM enquiry routing.",
+    icon: Globe2,
+    features: [
+      "Open plots, villas & farm lands",
+      "Hyderabad location & project guides",
+      "Responsive property showcase UX",
+      "Direct CRM lead & enquiry routing",
+    ],
+    href: "https://www.aarnainfradevelopers.com/",
+    external: true,
+    label: "Explore Live Platform",
+  },
+  {
+    id: "opv-ai-solutions",
+    number: "05",
     name: "OPV AI Solutions",
     category: "Artificial Intelligence",
     status: "Custom Solutions",
@@ -107,7 +147,7 @@ const products = [
   },
   {
     id: "opv-connect",
-    number: "04",
+    number: "06",
     name: "OPV Connect — CPaaS",
     category: "Omnichannel CPaaS Platform",
     status: "Enterprise Onboarding",
@@ -188,7 +228,12 @@ const faqs = [
   {
     question: "What products does OPV AI Realty Tech offer?",
     answer:
-      "OPV AI Realty Tech offers AARNA GrowthOS, Open Plots & Villas, OPV AI Solutions, and OPV Connect (Omnichannel CPaaS Platform).",
+      "OPV AI Realty Tech offers six products and platforms: AARNA GrowthOS, Open Plots & Villas, OPV App (Android mobile app on Google Play), Aarna Infra Developers property portal, OPV AI Solutions, and OPV Connect (Omnichannel CPaaS Platform).",
+  },
+  {
+    question: "What is the OPV App?",
+    answer:
+      "OPV App is our live Android mobile application on Google Play for searching residential and commercial plots, villas, apartments, and agricultural land by location, browsing property details and photos, saving favourites, and contacting property owners directly.",
   },
   {
     question: "What is OPV Connect CPaaS?",
@@ -348,9 +393,10 @@ export default function ProductsPage() {
           </div>
 
           <p className="text-sm leading-8 text-[#526577] sm:text-base">
-            Our product ecosystem unites real estate discovery platforms,
-            connected CRM and business management systems, OPV AI Solutions,
-            and OPV Connect multi-tenant CPaaS communication infrastructure.
+            Our product ecosystem unites real estate web portals, the OPV
+            Android mobile app, connected CRM and business management systems,
+            OPV AI Solutions, and OPV Connect multi-tenant CPaaS communication
+            infrastructure.
           </p>
         </div>
       </section>
@@ -381,14 +427,20 @@ export default function ProductsPage() {
           </div>
 
           <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
-            {products.map((product) => {
+            {products.map((product, index) => {
               const Icon = product.icon;
+              const isCenteredOddLast =
+                products.length % 2 === 1 && index === products.length - 1;
 
               return (
                 <article
                   id={product.id}
                   key={product.number}
-                  className="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-[0_18px_45px_rgba(38,60,80,0.07)]"
+                  className={`group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-[0_18px_45px_rgba(38,60,80,0.07)] ${
+                    isCenteredOddLast
+                      ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)]"
+                      : ""
+                  }`.trim()}
                 >
                   {/* PRODUCT HEADER */}
 

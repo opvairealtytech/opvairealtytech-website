@@ -7,6 +7,7 @@ import {
   Globe2,
   Layers3,
   MessageCircle,
+  Smartphone,
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
@@ -52,6 +53,46 @@ const products = [
   },
   {
     number: "03",
+    category: "MOBILE PROPERTY APP",
+    title: "OPV App",
+    subtitle: "Android Real Estate Discovery App",
+    description:
+      "An Android property discovery app for searching plots, villas, apartments and agricultural land by location with saved favourites and direct owner contact.",
+    icon: Smartphone,
+    status: "Live Android App",
+    compactTypography: true,
+    features: [
+      "Location-Based Property Search",
+      "Plots, Villas & Apartments",
+      "Photos, Specs & Details",
+      "Saved Favourites & Owner Contact",
+    ],
+    href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+    external: true,
+    ctaLabel: "View on Google Play",
+  },
+  {
+    number: "04",
+    category: "REAL ESTATE WEB PORTAL",
+    title: "Aarna Infra Developers",
+    subtitle: "Property Discovery & Project Showcase Portal",
+    description:
+      "A responsive property discovery website helping buyers explore open plots, farm lands, villas and apartments around Hyderabad with direct CRM enquiry capture.",
+    icon: Globe2,
+    status: "Live Client Platform",
+    compactTypography: true,
+    features: [
+      "Open Plots, Villas & Farm Lands",
+      "Hyderabad Location Discovery",
+      "Responsive Property Browsing",
+      "Direct CRM Enquiry Routing",
+    ],
+    href: "https://www.aarnainfradevelopers.com/",
+    external: true,
+    ctaLabel: "Visit Platform",
+  },
+  {
+    number: "05",
     category: "ARTIFICIAL INTELLIGENCE",
     title: "OPV AI Solutions",
     subtitle: "AI Agents, Chatbots & Intelligent Automation",
@@ -70,7 +111,7 @@ const products = [
     ctaLabel: "Explore AI Solutions",
   },
   {
-    number: "04",
+    number: "06",
     category: "OMNICHANNEL CPAAS",
     title: "OPV Connect — CPaaS",
     subtitle: "AI-Powered Multi-Tenant CPaaS Platform",
@@ -130,7 +171,7 @@ export default function ProductsSection() {
         </div>
 
         {/* PRODUCT CARDS */}
-        <div className="mt-4 grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-4 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => {
             const Icon = product.icon;
 
