@@ -9,7 +9,7 @@ OPV AI Realty Tech Private Limited empowers businesses across India and globally
 - [Open Plots & Villas](https://www.openplotsandvillas.com): AI-powered real estate discovery platform connecting property buyers, sellers, tenants, promoters, agents, builders, and developers across India.
 - [AARNA GrowthOS](https://www.aarnainfradevelopers.in/): Real estate CRM, operations management, workflow automation, and business growth platform.
 - [OPV AI Solutions](https://www.opvairealtytech.com/solutions/ai-intelligent-automation): Custom autonomous AI agents, conversational website/WhatsApp chatbots, AI voice calling agents, and LLM/RAG workflow systems.
-- [OPV Connect — CPaaS](https://www.opvairealtytech.com/solutions/opv-connect): AI-powered multi-tenant omnichannel CPaaS platform uniting WhatsApp Business API, bulk & transactional SMS, Smart OTP fallback, Voice IVR, Email APIs, DLT onboarding, and webhooks.
+- [OPV Connect — CPaaS](https://www.opvairealtytech.com/products#opv-connect): AI-powered multi-tenant omnichannel CPaaS platform uniting WhatsApp Business API, bulk & transactional SMS, Smart OTP fallback, Voice IVR, Email APIs, DLT onboarding, and webhooks.
 
 ## 10 Core Solution Verticals
 
@@ -43,8 +43,7 @@ OPV AI Realty Tech Private Limited empowers businesses across India and globally
 - [Case Studies](https://www.opvairealtytech.com/case-studies)
 - [SEO Services](https://www.opvairealtytech.com/services/seo-services)
 - [Our 8-Stage Approach](https://www.opvairealtytech.com/approach)
-- [Technology Insights](https://www.opvairealtytech.com/insights)
-- [Blog & Articles](https://www.opvairealtytech.com/blog)
+- [OPV Insights Hub](https://www.opvairealtytech.com/insights)
 - [About OPV AI Realty Tech](https://www.opvairealtytech.com/about)
 - [Contact Us](https://www.opvairealtytech.com/contact)
 

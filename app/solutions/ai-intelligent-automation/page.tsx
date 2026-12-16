@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -28,6 +29,7 @@ import {
   Landmark,
   ChevronRight,
   Phone,
+  Megaphone,
 } from "lucide-react";
 
 // ==========================================
@@ -48,7 +50,7 @@ const PAGE_TITLE =
   "AI & Intelligent Automation Services in Hyderabad | OPV AI Realty Tech";
 
 const PAGE_DESCRIPTION =
-  "Empower businesses with generative AI, autonomous AI agents, chatbots, voice calling agents, multilingual AI, machine learning, RAG systems, document processing, and workflow automation.";
+  "Empower businesses with generative AI, autonomous AI agents, chatbots, voice calling agents, multilingual AI, machine learning, RAG systems, document processing, workflow automation, and AI-powered social media branding & marketing.";
 
 // ==========================================
 // SEO METADATA
@@ -178,6 +180,13 @@ const solutions = [
     description:
       "Practical AI strategy, architecture consulting, model evaluation, and seamless integration into existing web, mobile, CRM, and ERP systems.",
   },
+  {
+    number: "11",
+    icon: Megaphone,
+    title: "AI-Powered Social Media Branding & Marketing",
+    description:
+      "Build consistent brand authority and inbound demand across Instagram, LinkedIn, Facebook, and YouTube with AI-generated social posts, reels scripts, ad creatives, SEO-aligned captions and hashtags, automated publishing calendars, DM/comment lead-capture agents, and real-time campaign ROI analytics.",
+  },
 ];
 
 // ==========================================
@@ -251,6 +260,7 @@ const aiCapabilityTags = [
   "WhatsApp Business Engagement",
   "CRM & System Integrations",
   "AI Strategy & Consulting",
+  "AI-Powered Social Media Branding & Marketing",
 ];
 
 // ==========================================
@@ -279,9 +289,9 @@ const benefits = [
       "Integrate AI capabilities with compatible websites, CRM platforms and business applications.",
   },
   {
-    title: "Support Business Scalability",
+    title: "Scale Social Media Brand Reach",
     description:
-      "Design workflows that can evolve as customer demand and operational requirements increase.",
+      "Maintain consistent brand voice, SEO-aligned posts, and automated campaign publishing across social channels with measurable audience insights.",
   },
   {
     title: "Improve Decision-Making",
@@ -367,6 +377,12 @@ const faqs = [
       "How much does custom AI development cost?",
     answer:
       "AI development costs depend on the project scope, model usage, integrations, data requirements, security controls and ongoing maintenance. A requirement assessment helps determine an appropriate implementation approach and budget.",
+  },
+  {
+    question:
+      "How does AI-powered social media branding and marketing help businesses?",
+    answer:
+      "AI-powered social media branding and marketing automates content calendars, brand-consistent visuals and copy, SEO-driven captions and hashtags, scheduled multi-platform publishing, and DM/comment lead qualification—helping businesses grow reach, engagement, and qualified enquiries faster with measurable analytics.",
   },
   {
     question:
@@ -521,13 +537,13 @@ export default function AIDevelopmentPage() {
 
       <section className="relative border-b border-[#E5E9E3] bg-[#F8F6F0]">
 
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
 
           {/* BREADCRUMBS */}
 
           <nav
             aria-label="Breadcrumb"
-            className="mb-9"
+            className="mb-5"
           >
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
 
@@ -567,7 +583,7 @@ export default function AIDevelopmentPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
 
             {/* HERO CONTENT */}
 
@@ -578,14 +594,14 @@ export default function AIDevelopmentPage() {
                 Service 01 · AI &amp; Intelligent Automation
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px]">
                 AI &amp; Intelligent Automation
                 <span className="mt-3 block text-[#075B3B]">
                   Intelligence That Transforms Business.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
                 Empower businesses with artificial intelligence, intelligent
                 agents and advanced automation solutions that simplify
                 operations, enhance productivity and improve customer
@@ -596,10 +612,11 @@ export default function AIDevelopmentPage() {
                 As an AI development company in Hyderabad, OPV AI Realty Tech
                 engineers generative AI, agentic AI systems, conversational and
                 voice agents, RAG knowledge platforms, machine learning models,
-                and intelligent workflow automation across India.
+                intelligent workflow automation, and AI-powered social media
+                branding &amp; marketing across India.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
 
                 <Link
                   href="/contact"
@@ -619,7 +636,7 @@ export default function AIDevelopmentPage() {
 
               </div>
 
-              <div className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <div className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Madhapur, Hyderabad · Serving India
               </div>
@@ -630,12 +647,12 @@ export default function AIDevelopmentPage() {
 
             <div className="relative">
 
-              <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+              <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.07)]">
 
                 <div className="flex items-center justify-between">
 
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0F6F1] text-[#075B3B]">
-                    <Cpu className="h-7 w-7" />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F0F6F1] text-[#075B3B]">
+                    <Cpu className="h-5 w-5" />
                   </div>
 
                   <span className="rounded-full bg-[#C6A052]/10 px-4 py-2 text-xs font-bold text-[#98732F]">
@@ -644,7 +661,7 @@ export default function AIDevelopmentPage() {
 
                 </div>
 
-                <h2 className="mt-7 text-2xl font-extrabold">
+                <h2 className="mt-4 text-2xl font-extrabold">
                   Practical AI.
                   <span className="block text-[#075B3B]">
                     Meaningful Automation.
@@ -658,7 +675,7 @@ export default function AIDevelopmentPage() {
                   operational goals.
                 </p>
 
-                <div className="mt-7 space-y-4">
+                <div className="mt-4 space-y-4">
 
                   {[
                     "Generative AI & Agentic AI",
@@ -666,6 +683,7 @@ export default function AIDevelopmentPage() {
                     "Multilingual & Conversational AI",
                     "LLM, RAG & Machine Learning",
                     "Document & Workflow Automation",
+                    "AI Social Media Branding & Marketing",
                   ].map((item) => (
 
                     <div
@@ -704,9 +722,9 @@ export default function AIDevelopmentPage() {
           INTRODUCTION
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
 
           <div>
 
@@ -721,7 +739,7 @@ export default function AIDevelopmentPage() {
               </span>
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Artificial intelligence is changing how
               organizations manage information,
               communicate with customers and operate
@@ -733,8 +751,9 @@ export default function AIDevelopmentPage() {
               OPV AI Realty Tech focuses on practical
               AI applications, including customer
               assistance, lead management, document
-              processing, intelligent search and
-              workflow automation.
+              processing, intelligent search,
+              AI-powered social media branding &amp; marketing,
+              and workflow automation.
             </p>
 
             <p className="mt-4 leading-8 text-[#526577]">
@@ -747,13 +766,13 @@ export default function AIDevelopmentPage() {
 
           </div>
 
-          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-8 sm:p-10">
+          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
 
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
-              <Workflow className="h-7 w-7" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
+              <Workflow className="h-5 w-5" />
             </div>
 
-            <h3 className="mt-7 text-2xl font-extrabold">
+            <h3 className="mt-4 text-2xl font-extrabold">
               AI Built for Business Outcomes
             </h3>
 
@@ -763,7 +782,7 @@ export default function AIDevelopmentPage() {
               the technology.
             </p>
 
-            <ul className="mt-7 space-y-4">
+            <ul className="mt-4 space-y-4">
 
               {[
                 "Understand the business problem",
@@ -799,12 +818,12 @@ export default function AIDevelopmentPage() {
 
       <section
         id="ai-services"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
 
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
 
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Our AI Capabilities
@@ -822,20 +841,26 @@ export default function AIDevelopmentPage() {
 
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
 
-            {solutions.map((item) => {
+            {solutions.map((item, index) => {
               const Icon = item.icon;
+              const isCenteredOddLast =
+                solutions.length % 2 === 1 && index === solutions.length - 1;
 
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-lg"
+                  className={`rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-lg ${
+                    isCenteredOddLast
+                      ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)]"
+                      : ""
+                  }`.trim()}
                 >
 
                   <div className="flex items-center justify-between gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
+                      <Icon className="h-5 w-5" />
                     </div>
 
                     <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
@@ -843,7 +868,7 @@ export default function AIDevelopmentPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold">
+                  <h3 className="mt-4 text-xl font-extrabold">
                     {item.title}
                   </h3>
 
@@ -864,11 +889,11 @@ export default function AIDevelopmentPage() {
           INDUSTRY USE CASES
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
 
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
 
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Industry Applications
@@ -895,7 +920,7 @@ export default function AIDevelopmentPage() {
               return (
                 <article
                   key={item.title}
-                  className="group flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:border-[#075B3B]/25 hover:shadow-md"
+                  className="group flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition hover:border-[#075B3B]/25 hover:shadow-md"
                 >
 
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
@@ -924,7 +949,7 @@ export default function AIDevelopmentPage() {
 
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-4 text-center">
             <Link
               href="/industries"
               className="inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] hover:underline"
@@ -941,9 +966,9 @@ export default function AIDevelopmentPage() {
           FEATURED PRODUCT
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
 
           <div>
 
@@ -958,7 +983,7 @@ export default function AIDevelopmentPage() {
               </span>
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Open Plots & Villas is an AI-powered
               real estate discovery portal connecting
               property buyers, owners, builders,
@@ -980,7 +1005,7 @@ export default function AIDevelopmentPage() {
               come together in real estate.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-5 flex flex-wrap gap-4">
 
               <a
                 href="https://www.openplotsandvillas.com"
@@ -1003,7 +1028,7 @@ export default function AIDevelopmentPage() {
 
           </div>
 
-          <div className="rounded-3xl border border-[#E5E9E3] bg-white p-8 shadow-sm sm:p-10">
+          <div className="rounded-3xl border border-[#E5E9E3] bg-white p-4 shadow-sm sm:p-5">
 
             <div className="flex items-center gap-3">
 
@@ -1023,7 +1048,7 @@ export default function AIDevelopmentPage() {
               modern customer and operational workflows.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
 
               {aiCapabilityTags.map((capability) => (
 
@@ -1047,11 +1072,11 @@ export default function AIDevelopmentPage() {
           BENEFITS
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
 
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
 
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Business Benefits
@@ -1077,7 +1102,7 @@ export default function AIDevelopmentPage() {
 
               <article
                 key={item.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
 
                 <CheckCircle2 className="h-6 w-6 text-[#075B3B]" />
@@ -1103,11 +1128,11 @@ export default function AIDevelopmentPage() {
           AI DEVELOPMENT PROCESS
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
 
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
 
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Our Development Approach
@@ -1131,7 +1156,7 @@ export default function AIDevelopmentPage() {
 
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
               >
 
                 <span className="text-3xl font-black text-[#C6A052]">
@@ -1159,9 +1184,9 @@ export default function AIDevelopmentPage() {
           TRUST & IMPLEMENTATION
       ==================================== */}
 
-      <section className="py-20">
+      <section className="py-8">
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 sm:px-10 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-4 sm:gap-5 px-6 sm:px-10 lg:grid-cols-2">
 
           <div>
 
@@ -1176,7 +1201,7 @@ export default function AIDevelopmentPage() {
               </span>
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               AI systems should be designed with
               attention to data access, privacy,
               reliability, integration requirements
@@ -1217,10 +1242,10 @@ export default function AIDevelopmentPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                  className="rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
                 >
 
-                  <Icon className="h-7 w-7 text-[#075B3B]" />
+                  <Icon className="h-5 w-5 text-[#075B3B]" />
 
                   <h3 className="mt-4 text-sm font-bold">
                     {item.title}
@@ -1235,15 +1260,59 @@ export default function AIDevelopmentPage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Practical AI Workflows"
+        heading="AI Agent Architectures & Implementation Examples"
+        subheading="Representative agent workflows showing how tool permissions, RAG grounding, and human escalation fit into live business systems."
+        cards={[
+          {
+            number: "01",
+            badge: "Lead Qualification",
+            title: "Inbound Enquiry & Voice Qualification Agent",
+            description:
+              "Captures web/WhatsApp/voice enquiries, validates project preferences, and updates CRM stages with human handoff.",
+            points: [
+              "Reads verified catalog & pricing rules via RAG",
+              "Books consultation or site-visit slots via calendar API",
+              "Escalates edge cases with full transcript summary",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Knowledge RAG",
+            title: "Internal SOP & Document Copilot",
+            description:
+              "Answers employee or support queries directly from versioned PDFs, contracts, and policy repositories.",
+            points: [
+              "Permission-scoped document chunk retrieval",
+              "Inline source citations to prevent hallucinations",
+              "Audit log of prompts, sources, and response latency",
+            ],
+          },
+          {
+            number: "03",
+            badge: "Marketing & Automation",
+            title: "Social Media, CRM & WhatsApp Orchestrator",
+            description:
+              "Connects AI social media campaigns, DM/comment lead capture, CRM follow-ups, and automated customer notifications in one workflow.",
+            points: [
+              "AI-assisted social content calendars & SEO hashtag workflows",
+              "Automated DM & WhatsApp enquiry sync into CRM stages",
+              "Human approval gates on brand publishing & outbound actions",
+            ],
+          },
+        ]}
+      />
+
       {/* ====================================
           FAQ SECTION
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
 
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
 
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
 
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Frequently Asked Questions
@@ -1267,7 +1336,7 @@ export default function AIDevelopmentPage() {
 
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
 
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#263C50] [&::-webkit-details-marker]:hidden">
@@ -1297,7 +1366,7 @@ export default function AIDevelopmentPage() {
           RELATED SOLUTIONS
       ==================================== */}
 
-      <section className="py-16">
+      <section className="py-8">
 
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
@@ -1311,7 +1380,7 @@ export default function AIDevelopmentPage() {
             management systems and digital growth.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
 
             {relatedSolutions.map((item) => (
 
@@ -1340,19 +1409,19 @@ export default function AIDevelopmentPage() {
           FINAL CTA
       ==================================== */}
 
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
 
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
 
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Cpu className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Cpu className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Build Your AI-Powered Business?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Explore how AI agents, intelligent
             automation and custom AI integrations
             can support your business objectives.
@@ -1360,7 +1429,7 @@ export default function AIDevelopmentPage() {
             Hyderabad-based team.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
 
             <Link
               href="/contact"
@@ -1385,7 +1454,7 @@ export default function AIDevelopmentPage() {
 
           </div>
 
-          <p className="mt-9 text-xs tracking-[0.12em] text-white/65">
+          <p className="mt-4 text-xs tracking-[0.12em] text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

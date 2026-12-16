@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   Activity,
   ArrowRight,
@@ -462,8 +463,8 @@ export default function CybersecurityITSolutionsPage() {
       ==================================== */}
 
       <section className="relative border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -493,21 +494,21 @@ export default function CybersecurityITSolutionsPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <ShieldCheck className="h-4 w-4" />
                 Service 07 · Cybersecurity &amp; IT Infrastructure
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Cybersecurity &amp; IT Infrastructure
                 <span className="mt-3 block text-[#075B3B]">
                   Secure Technology. Stronger Business.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
                 Protect business applications, information and digital
                 infrastructure through security-focused engineering and
                 dependable IT solutions.
@@ -520,7 +521,7 @@ export default function CybersecurityITSolutionsPage() {
                 Realty Tech helps build resilient digital environments.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -538,7 +539,7 @@ export default function CybersecurityITSolutionsPage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Hyderabad, Telangana · Serving businesses across India
               </p>
@@ -546,7 +547,7 @@ export default function CybersecurityITSolutionsPage() {
 
             {/* HERO SECURITY PANEL */}
 
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.07)]">
               <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -559,11 +560,11 @@ export default function CybersecurityITSolutionsPage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <ShieldCheck className="h-7 w-7" />
+                  <ShieldCheck className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-col items-center text-center">
+              <div className="mt-5 flex flex-col items-center text-center">
                 <div className="flex h-24 w-24 items-center justify-center rounded-3xl border border-[#075B3B]/15 bg-[#F0F6F1] text-[#075B3B]">
                   <Shield className="h-12 w-12" strokeWidth={1.5} />
                 </div>
@@ -577,7 +578,7 @@ export default function CybersecurityITSolutionsPage() {
                 </p>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-4">
+              <div className="mt-5 grid grid-cols-2 gap-4">
                 {[
                   {
                     icon: LockKeyhole,
@@ -637,7 +638,7 @@ export default function CybersecurityITSolutionsPage() {
           INTRODUCTION
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -648,7 +649,7 @@ export default function CybersecurityITSolutionsPage() {
               Build a More Secure Foundation for Digital Operations
             </h2>
 
-            <p className="mt-6 text-base leading-8 text-[#526577]">
+            <p className="mt-4 text-base leading-8 text-[#526577]">
               Websites, applications, cloud environments
               and enterprise systems introduce different
               security considerations. Organizations need
@@ -673,10 +674,10 @@ export default function CybersecurityITSolutionsPage() {
 
       <section
         id="services"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Key Capabilities
             </p>
@@ -692,25 +693,25 @@ export default function CybersecurityITSolutionsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
                       {service.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold">
+                  <h3 className="mt-4 text-xl font-extrabold">
                     {service.title}
                   </h3>
 
@@ -728,9 +729,9 @@ export default function CybersecurityITSolutionsPage() {
           SECURITY AREAS
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Security Focus Areas
             </p>
@@ -746,17 +747,17 @@ export default function CybersecurityITSolutionsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {securityAreas.map((area) => {
               const Icon = area.icon;
 
               return (
                 <article
                   key={area.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-8"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-xl font-extrabold">
@@ -777,8 +778,8 @@ export default function CybersecurityITSolutionsPage() {
           CAPABILITIES
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:items-center">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
+        <div className="mx-auto grid max-w-7xl gap-5 px-6 sm:px-10 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Practical Security Planning
@@ -788,7 +789,7 @@ export default function CybersecurityITSolutionsPage() {
               Our Cybersecurity & IT Capabilities
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Every technology environment has different
               security requirements. Our approach focuses
               on understanding relevant risks, reviewing
@@ -798,7 +799,7 @@ export default function CybersecurityITSolutionsPage() {
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Security Requirements
               <ArrowRight className="h-4 w-4" />
@@ -826,9 +827,9 @@ export default function CybersecurityITSolutionsPage() {
           BUSINESS BENEFITS
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Value
             </p>
@@ -845,11 +846,11 @@ export default function CybersecurityITSolutionsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Benefit {String(index + 1).padStart(2, "0")}
@@ -872,9 +873,9 @@ export default function CybersecurityITSolutionsPage() {
           DEVELOPMENT & SECURITY PROCESS
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Approach
             </p>
@@ -895,7 +896,7 @@ export default function CybersecurityITSolutionsPage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -918,8 +919,8 @@ export default function CybersecurityITSolutionsPage() {
           SECURITY PLANNING SECTION
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Security-Aware Development
@@ -929,7 +930,7 @@ export default function CybersecurityITSolutionsPage() {
               Security Considerations from Planning to Deployment
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Security is an important consideration
               when developing websites, applications,
               cloud platforms and business systems.
@@ -968,9 +969,9 @@ export default function CybersecurityITSolutionsPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                  className="rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
                 >
-                  <Icon className="h-7 w-7 text-[#075B3B]" />
+                  <Icon className="h-5 w-5 text-[#075B3B]" />
 
                   <h3 className="mt-4 font-bold">
                     {item.title}
@@ -982,13 +983,57 @@ export default function CybersecurityITSolutionsPage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Engineering Scope & Methodology"
+        heading="Supported Security Practices & Engagement Boundaries"
+        subheading="We distinguish clearly between the engineering controls we implement in software delivery and formal third-party statutory audits."
+        cards={[
+          {
+            number: "01",
+            badge: "Supported Controls",
+            title: "Application, API & Auth Hardening",
+            description:
+              "Defensive engineering controls embedded directly into web, mobile, SaaS, and backend API builds.",
+            points: [
+              "OWASP-aligned input validation & XSS/CSRF protection",
+              "Role-Based Access Control (RBAC) & least-privilege IAM",
+              "Signed webhooks, rate limiting & encrypted secrets",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Methodology",
+            title: "Cloud Posture, CI/CD & Backup Readiness",
+            description:
+              "Practical infrastructure hygiene to reduce misconfigurations and speed up incident recovery.",
+            points: [
+              "Dependency & configuration review in CI/CD pipelines",
+              "Automated encrypted database backup & restore drills",
+              "Environment separation (dev, staging, production)",
+            ],
+          },
+          {
+            number: "03",
+            badge: "Scope Clarity",
+            title: "Verified Qualifications & Audit Boundaries",
+            description:
+              "Transparent boundaries around internal security engineering versus external accredited certifications.",
+            points: [
+              "Supports remediation ahead of SOC 2 / ISO readiness",
+              "Coordinates cleanly with independent CERT-In / VAPT auditors",
+              "No fabricated compliance badges or unverified claims",
+            ],
+          },
+        ]}
+      />
+
       {/* ====================================
           FAQ SECTION
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -1008,7 +1053,7 @@ export default function CybersecurityITSolutionsPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -1034,7 +1079,7 @@ export default function CybersecurityITSolutionsPage() {
           RELATED SOLUTIONS
       ==================================== */}
 
-      <section className="py-16">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -1046,7 +1091,7 @@ export default function CybersecurityITSolutionsPage() {
             systems.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -1068,24 +1113,24 @@ export default function CybersecurityITSolutionsPage() {
           FINAL CTA
       ==================================== */}
 
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Strengthen Your Business Technology?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us about your applications,
             infrastructure or IT security
             requirements. Explore a practical
             approach aligned with your business.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -1108,7 +1153,7 @@ export default function CybersecurityITSolutionsPage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

@@ -61,11 +61,11 @@ const companyLinks = [
     href: "/case-studies",
   },
   {
-    label: "Blog & Articles",
-    href: "/blog",
+    label: "Valued Clients",
+    href: "/valued-clients",
   },
   {
-    label: "Insights & Resources",
+    label: "OPV Insights",
     href: "/insights",
   },
   {
@@ -85,9 +85,9 @@ function FooterLink({
     <li>
       <Link
         href={href}
-        className="group flex items-start gap-2 text-sm leading-6 text-[#526577] transition hover:text-[#075B3B]"
+        className="group flex items-start gap-1.5 text-[13px] leading-5 text-[#526577] transition hover:text-[#075B3B]"
       >
-        <ChevronRight className="mt-1 h-3.5 w-3.5 shrink-0 text-[#C6A052] transition-transform group-hover:translate-x-1" />
+        <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C6A052] transition-transform group-hover:translate-x-1" />
         <span>{label}</span>
       </Link>
     </li>
@@ -100,23 +100,23 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
 
         {/* TOP CTA */}
-        <div className="border-b border-[#E5E9E3] py-14 lg:py-16">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+        <div className="border-b border-[#E5E9E3] py-6 lg:py-7">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
 
             <div className="max-w-2xl">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#075B3B]">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#075B3B]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Let&apos;s Build Something Great
               </div>
 
-              <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl">
+              <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-3xl lg:text-4xl">
                 Have a Business
                 <span className="block text-[#075B3B]">
                   Challenge?
                 </span>
               </h2>
 
-              <p className="mt-5 max-w-xl text-sm leading-7 text-[#526577] sm:text-base">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#526577]">
                 From AI development and software engineering
                 to SaaS, business automation and digital growth,
                 let&apos;s build the right technology for your business.
@@ -126,26 +126,21 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+                className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#075B3B] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-0.5 hover:bg-[#06472F]"
               >
-                Let&apos;s Build With OPV
+                Book a Consultation
 
-                <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
-
-              <CalendlyButton
-                label="Book 30-Min Call"
-                variant="pill-outline"
-              />
             </div>
           </div>
         </div>
 
         {/* MAIN FOOTER GRID */}
-        <div className="grid grid-cols-1 gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-6 py-6 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.95fr_0.7fr_1.85fr] lg:py-7">
 
           {/* BRAND */}
-          <div className="lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
               aria-label="OPV AI Realty Tech homepage"
@@ -157,12 +152,12 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="mt-6 max-w-sm text-sm font-bold leading-6 text-[#263C50]">
+            <p className="mt-3 max-w-sm text-[13px] font-bold leading-5 text-[#263C50]">
               Your End-to-End AI, Technology, Communication &amp; Business Growth
               Partner.
             </p>
 
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[#526577]">
+            <p className="mt-2.5 max-w-sm text-[13px] leading-6 text-[#526577]">
               OPV AI Realty Tech delivers artificial intelligence, custom
               software, SaaS, cloud, CRM, ERP, Data BI, cybersecurity, OPV
               Connect CPaaS, digital growth, and personal &amp; corporate brand
@@ -170,7 +165,7 @@ export default function Footer() {
             </p>
 
             {/* BRAND KEYWORDS */}
-            <div className="mt-6 flex max-w-sm flex-wrap gap-2">
+            <div className="mt-3 flex max-w-sm flex-wrap gap-1.5">
               {[
                 "AI & Agents",
                 "Software",
@@ -185,7 +180,7 @@ export default function Footer() {
               ].map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-[#E5E9E3] bg-white px-3 py-1.5 text-[10px] font-medium text-[#526577]"
+                  className="rounded-full border border-[#E5E9E3] bg-white px-2.5 py-1 text-[10px] font-medium text-[#526577]"
                 >
                   {item}
                 </span>
@@ -193,39 +188,39 @@ export default function Footer() {
             </div>
 
             {/* WHATSAPP & CALENDLY */}
-            <div className="mt-8">
-              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#647586]">
+            <div className="mt-4">
+              <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#647586]">
                 Connect With OPV
               </p>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#075B3B]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-3.5 w-3.5" />
                   WhatsApp Us
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
 
                 <CalendlyButton
                   label="Book via Calendly"
                   variant="pill-outline"
-                  className="px-4! py-2.5! font-semibold"
+                  className="px-3.5! py-2! text-xs! font-semibold"
                 />
               </div>
             </div>
           </div>
 
           {/* SOLUTIONS */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#263C50]">
+          <div>
+            <h3 className="mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#263C50]">
               Our Solutions
             </h3>
 
-            <ul className="space-y-4">
+            <ul className="space-y-2.5">
               {serviceLinks.map((item) => (
                 <FooterLink
                   key={item.label}
@@ -237,12 +232,12 @@ export default function Footer() {
           </div>
 
           {/* INDUSTRIES */}
-          <div className="lg:col-span-2">
-            <h3 className="mb-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#263C50]">
+          <div>
+            <h3 className="mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#263C50]">
               Industries
             </h3>
 
-            <ul className="space-y-4">
+            <ul className="space-y-2.5">
               {industryLinks.map((item) => (
                 <FooterLink
                   key={item.label}
@@ -253,133 +248,134 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* COMPANY */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#263C50]">
-              Company
-            </h3>
+          {/* RIGHT SIDE: COMPANY & GET IN TOUCH SIDE-BY-SIDE */}
+          <div className="grid grid-cols-1 gap-6 sm:col-span-2 sm:grid-cols-2 sm:gap-5 lg:col-span-1">
 
-            <ul className="space-y-4">
-              {companyLinks.map((item) => (
-                <FooterLink
-                  key={item.label}
-                  label={item.label}
-                  href={item.href}
-                />
-              ))}
-            </ul>
+            {/* COMPANY */}
+            <div>
+              <h3 className="mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#263C50]">
+                Company
+              </h3>
 
-            {/* CONTACT INFORMATION */}
-            <div className="mt-9 border-t border-[#E5E9E3] pt-6">
-              <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#647586]">
+              <ul className="space-y-2.5">
+                {companyLinks.map((item) => (
+                  <FooterLink
+                    key={item.label}
+                    label={item.label}
+                    href={item.href}
+                  />
+                ))}
+              </ul>
+            </div>
+
+            {/* GET IN TOUCH */}
+            <div>
+              <h3 className="mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#263C50]">
                 Get In Touch
-              </p>
+              </h3>
 
-              {/* COMPANY NAME */}
-              <div className="flex items-start gap-3 text-sm leading-6">
-                <Building2 className="mt-1 h-4 w-4 shrink-0 text-[#075B3B]" />
+              <div className="space-y-3">
+                {/* COMPANY NAME */}
+                <div className="flex items-start gap-2.5 text-[13px] leading-5">
+                  <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
 
-                <div>
-                  <p className="font-bold text-[#263C50]">
-                    OPV AI REALTY TECH PVT LTD
-                  </p>
+                  <div>
+                    <p className="font-bold text-[#263C50]">
+                      OPV AI REALTY TECH PVT LTD
+                    </p>
 
-                  <p className="mt-1 text-xs leading-6 text-[#647586]">
-                    AI-Powered Business Technology &amp;
-                    Growth Platform
-                  </p>
+                    <p className="mt-0.5 text-[11px] leading-4 text-[#647586]">
+                      AI-Powered Business Technology &amp; Growth Platform
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              {/* PHONE */}
-              <a
-                href={SITE_CONFIG.phoneHref}
-                className="mt-5 flex items-center gap-3 text-sm text-[#526577] transition hover:text-[#075B3B]"
-              >
-                <Phone className="h-4 w-4 shrink-0 text-[#075B3B]" />
-                {SITE_CONFIG.displayPhones}
-              </a>
-
-              {/* EMAIL */}
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="mt-4 flex items-center gap-3 break-all text-sm text-[#526577] transition hover:text-[#075B3B]"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-[#075B3B]" />
-                {SITE_CONFIG.email}
-              </a>
-
-              {/* OFFICE ADDRESS */}
-              <div className="mt-5 flex items-start gap-3 text-sm leading-6 text-[#526577]">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#075B3B]" />
-
-                <div>
-                  <p className="font-semibold text-[#263C50]">
-                    Office Address
-                  </p>
-
-                  <p className="mt-1">
-                    #101, Road No: 10,
-                    <br />
-                    Jaya Kesav Avenue,
-                    <br />
-                    Kakatiya Hills, Madhapur,
-                    <br />
-                    Hyderabad.
-                  </p>
-
-                  <a
-                    href={MAPS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#075B3B] transition hover:underline"
-                  >
-                    Get Directions
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-
-              {/* CALENDLY SCHEDULE */}
-              <a
-                href={SITE_CONFIG.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 flex items-start gap-3 text-sm text-[#526577] transition hover:text-[#075B3B]"
-              >
-                <Calendar className="mt-1 h-4 w-4 shrink-0 text-[#075B3B]" />
-                <span>
-                  <span className="block font-semibold text-[#263C50]">
-                    Book 30-Min Consultation
-                  </span>
-                  <span className="text-xs text-[#647586]">
-                    {SITE_CONFIG.consultationHours}
-                  </span>
-                </span>
-              </a>
-
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#075B3B]/20 bg-white px-4 py-3 text-xs font-bold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                {/* PHONE */}
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="flex items-start gap-2.5 text-[13px] leading-5 text-[#526577] transition hover:text-[#075B3B]"
                 >
-                  Contact Our Team
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
+                  <span>{SITE_CONFIG.displayPhones}</span>
+                </a>
 
-                <CalendlyButton
-                  label="Schedule Call"
-                  variant="emerald"
-                  className="rounded-lg px-4 py-3 text-xs"
-                />
+                {/* EMAIL */}
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="flex items-start gap-2.5 break-all text-[13px] leading-5 text-[#526577] transition hover:text-[#075B3B]"
+                >
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
+                  <span>{SITE_CONFIG.email}</span>
+                </a>
+
+                {/* OFFICE ADDRESS */}
+                <div className="flex items-start gap-2.5 text-[13px] leading-5 text-[#526577]">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
+
+                  <div>
+                    <p className="font-semibold text-[#263C50]">
+                      Office Address
+                    </p>
+
+                    <p className="mt-0.5 text-xs leading-5">
+                      #101, Road No: 10, Jaya Kesav Avenue,
+                      <br />
+                      Kakatiya Hills, Madhapur, Hyderabad.
+                    </p>
+
+                    <a
+                      href={MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#075B3B] transition hover:underline"
+                    >
+                      Get Directions
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* CALENDLY SCHEDULE */}
+                <a
+                  href={SITE_CONFIG.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 text-[13px] leading-5 text-[#526577] transition hover:text-[#075B3B]"
+                >
+                  <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
+                  <span>
+                    <span className="block font-semibold text-[#263C50]">
+                      Book 30-Min Consultation
+                    </span>
+                    <span className="text-[11px] text-[#647586]">
+                      {SITE_CONFIG.consultationHours}
+                    </span>
+                  </span>
+                </a>
+
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#075B3B]/20 bg-white px-3 py-2 text-xs font-bold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  >
+                    Contact Our Team
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+
+                  <CalendlyButton
+                    label="Schedule Call"
+                    variant="emerald"
+                    className="rounded-lg px-3 py-2 text-xs"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* OPV ECOSYSTEM */}
-        <div className="border-y border-[#E5E9E3] py-6">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <div className="border-y border-[#E5E9E3] py-4">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#647586]">
@@ -390,7 +386,7 @@ export default function Footer() {
                 href="https://www.openplotsandvillas.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-2 inline-flex flex-wrap items-center gap-2 text-sm font-bold text-[#263C50] transition hover:text-[#075B3B]"
+                className="group mt-1 inline-flex flex-wrap items-center gap-2 text-sm font-bold text-[#263C50] transition hover:text-[#075B3B]"
               >
                 Open Plots &amp; Villas
 
@@ -410,7 +406,7 @@ export default function Footer() {
         </div>
 
         {/* COPYRIGHT */}
-        <div className="flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
 
           <div>
             <p className="text-xs leading-6 text-[#526577]">

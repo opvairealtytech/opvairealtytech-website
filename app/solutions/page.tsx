@@ -81,12 +81,12 @@ export default function SolutionsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8F6F0] px-4 py-14 text-[#263C50] sm:px-6 sm:py-20">
+    <main className="min-h-screen bg-[#F8F6F0] px-4 py-8 text-[#263C50] sm:px-6">
       <JsonLd data={schema} />
       <div className="mx-auto max-w-7xl">
         <nav
           aria-label="Breadcrumb"
-          className="mb-8 flex flex-wrap justify-center gap-2 text-xs text-[#647586]"
+          className="mb-5 flex flex-wrap justify-center gap-2 text-xs text-[#647586]"
         >
           <Link href="/" className="hover:text-[#075B3B]">
             Home
@@ -110,7 +110,7 @@ export default function SolutionsPage() {
             build, automate, connect, promote, and scale.
           </p>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
             {[
               "Division I • Technology & Intelligence",
               "Division II • Communication & Connectivity",
@@ -126,7 +126,7 @@ export default function SolutionsPage() {
           </div>
         </header>
 
-        <div className="mt-10 grid auto-rows-fr grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-4 grid auto-rows-fr grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {CORE_SOLUTIONS.map((solution) => {
             const Icon = iconMap[solution.id] ?? Sparkles;
 
@@ -158,7 +158,7 @@ export default function SolutionsPage() {
           })}
         </div>
 
-        <div className="mt-14 rounded-3xl border border-[#E5E9E3] bg-white px-6 py-10 text-center shadow-[0_8px_25px_rgba(38,60,80,0.035)] sm:px-10">
+        <div className="mt-5 rounded-3xl border border-[#E5E9E3] bg-white px-6 py-8 text-center shadow-[0_8px_25px_rgba(38,60,80,0.035)] sm:px-10">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#075B3B]">
             Ready to Start Your Project?
           </p>
@@ -169,7 +169,7 @@ export default function SolutionsPage() {
             Connect with our team or schedule a {SITE_CONFIG.consultationSlotLabel.toLowerCase()} (
             {SITE_CONFIG.consultationHours}).
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"

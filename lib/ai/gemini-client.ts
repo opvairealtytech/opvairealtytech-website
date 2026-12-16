@@ -41,13 +41,6 @@ function generateDynamicContext(): string {
     .map((entry) => entry.title)
     .join(", ");
 
-  // Extract recent blog articles
-  const recentBlogs = knowledgeBase
-    .filter((entry) => entry.badge === "Blog")
-    .slice(0, 5)
-    .map((entry) => `- ${entry.title}`)
-    .join("\n");
-
   // Extract recent insights
   const recentInsights = knowledgeBase
     .filter((entry) => entry.badge === "Insight")
@@ -75,9 +68,6 @@ ${industries}
 
 **Products (${CORE_PRODUCTS.length}):**
 ${products}
-
-**Recent Blog Articles:**
-${recentBlogs}
 
 **Recent Insights:**
 ${recentInsights}
@@ -262,10 +252,10 @@ You: Understand as "Need CRM software, what is the price?" and explain CRM servi
 10. Personal & Corporate Brand Strategy - Executive branding, brand development
 
 **Products:**
-1. Open Plots & Villas - AI-powered real estate platform
-2. AARNA GrowthOS - Business growth and operations platform
-3. OPV AI Solutions - AI agents and intelligent automation
-4. OPV Connect - Multi-channel CPaaS platform
+1. Open Plots & Villas - AI-powered real estate discovery platform
+2. AARNA GrowthOS - Real estate CRM and operations platform
+3. OPV AI Solutions - AI agents, chatbots, and intelligent automation
+4. OPV Connect - Multi-tenant omnichannel CPaaS platform
 
 **Industries (10 Industries):** Real Estate, Retail, Healthcare, Education, Manufacturing, Logistics, Enterprise, Banking, IT & Technology, Travel & Tourism
 
@@ -298,9 +288,9 @@ You: Understand as "Need CRM software, what is the price?" and explain CRM servi
 **Product Pages (Website URLs):**
 
 1. **Open Plots & Villas** → https://www.openplotsandvillas.com (external platform)
-2. **AARNA GrowthOS** → /products
-3. **AI Sales Agents** → /products
-4. **Business Automation Systems** → /products
+2. **AARNA GrowthOS** → https://www.aarnainfradevelopers.in/ (and /products#aarna-growthos)
+3. **OPV AI Solutions** → /products#opv-ai-solutions (and /solutions/ai-intelligent-automation)
+4. **OPV Connect — CPaaS** → /products#opv-connect (and /solutions/opv-connect for CPaaS API integration services)
 
 **Case Studies & Portfolio (Available at /case-studies):**
 

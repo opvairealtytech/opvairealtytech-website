@@ -227,11 +227,11 @@ export default function PrivacyPolicyPage() {
       {/* HERO */}
 
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 pb-16 pt-20 sm:px-10 sm:pb-20 sm:pt-24">
+        <div className="mx-auto max-w-7xl px-6 pb-16 pt-5 sm:px-10 sm:pb-10 sm:pt-24">
 
           <nav
             aria-label="Breadcrumb"
-            className="mb-10 flex items-center gap-2 text-xs text-[#647586]"
+            className="mb-6 flex items-center gap-2 text-xs text-[#647586]"
           >
             <Link
               href="/"
@@ -259,14 +259,14 @@ export default function PrivacyPolicyPage() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-sm leading-8 text-[#526577] sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-8 text-[#526577] sm:text-base">
             At OPV AI Realty Tech, we respect your privacy.
             Learn how we collect, use, manage and protect
             information when you interact with our website
             and services.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-xs text-[#647586]">
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-[#647586]">
             <span className="inline-flex items-center gap-2">
               <FileText className="h-4 w-4 text-[#075B3B]" />
               Last Updated: {lastUpdated}
@@ -282,13 +282,13 @@ export default function PrivacyPolicyPage() {
 
       {/* POLICY CONTENT */}
 
-      <section className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
+      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
 
           {/* TABLE OF CONTENTS */}
 
           <aside className="hidden lg:block">
-            <div className="sticky top-28 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6">
+            <div className="sticky top-28 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
 
               <div className="mb-5 flex items-center gap-2">
                 <FileText className="h-5 w-5 text-[#075B3B]" />
@@ -321,7 +321,7 @@ export default function PrivacyPolicyPage() {
 
             {/* INTRODUCTION CARD */}
 
-            <div className="mb-12 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6 sm:p-8">
+            <div className="mb-5 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
               <div className="flex items-start gap-4">
                 <LockKeyhole className="mt-1 h-6 w-6 shrink-0 text-[#075B3B]" />
 
@@ -393,7 +393,7 @@ export default function PrivacyPolicyPage() {
                     )}
 
                     {section.id === "contact" && (
-                      <div className="mt-6 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-5">
+                      <div className="mt-4 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-5">
 
                         <div className="flex items-center gap-3">
                           <Mail className="h-5 w-5 shrink-0 text-[#075B3B]" />
@@ -430,7 +430,7 @@ export default function PrivacyPolicyPage() {
 
             {/* POLICY NOTICE */}
 
-            <div className="mt-12 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6">
+            <div className="mt-5 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
               <div className="flex items-start gap-3">
                 <AlertCircle className="mt-1 h-5 w-5 shrink-0 text-[#C6A052]" />
 
@@ -452,7 +452,7 @@ export default function PrivacyPolicyPage() {
       {/* PRIVACY PRINCIPLES */}
 
       <section className="border-y border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto grid max-w-7xl gap-7 px-6 py-12 sm:grid-cols-3 sm:px-10">
+        <div className="mx-auto grid max-w-7xl gap-5 px-6 py-9 sm:grid-cols-3 sm:px-10">
           {[
             {
               icon: ShieldCheck,
@@ -501,8 +501,8 @@ export default function PrivacyPolicyPage() {
 
       {/* FINAL CTA */}
 
-      <section className="bg-white px-6 py-20 sm:px-10">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-7 py-14 text-center sm:px-14">
+      <section className="bg-white px-6 py-8 sm:px-10">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-5 py-7 text-center sm:px-8">
 
           <h2 className="text-3xl font-extrabold text-[#263C50] sm:text-4xl">
             Questions About Your
@@ -519,7 +519,7 @@ export default function PrivacyPolicyPage() {
 
           <Link
             href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
           >
             Contact Us
             <ArrowRight className="h-4 w-4" />

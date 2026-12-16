@@ -7,8 +7,8 @@ type BrandLogoProps = {
 };
 
 const sizeClasses: Record<NonNullable<BrandLogoProps["size"]>, string> = {
-  header: "h-[56px] w-[133px] sm:h-[70px] sm:w-[166px]",
-  footer: "h-[56px] w-[133px] sm:h-[64px] sm:w-[152px]",
+  header: "h-[44px] w-[136px] sm:h-[52px] sm:w-[160px]",
+  footer: "h-[54px] w-[166px] sm:h-[64px] sm:w-[197px]",
 };
 
 export default function BrandLogo({
@@ -16,15 +16,19 @@ export default function BrandLogo({
   priority = false,
   className = "",
 }: BrandLogoProps) {
-  const hasCreamBackground = size === "footer";
+  const isFooter = size === "footer";
 
   return (
-    <div className={`${hasCreamBackground ? "rounded-lg bg-[#F8F6F0] p-4" : ""} ${hasCreamBackground ? "h-[80px] w-[190px] sm:h-[88px] sm:w-[210px]" : ""} flex items-center justify-center ${className}`.trim()}>
+    <div
+      className={`${
+        isFooter ? "rounded-xl bg-[#F8F6F0] py-1" : ""
+      } inline-flex items-center justify-start ${className}`.trim()}
+    >
       <Image
         src="/images/logo2.png"
         alt="OPV AI Realty Tech"
-        width={708}
-        height={299}
+        width={1462}
+        height={474}
         unoptimized
         loading="eager"
         decoding="sync"

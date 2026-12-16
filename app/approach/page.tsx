@@ -236,12 +236,12 @@ export default function ApproachPage() {
       <JsonLd data={schema} />
       <section
         id="approach"
-        className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+        className="relative overflow-hidden bg-white py-8"
       >
         <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap justify-center gap-2 text-xs text-[#647586]"
+            className="mb-5 flex flex-wrap justify-center gap-2 text-xs text-[#647586]"
           >
             <Link href="/" className="hover:text-[#075B3B]">
               Home
@@ -267,7 +267,7 @@ export default function ApproachPage() {
               </span>
             </h1>
 
-          <p className="mt-6 text-base leading-8 text-[#526577] sm:text-lg">
+          <p className="mt-4 text-base leading-8 text-[#526577] sm:text-lg">
             We follow a structured, business-focused
             approach to understand your requirements,
             design the right solution and build
@@ -280,14 +280,14 @@ export default function ApproachPage() {
             EIGHT DELIVERY STAGES
         ====================================== */}
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => {
             const Icon = step.icon;
 
             return (
               <article
                 key={step.number}
-                className="group flex h-full flex-col rounded-2xl border border-[#E5E9E3] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_15px_40px_rgba(38,60,80,0.07)]"
+                className="group flex h-full flex-col rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_15px_40px_rgba(38,60,80,0.07)]"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
@@ -299,7 +299,7 @@ export default function ApproachPage() {
                   </span>
                 </div>
 
-                <h2 className="mt-6 text-xl font-extrabold text-[#263C50]">
+                <h2 className="mt-4 text-xl font-extrabold text-[#263C50]">
                   {step.title}
                 </h2>
 
@@ -342,8 +342,8 @@ export default function ApproachPage() {
             OPV DELIVERY FRAMEWORK
         ====================================== */}
 
-        <div className="mt-16 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-8 sm:p-12">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div className="mt-4 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
+          <div className="grid gap-4 sm:gap-5 lg:grid-cols-2 lg:items-center">
 
             {/* FRAMEWORK INTRODUCTION */}
 
@@ -370,7 +370,7 @@ export default function ApproachPage() {
 
               <Link
                 href="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#06472F]"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#06472F]"
               >
                 Start Your Project
                 <ArrowRight size={17} />
@@ -379,12 +379,12 @@ export default function ApproachPage() {
 
             {/* FOUR DELIVERY PHASES */}
 
-            <div className="rounded-2xl border border-[#E5E9E3] bg-white p-6 sm:p-8">
+            <div className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#647586]">
                 Our Delivery Framework
               </p>
 
-              <div className="mt-7 space-y-4">
+              <div className="mt-4 space-y-4">
                 {deliveryPhases.map((phase, index) => (
                   <div
                     key={phase.title}
@@ -418,7 +418,7 @@ export default function ApproachPage() {
             FOUR DELIVERY PRINCIPLES
         ====================================== */}
 
-        <div className="mt-20">
+        <div className="mt-4">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               What Guides Us
@@ -429,11 +429,11 @@ export default function ApproachPage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((principle, index) => (
               <article
                 key={principle.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:border-[#075B3B]/25 hover:shadow-[0_10px_30px_rgba(38,60,80,0.05)]"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition hover:border-[#075B3B]/25 hover:shadow-[0_10px_30px_rgba(38,60,80,0.05)]"
               >
                 <p className="text-sm font-extrabold text-[#C6A052]">
                   0{index + 1}
@@ -455,7 +455,7 @@ export default function ApproachPage() {
             FINAL CALL TO ACTION
         ====================================== */}
 
-        <div className="mt-20 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-6 py-12 text-center sm:px-10 sm:py-14">
+        <div className="mt-4 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-5 py-7 text-center sm:px-8 sm:py-8">
           <h2 className="text-2xl font-extrabold text-[#263C50] sm:text-3xl">
             Have a Business Challenge We Can Solve?
           </h2>
@@ -466,7 +466,7 @@ export default function ApproachPage() {
             approach for your organization.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"

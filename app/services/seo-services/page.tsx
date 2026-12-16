@@ -345,10 +345,10 @@ export default function SEODigitalGrowthPage() {
       <JsonLd data={structuredData} />
 
       {/* HERO */}
-      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-28">
+      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           {/* Visible breadcrumb (matches BreadcrumbList schema) */}
-          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-[#647586]">
+          <nav aria-label="Breadcrumb" className="mb-5 text-xs text-[#647586]">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -368,7 +368,7 @@ export default function SEODigitalGrowthPage() {
             </ol>
           </nav>
 
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
             <TrendingUp className="h-4 w-4" aria-hidden="true" />
             SEO, AEO &amp; Digital Growth
           </div>
@@ -381,14 +381,14 @@ export default function SEODigitalGrowthPage() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
             OPV AI Realty Tech helps businesses in Hyderabad and across India
             rank higher on Google, appear in Google Maps and get recommended by
             AI assistants like ChatGPT and Gemini, with technical SEO, local
             SEO, content and AI search optimisation.
           </p>
 
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-4 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/contact"
               className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -405,7 +405,7 @@ export default function SEODigitalGrowthPage() {
             </Link>
           </div>
 
-          <p className="mt-8 inline-flex items-center gap-2 text-sm text-[#647586]">
+          <p className="mt-5 inline-flex items-center gap-2 text-sm text-[#647586]">
             <MapPin className="h-4 w-4 text-[#075B3B]" aria-hidden="true" />
             Madhapur, Hyderabad · Serving clients across India
           </p>
@@ -413,8 +413,8 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Search Visibility &amp; Digital Strategy
@@ -424,7 +424,7 @@ export default function SEODigitalGrowthPage() {
               Help the Right Customers Find Your Business Online
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               A website alone doesn&apos;t bring customers. If your pages
               don&apos;t appear when people search for your services, those
               enquiries go to competitors.
@@ -444,10 +444,10 @@ export default function SEODigitalGrowthPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl bg-[#075B3B] p-8 text-white shadow-[0_18px_50px_rgba(7,91,59,0.16)] sm:p-10">
+          <div className="rounded-3xl bg-[#075B3B] p-4 text-white shadow-[0_18px_50px_rgba(7,91,59,0.16)] sm:p-5">
             <TrendingUp className="h-12 w-12 text-[#C6A052]" aria-hidden="true" />
 
-            <h3 className="mt-7 text-2xl font-extrabold sm:text-3xl">
+            <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">
               Better Visibility.{" "}
               <span className="block text-[#C6A052]">
                 More Qualified Enquiries.
@@ -459,7 +459,7 @@ export default function SEODigitalGrowthPage() {
               buyers, not just traffic.
             </p>
 
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-5 space-y-4">
               {[
                 "Technical and on-page SEO",
                 "Local SEO and Google Business Profile",
@@ -479,9 +479,9 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* SERVICES */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Our Digital Growth Services
             </span>
@@ -496,20 +496,20 @@ export default function SEODigitalGrowthPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((item) => {
               const Icon = item.icon;
 
               return (
                 <article
                   key={item.title}
-                  className="group rounded-2xl border border-[#E5E9E3] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_18px_45px_rgba(38,60,80,0.08)]"
+                  className="group rounded-2xl border border-[#E5E9E3] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_18px_45px_rgba(38,60,80,0.08)]"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
-                    <Icon className="h-7 w-7" aria-hidden="true" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold text-[#263C50]">
+                  <h3 className="mt-4 text-xl font-extrabold text-[#263C50]">
                     {item.title}
                   </h3>
 
@@ -524,8 +524,8 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* SEO ACTIVITIES */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               SEO Checklist
@@ -541,7 +541,7 @@ export default function SEODigitalGrowthPage() {
               for your website.
             </p>
 
-            <div className="mt-8 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6">
+            <div className="mt-5 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
               <div className="flex items-center gap-3">
                 <Layers className="h-5 w-5 text-[#C6A052]" aria-hidden="true" />
                 <h3 className="text-lg font-extrabold text-[#263C50]">
@@ -578,9 +578,9 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* SEO VS AEO VS GEO */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-6xl px-6 sm:px-10">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
+          <div className="mx-auto mb-6 max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               <Scale className="h-4 w-4 text-[#C6A052]" aria-hidden="true" />
               Comparison
@@ -638,7 +638,7 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* INDUSTRIES */}
-      <section className="py-20 sm:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
@@ -655,11 +655,11 @@ export default function SEODigitalGrowthPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((item) => (
               <article
                 key={item.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_14px_35px_rgba(38,60,80,0.07)]"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_14px_35px_rgba(38,60,80,0.07)]"
               >
                 <div className="flex items-center gap-3">
                   <Building2
@@ -678,7 +678,7 @@ export default function SEODigitalGrowthPage() {
             ))}
           </div>
 
-          <p className="mt-8 text-center text-sm text-[#526577]">
+          <p className="mt-5 text-center text-sm text-[#526577]">
             Marketing property projects?{" "}
             <Link
               href="/industries/real-estate"
@@ -692,8 +692,8 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* BENEFITS */}
-      <section className="bg-[#075B3B] py-20 text-white sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="bg-[#075B3B] py-8 text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#C6A052]">
               Business Benefits
@@ -708,7 +708,7 @@ export default function SEODigitalGrowthPage() {
               makes it one of the most cost-effective ways to grow enquiries.
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 text-sm text-white/80">
+            <div className="mt-4 inline-flex items-center gap-2 text-sm text-white/80">
               <BarChart3
                 className="h-4 w-4 text-[#C6A052]"
                 aria-hidden="true"
@@ -734,9 +734,9 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* PROCESS */}
-      <section className="py-20 sm:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Our Approach
             </span>
@@ -750,7 +750,7 @@ export default function SEODigitalGrowthPage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <span className="text-3xl font-extrabold text-[#C6A052]">
                   {step.number}
@@ -770,9 +770,9 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* FAQ */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Common Questions
             </span>
@@ -786,7 +786,7 @@ export default function SEODigitalGrowthPage() {
             {faqs.map((faq) => (
               <article
                 key={faq.question}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <h3 className="text-base font-extrabold text-[#263C50]">
                   {faq.question}
@@ -802,7 +802,7 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* RELATED SERVICES */}
-      <section className="border-b border-[#E5E9E3] py-12">
+      <section className="border-b border-[#E5E9E3] py-9">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-xl font-extrabold text-[#263C50]">
             Explore Related Solutions
@@ -854,13 +854,13 @@ export default function SEODigitalGrowthPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-white px-6 py-20 sm:px-10">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-7 py-14 text-center sm:px-14">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
-            <Lightbulb className="h-7 w-7" aria-hidden="true" />
+      <section className="bg-white px-6 py-8 sm:px-10">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-5 py-7 text-center sm:px-8">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
+            <Lightbulb className="h-5 w-5" aria-hidden="true" />
           </div>
 
-          <h2 className="mt-6 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
             Want More Customers to Find You Online?
           </h2>
 
@@ -869,7 +869,7 @@ export default function SEODigitalGrowthPage() {
             audit and show you the fixes that will make the biggest difference.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"

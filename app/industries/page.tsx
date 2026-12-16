@@ -25,8 +25,7 @@ import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "Industries We Serve | AI & Technology Solutions | OPV AI Realty Tech",
+  title: "Industries We Serve | AI & Technology Solutions",
   description:
     "Discover industry-focused technology solutions from OPV AI Realty Tech across 10 industries, including AI automation, custom software, SaaS, CRM, ERP and digital transformation for businesses.",
   alternates: {
@@ -46,7 +45,7 @@ const industries = [
   {
     icon: Landmark,
     number: "01",
-    title: "Banking, Finance & Professional Services",
+    title: "Banking & Financial Services",
     description:
       "Digital systems for financial firms and service providers that need structured customer, operational and compliance-ready workflows.",
     solutions: [
@@ -276,11 +275,11 @@ export default function IndustriesPage() {
       />
 
       {/* HERO */}
-      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-16 sm:py-24">
+      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <nav
             aria-label="Breadcrumb"
-            className="mb-7 flex flex-wrap gap-2 text-xs text-[#647586]"
+            className="mb-4 flex flex-wrap gap-2 text-xs text-[#647586]"
           >
             <Link href="/" className="hover:text-[#075B3B]">
               Home
@@ -291,7 +290,7 @@ export default function IndustriesPage() {
             </span>
           </nav>
 
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
             <Building2 className="h-4 w-4" />
             Industries We Serve
           </div>
@@ -303,13 +302,13 @@ export default function IndustriesPage() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
             Every industry has different challenges and opportunities. OPV AI
             Realty Tech builds intelligent software, automation and digital
             solutions shaped around the operations of modern businesses.
           </p>
 
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-4 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/contact"
               className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -329,8 +328,8 @@ export default function IndustriesPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Industry-Focused Technology
@@ -340,7 +339,7 @@ export default function IndustriesPage() {
               Technology That Adapts to Your Industry
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Businesses operate differently across industries. Their customers,
               workflows, information systems and operational requirements are
               rarely the same.
@@ -359,10 +358,10 @@ export default function IndustriesPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl bg-[#075B3B] p-8 text-white shadow-[0_18px_50px_rgba(7,91,59,0.16)] sm:p-10">
+          <div className="rounded-3xl bg-[#075B3B] p-4 text-white shadow-[0_18px_50px_rgba(7,91,59,0.16)] sm:p-5">
             <Lightbulb className="h-12 w-12 text-[#C6A052]" />
 
-            <h3 className="mt-7 text-2xl font-extrabold sm:text-3xl">
+            <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">
               Understand the Industry.
               <span className="block text-[#C6A052]">
                 Build the Right Solution.
@@ -375,7 +374,7 @@ export default function IndustriesPage() {
               objectives.
             </p>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-5 space-y-4">
               {[
                 "Industry-focused software solutions",
                 "AI and automation capabilities",
@@ -395,9 +394,9 @@ export default function IndustriesPage() {
       </section>
 
       {/* INDUSTRIES GRID */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Industries &amp; Business Sectors
             </span>
@@ -412,18 +411,18 @@ export default function IndustriesPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {industries.map((industry) => {
               const Icon = industry.icon;
 
               return (
                 <article
                   key={industry.number}
-                  className="group flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_18px_45px_rgba(38,60,80,0.08)]"
+                  className="group flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_18px_45px_rgba(38,60,80,0.08)]"
                 >
                   <div className="flex items-center justify-between">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
 
                     <span className="text-sm font-extrabold text-[#C6A052]">
@@ -431,7 +430,7 @@ export default function IndustriesPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold text-[#263C50]">
+                  <h3 className="mt-4 text-xl font-extrabold text-[#263C50]">
                     {industry.title}
                   </h3>
 
@@ -439,7 +438,7 @@ export default function IndustriesPage() {
                     {industry.description}
                   </p>
 
-                  <div className="mt-6 border-t border-[#E5E9E3] pt-5">
+                  <div className="mt-4 border-t border-[#E5E9E3] pt-5">
                     <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#075B3B]">
                       Relevant Solutions
                     </h4>
@@ -459,7 +458,7 @@ export default function IndustriesPage() {
 
                   <Link
                     href={industry.href}
-                    className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#075B3B] transition group-hover:gap-3"
+                    className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-[#075B3B] transition group-hover:gap-3"
                   >
                     Explore Industry
                     <ArrowRight className="h-4 w-4" />
@@ -472,9 +471,9 @@ export default function IndustriesPage() {
       </section>
 
       {/* CORE CAPABILITIES */}
-      <section className="py-20 sm:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Our Technology Capabilities
             </span>
@@ -489,17 +488,17 @@ export default function IndustriesPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {capabilities.map((item) => {
               const Icon = item.icon;
 
               return (
                 <article
                   key={item.title}
-                  className="group rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_14px_35px_rgba(38,60,80,0.07)]"
+                  className="group rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_14px_35px_rgba(38,60,80,0.07)]"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-lg font-extrabold text-[#263C50]">
@@ -517,8 +516,8 @@ export default function IndustriesPage() {
       </section>
 
       {/* REAL ESTATE FOCUS */}
-      <section className="bg-[#075B3B] py-20 text-white sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="bg-[#075B3B] py-8 text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#C6A052]">
               Our Flagship Industry Focus
@@ -528,7 +527,7 @@ export default function IndustriesPage() {
               Real Estate Technology &amp; Digital Platforms
             </h2>
 
-            <p className="mt-6 leading-8 text-white/80">
+            <p className="mt-4 leading-8 text-white/80">
               Real estate is an important industry focus within OPV&apos;s
               technology ecosystem. Digital property platforms bring property
               information, customer enquiries and business workflows together.
@@ -542,21 +541,21 @@ export default function IndustriesPage() {
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-white"
+              className="mt-5 inline-flex items-center gap-3 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-white"
             >
               Discuss a Real Estate Project
               <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-white/15 bg-white/10 p-8 backdrop-blur-sm sm:p-10">
+          <div className="rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm sm:p-5">
             <Home className="h-12 w-12 text-[#C6A052]" />
 
-            <h3 className="mt-7 text-2xl font-extrabold">
+            <h3 className="mt-4 text-2xl font-extrabold">
               Real Estate Technology Solutions
             </h3>
 
-            <div className="mt-7 space-y-4">
+            <div className="mt-4 space-y-4">
               {[
                 "Property websites and digital portals",
                 "Mobile application development",
@@ -576,9 +575,9 @@ export default function IndustriesPage() {
       </section>
 
       {/* WHY OPV */}
-      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-20 sm:py-24">
+      <section className="border-b border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Why OPV AI Realty Tech
             </span>
@@ -609,9 +608,9 @@ export default function IndustriesPage() {
             ].map((item) => (
               <article
                 key={item.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
-                <CheckCircle2 className="h-7 w-7 text-[#075B3B]" />
+                <CheckCircle2 className="h-5 w-5 text-[#075B3B]" />
 
                 <h3 className="mt-5 text-lg font-extrabold text-[#263C50]">
                   {item.title}
@@ -627,9 +626,9 @@ export default function IndustriesPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 sm:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Common Questions
             </span>
@@ -643,7 +642,7 @@ export default function IndustriesPage() {
             {faqs.map((faq) => (
               <article
                 key={faq.question}
-                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <h3 className="text-base font-extrabold text-[#263C50]">
                   {faq.question}
@@ -659,13 +658,13 @@ export default function IndustriesPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-white px-6 pb-24 sm:px-10">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-7 py-14 text-center sm:px-14">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
-            <Lightbulb className="h-7 w-7" />
+      <section className="bg-white px-6 pb-12 sm:px-10 sm:pb-14">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-5 py-7 text-center sm:px-8">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
+            <Lightbulb className="h-5 w-5" />
           </div>
 
-          <h2 className="mt-6 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
             Let&apos;s Build the Right Technology for Your Industry
           </h2>
 
@@ -675,7 +674,7 @@ export default function IndustriesPage() {
             project.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"

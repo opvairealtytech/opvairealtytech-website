@@ -110,17 +110,17 @@ const ourWorkLinks = [
   },
   {
     title: "Client Success Stories",
-    description: "Real-world impact and results",
+    description: "Real-world implementations and verified outcomes",
     href: "/case-studies",
   },
   {
     title: "Product Case Studies",
-    description: "Technology initiatives and platforms",
-    href: "/products",
+    description: "Deep-dives into OPV platforms and architecture",
+    href: "/case-studies#product-case-studies",
   },
   {
-    title: "Testimonials & Reviews",
-    description: "Client feedback and experiences",
+    title: "Project Portfolio",
+    description: "Client reviews and live deployments",
     href: "/#reviews",
   },
 ];
@@ -141,10 +141,6 @@ const companyLinks = [
   {
     title: "Insights",
     href: "/insights",
-  },
-  {
-    title: "Blog & Articles",
-    href: "/blog",
   },
 ];
 
@@ -464,6 +460,10 @@ export default function Navbar() {
                         />
                       </div>
 
+                      <span className="mb-2 inline-block w-fit rounded-full bg-[#F8F6F0] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#075B3B]">
+                        {item.division}
+                      </span>
+
                       <h3 className="text-[13px] font-bold leading-snug tracking-tight text-[#263C50] transition-colors group-hover:text-[#075B3B]">
                         {item.title}
                       </h3>
@@ -628,21 +628,23 @@ export default function Navbar() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              <div className="grid grid-cols-4 gap-4">
                 {ourWorkLinks.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={closeAll}
-                    className={`${megaCardClass} p-5`}
+                    className={`${megaCardClass} flex h-full flex-col justify-between p-5`}
                   >
-                    <h3 className="text-[13px] font-bold text-[#263C50] group-hover:text-[#075B3B]">
-                      {item.title}
-                    </h3>
+                    <div>
+                      <h3 className="text-[13px] font-bold text-[#263C50] group-hover:text-[#075B3B]">
+                        {item.title}
+                      </h3>
 
-                    <p className="mt-2 text-[11px] leading-6 text-[#607080]">
-                      {item.description}
-                    </p>
+                      <p className="mt-2 text-[11px] leading-6 text-[#607080]">
+                        {item.description}
+                      </p>
+                    </div>
 
                     <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-semibold text-[#075B3B]">
                       View

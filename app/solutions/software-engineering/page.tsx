@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -346,8 +347,8 @@ export default function SoftwareEngineeringPage() {
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -377,21 +378,21 @@ export default function SoftwareEngineeringPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Code2 className="h-4 w-4" />
                 Service 02 · Software &amp; Product Engineering
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Software &amp; Product Engineering
                 <span className="mt-3 block text-[#075B3B]">
                   From Business Ideas to Powerful Digital Products.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
                 Design and engineer reliable, scalable and customized software
                 solutions aligned with business objectives, industry
                 requirements and long-term growth.
@@ -404,7 +405,7 @@ export default function SoftwareEngineeringPage() {
                 to scale.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -422,14 +423,14 @@ export default function SoftwareEngineeringPage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Hyderabad, Telangana · Serving businesses across India
               </p>
             </div>
 
             {/* SOFTWARE ARCHITECTURE VISUAL */}
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.07)]">
               <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -440,11 +441,11 @@ export default function SoftwareEngineeringPage() {
                   </h2>
                 </div>
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Layers3 className="h-7 w-7" />
+                  <Layers3 className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-7 space-y-3">
+              <div className="mt-4 space-y-3">
                 {[
                   {
                     icon: Layers3,
@@ -502,7 +503,7 @@ export default function SoftwareEngineeringPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -511,7 +512,7 @@ export default function SoftwareEngineeringPage() {
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
               Software That Solves Real Business Challenges
             </h2>
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Every business has its own processes,
               customers and objectives. Custom
               software provides flexibility to create
@@ -527,10 +528,10 @@ export default function SoftwareEngineeringPage() {
       {/* SERVICES */}
       <section
         id="services"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Key Capabilities
             </p>
@@ -544,24 +545,24 @@ export default function SoftwareEngineeringPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
                       {service.number}
                     </span>
                   </div>
-                  <h3 className="mt-6 text-xl font-extrabold">
+                  <h3 className="mt-4 text-xl font-extrabold">
                     {service.title}
                   </h3>
                   <p className="mt-4 text-sm leading-8 text-[#526577]">
@@ -575,8 +576,8 @@ export default function SoftwareEngineeringPage() {
       </section>
 
       {/* PRODUCT TYPES */}
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Digital Products
@@ -584,7 +585,7 @@ export default function SoftwareEngineeringPage() {
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
               What Can We Build for Your Business?
             </h2>
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Whether you are starting with a new
               idea or improving an existing process,
               we can help define a suitable digital
@@ -592,7 +593,7 @@ export default function SoftwareEngineeringPage() {
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Share Your Requirements
               <ArrowRight className="h-4 w-4" />
@@ -616,9 +617,9 @@ export default function SoftwareEngineeringPage() {
       </section>
 
       {/* BENEFITS */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Engineering Principles
             </p>
@@ -633,11 +634,11 @@ export default function SoftwareEngineeringPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Principle {String(index + 1).padStart(2, "0")}
@@ -655,9 +656,9 @@ export default function SoftwareEngineeringPage() {
       </section>
 
       {/* DEVELOPMENT PROCESS */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Development Process
             </p>
@@ -675,7 +676,7 @@ export default function SoftwareEngineeringPage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -692,10 +693,54 @@ export default function SoftwareEngineeringPage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Engineering Scope Clarity"
+        heading="Enterprise Software, MVPs & API Engineering vs. Websites"
+        subheading="Choosing the right engineering track—separating backend-heavy business software and API modernization from marketing websites and UI builds."
+        cards={[
+          {
+            number: "01",
+            badge: "Enterprise Software",
+            title: "Bespoke Internal & Operational Systems",
+            description:
+              "Multi-role applications for complex approvals, billing engines, domain workflows, and auditability.",
+            points: [
+              "Complex domain data models & state machines",
+              "Role-based permissions & compliance logs",
+              "Long-term maintainability & test suites",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Startup MVPs",
+            title: "Product Validation & v1 Architecture",
+            description:
+              "Lean, production-capable v1 builds engineered so early traction never forces a full rewrite.",
+            points: [
+              "Scoped core workflows shipped in milestones",
+              "Clean API contracts ready for mobile & SaaS growth",
+              "Analytics & feedback loops built in",
+            ],
+          },
+          {
+            number: "03",
+            badge: "API & Modernization",
+            title: "Legacy Refactoring & System Bridges",
+            description:
+              "Connect aging ERPs, databases, and third-party services through reliable REST/webhook layers.",
+            points: [
+              "Incremental strangler-pattern migrations",
+              "Automated QA regression & contract testing",
+              "For marketing sites & mobile UI, see Web & Mobile Development",
+            ],
+          },
+        ]}
+      />
+
       {/* FAQs */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -713,7 +758,7 @@ export default function SoftwareEngineeringPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -734,7 +779,7 @@ export default function SoftwareEngineeringPage() {
       </section>
 
       {/* RELATED SOLUTIONS */}
-      <section className="py-16">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -745,7 +790,7 @@ export default function SoftwareEngineeringPage() {
             and cloud technology.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -763,24 +808,24 @@ export default function SoftwareEngineeringPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Have an Idea for Your Next Software Product?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us what you want to build.
             Explore your requirements,
             technical possibilities and
             a practical development approach.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -801,7 +846,7 @@ export default function SoftwareEngineeringPage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
           <p className="mt-2 text-sm font-medium text-white/80">

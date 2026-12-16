@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -422,8 +423,8 @@ export default function CRMERPBusinessSystemsPage() {
       ==================================== */}
 
       <section className="relative border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -453,21 +454,21 @@ export default function CRMERPBusinessSystemsPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Layers3 className="h-4 w-4" />
                 Service 04 · CRM, ERP &amp; Business Systems
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 CRM, ERP &amp; Business Systems
                 <span className="mt-3 block text-[#075B3B]">
                   Connect Your Business. Control Your Growth.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
                 Streamline business operations, customer relationships, sales
                 processes and organizational management through connected
                 business systems.
@@ -480,7 +481,7 @@ export default function CRMERPBusinessSystemsPage() {
                 systems tailored around how your teams work.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -498,7 +499,7 @@ export default function CRMERPBusinessSystemsPage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Madhapur, Hyderabad · Serving businesses across India
               </p>
@@ -506,7 +507,7 @@ export default function CRMERPBusinessSystemsPage() {
 
             {/* HERO FEATURE PANEL */}
 
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.07)]">
               <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -518,11 +519,11 @@ export default function CRMERPBusinessSystemsPage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Layers3 className="h-7 w-7" />
+                  <Layers3 className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-7 grid grid-cols-2 gap-4">
+              <div className="mt-4 grid grid-cols-2 gap-4">
                 {[
                   {
                     icon: Users,
@@ -579,7 +580,7 @@ export default function CRMERPBusinessSystemsPage() {
           INTRODUCTION
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -590,7 +591,7 @@ export default function CRMERPBusinessSystemsPage() {
               Connect Your Customers, Teams and Operations
             </h2>
 
-            <p className="mt-6 text-base leading-8 text-[#526577]">
+            <p className="mt-4 text-base leading-8 text-[#526577]">
               When customer records, sales activities, inventory
               information and operational workflows are spread
               across disconnected tools, business coordination
@@ -612,9 +613,9 @@ export default function CRMERPBusinessSystemsPage() {
           CRM VS ERP
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Understanding Business Systems
             </p>
@@ -630,13 +631,13 @@ export default function CRMERPBusinessSystemsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            <article className="rounded-2xl border border-[#E5E9E3] bg-white p-8">
+          <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5">
               <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                <Users className="h-7 w-7" />
+                <Users className="h-5 w-5" />
               </div>
 
-              <h3 className="mt-6 text-2xl font-extrabold">
+              <h3 className="mt-4 text-2xl font-extrabold">
                 CRM — Customer Relationship Management
               </h3>
 
@@ -646,7 +647,7 @@ export default function CRMERPBusinessSystemsPage() {
                 and customer-facing workflows.
               </p>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-4 space-y-3">
                 {[
                   "Lead and enquiry tracking",
                   "Customer information management",
@@ -665,12 +666,12 @@ export default function CRMERPBusinessSystemsPage() {
               </ul>
             </article>
 
-            <article className="rounded-2xl border border-[#E5E9E3] bg-white p-8">
+            <article className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5">
               <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                <Building2 className="h-7 w-7" />
+                <Building2 className="h-5 w-5" />
               </div>
 
-              <h3 className="mt-6 text-2xl font-extrabold">
+              <h3 className="mt-4 text-2xl font-extrabold">
                 ERP — Enterprise Resource Planning
               </h3>
 
@@ -680,7 +681,7 @@ export default function CRMERPBusinessSystemsPage() {
                 and operational information.
               </p>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-4 space-y-3">
                 {[
                   "Inventory and procurement",
                   "Finance and administration",
@@ -706,9 +707,9 @@ export default function CRMERPBusinessSystemsPage() {
           SERVICES
       ==================================== */}
 
-      <section id="services" className="scroll-mt-24 py-20 lg:py-24">
+      <section id="services" className="scroll-mt-24 py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Key Capabilities
             </p>
@@ -724,25 +725,25 @@ export default function CRMERPBusinessSystemsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
                       {service.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold">
+                  <h3 className="mt-4 text-xl font-extrabold">
                     {service.title}
                   </h3>
 
@@ -760,9 +761,9 @@ export default function CRMERPBusinessSystemsPage() {
           BUSINESS FUNCTIONS
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Across Your Organization
             </p>
@@ -778,14 +779,14 @@ export default function CRMERPBusinessSystemsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {businessFunctions.map((area) => {
               const Icon = area.icon;
 
               return (
                 <article
                   key={area.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
                 >
                   <div className="flex items-center gap-4">
                     <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
@@ -797,7 +798,7 @@ export default function CRMERPBusinessSystemsPage() {
                     </h3>
                   </div>
 
-                  <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                     {area.items.map((item) => (
                       <li
                         key={item}
@@ -819,9 +820,9 @@ export default function CRMERPBusinessSystemsPage() {
           INDUSTRY APPLICATIONS
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Industry Applications
             </p>
@@ -873,7 +874,7 @@ export default function CRMERPBusinessSystemsPage() {
             ].map((industry) => (
               <article
                 key={industry.title}
-                className="flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <h3 className="text-lg font-extrabold">
                   {industry.title}
@@ -900,9 +901,9 @@ export default function CRMERPBusinessSystemsPage() {
           BENEFITS
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Value
             </p>
@@ -918,11 +919,11 @@ export default function CRMERPBusinessSystemsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Benefit {String(index + 1).padStart(2, "0")}
@@ -945,9 +946,9 @@ export default function CRMERPBusinessSystemsPage() {
           IMPLEMENTATION PROCESS
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Development Approach
             </p>
@@ -967,7 +968,7 @@ export default function CRMERPBusinessSystemsPage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -990,8 +991,8 @@ export default function CRMERPBusinessSystemsPage() {
           SECURITY & ACCESS CONTROL
       ==================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Responsible System Design
@@ -1001,7 +1002,7 @@ export default function CRMERPBusinessSystemsPage() {
               Business Software with Security in Mind
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               CRM and ERP systems often contain important
               customer, employee and operational information.
               Security requirements should be considered
@@ -1040,9 +1041,9 @@ export default function CRMERPBusinessSystemsPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-[#E5E9E3] bg-white p-6"
+                  className="rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
                 >
-                  <Icon className="h-7 w-7 text-[#075B3B]" />
+                  <Icon className="h-5 w-5 text-[#075B3B]" />
                   <h3 className="mt-4 font-bold">
                     {item.title}
                   </h3>
@@ -1053,13 +1054,69 @@ export default function CRMERPBusinessSystemsPage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Deployed CRM Evidence"
+        heading="AARNA GrowthOS: Real-World CRM & Operations"
+        subheading="A practical look at how our custom CRM & business systems connect lead capture, field teams, channel partners, and leadership reporting."
+        previews={[
+          {
+            tag: "Live Client Deployment • Aarna Infra Developers",
+            title: "AARNA GrowthOS Operations & CRM Suite",
+            description:
+              "Built to replace disconnected spreadsheets and manual partner tracking—uniting enquiry pipelines, project inventory, site visits, payments, and commission workflows in one workspace.",
+            image: "/images/aarna-crm-preview.png",
+            imageAlt: "AARNA GrowthOS real estate CRM dashboard interface",
+            ctaLabel: "Read AARNA GrowthOS Case Study",
+            ctaHref: "/case-studies",
+          },
+        ]}
+        cards={[
+          {
+            number: "01",
+            badge: "Lead Pipeline",
+            title: "Omnichannel Enquiry Capture & Assignment",
+            description:
+              "Automatically routes website, property portal, and campaign enquiries to sales executives without duplicate rows.",
+            points: [
+              "Instant source tagging & duplicate detection",
+              "Automated WhatsApp/SMS acknowledgement",
+              "Follow-up SLA reminders & escalation rules",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Partner & Inventory",
+            title: "Channel Partner & Unit Availability Portals",
+            description:
+              "Gives internal teams and external partners scoped live visibility into available units, holds, and bookings.",
+            points: [
+              "Role-based partner submission & tracking",
+              "Real-time plot/unit status synchronization",
+              "Transparent milestone & commission ledgers",
+            ],
+          },
+          {
+            number: "03",
+            badge: "Operations BI",
+            title: "Sales, Payments & Executive Dashboards",
+            description:
+              "Connects site visits, booking schedules, payment milestones, and collection reports in one view.",
+            points: [
+              "Stage-by-stage funnel conversion reporting",
+              "Scheduled payment & receipt tracking",
+              "Exportable finance & management summaries",
+            ],
+          },
+        ]}
+      />
+
       {/* ====================================
           FAQ SECTION
       ==================================== */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -1079,7 +1136,7 @@ export default function CRMERPBusinessSystemsPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -1105,7 +1162,7 @@ export default function CRMERPBusinessSystemsPage() {
           RELATED SOLUTIONS
       ==================================== */}
 
-      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-16">
+      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -1117,7 +1174,7 @@ export default function CRMERPBusinessSystemsPage() {
             cloud infrastructure and business intelligence.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -1139,24 +1196,24 @@ export default function CRMERPBusinessSystemsPage() {
           FINAL CTA
       ==================================== */}
 
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Build Smarter Business Systems?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us about your CRM, ERP, sales
             management or operational software
             requirements. Explore a solution designed
             around your business goals.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -1179,7 +1236,7 @@ export default function CRMERPBusinessSystemsPage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

@@ -4,7 +4,6 @@ import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
 import { SITE_CONFIG } from "@/lib/site";
 import CalendlyButton from "../components/contact/CalendlyButton";
 import JsonLd from "@/app/components/shared/JsonLd";
-import ReviewsSection from "../components/home/ReviewsSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
     absolute: "Our Products | OPV AI Realty Tech Private Limited",
   },
   description:
-    "Explore OPV AI Realty Tech products and digital platforms, including Open Plots & Villas, AARNA GrowthOS, OPV AI Solutions, and OPV Connect CPaaS.",
+    "Explore OPV AI Realty Tech products and digital platforms, including AARNA GrowthOS, Open Plots & Villas, OPV AI Solutions, and OPV Connect CPaaS.",
   alternates: {
     canonical: "/products",
   },
@@ -50,42 +49,45 @@ export const metadata: Metadata = {
 
 const products = [
   {
+    id: "aarna-growthos",
     number: "01",
     name: "AARNA GrowthOS",
     category: "Business Growth Platform",
     status: "Live Platform",
     description:
-      "A business growth and operations platform initiative focused on connecting digital workflows, operational activities and technology-enabled business management.",
+      "A real estate CRM and operations management platform connecting enquiry pipelines, site visits, sales workflows, channel partners, and executive reporting.",
     icon: ChartNoAxesCombined,
     features: [
-      "Digital business workflows",
-      "Growth-oriented technology",
-      "Business process integration",
-      "Technology-enabled operations",
+      "Leads, site visits & sales pipeline",
+      "Channel partner & commission tracking",
+      "Automated follow-up workflows",
+      "Real-time operational dashboards",
     ],
     href: "https://www.aarnainfradevelopers.in/",
     external: true,
     label: "Explore Live Platform",
   },
   {
+    id: "open-plots-and-villas",
     number: "02",
     name: "Open Plots & Villas",
     category: "Real Estate Technology",
     status: "Live Platform",
     description:
-      "An AI-powered real estate discovery platform connecting property seekers, owners, builders, developers and property professionals through digital property experiences.",
+      "An AI-powered real estate discovery portal and Android mobile app connecting property seekers, owners, builders, developers, and agents across India.",
     icon: Building2,
     features: [
-      "Digital property discovery",
-      "Property listing experiences",
-      "AI-assisted real estate solutions",
-      "Web and mobile platform experiences",
+      "Location-based property discovery",
+      "Verified plots, villas & land listings",
+      "AI-assisted buyer & seller workflows",
+      "Web portal and Android mobile app",
     ],
     href: "https://www.openplotsandvillas.com",
     external: true,
     label: "Explore Live Platform",
   },
   {
+    id: "opv-ai-solutions",
     number: "03",
     name: "OPV AI Solutions",
     category: "Artificial Intelligence",
@@ -104,22 +106,23 @@ const products = [
     label: "Explore AI Solutions",
   },
   {
+    id: "opv-connect",
     number: "04",
     name: "OPV Connect — CPaaS",
     category: "Omnichannel CPaaS Platform",
-    status: "Multi-Tenant CPaaS",
+    status: "Enterprise Onboarding",
     description:
-      "An AI-powered multi-tenant CPaaS platform uniting WhatsApp Business API, Smart OTP authentication fallback, SMS gateway, cloud Voice/IVR, Email APIs, DLT onboarding, and real-time delivery analytics.",
+      "A multi-tenant CPaaS platform uniting WhatsApp Business API, Smart OTP authentication fallback, bulk/transactional SMS, cloud Voice/IVR, Email APIs, DLT onboarding, and delivery analytics.",
     icon: MessageSquareText,
     features: [
       "WhatsApp Business API & campaigns",
       "Bulk, transactional SMS & Smart OTP",
       "Voice API, Cloud IVR & Email APIs",
-      "Multi-tenant CPaaS, DLT & webhooks",
+      "Multi-tenant workspaces, DLT & webhooks",
     ],
     href: "/solutions/opv-connect",
     external: false,
-    label: "Explore OPV Connect CPaaS",
+    label: "View API & Integration Details",
   },
 ];
 
@@ -185,7 +188,7 @@ const faqs = [
   {
     question: "What products does OPV AI Realty Tech offer?",
     answer:
-      "OPV AI Realty Tech showcases Open Plots & Villas, AARNA GrowthOS, OPV AI Solutions, and OPV Connect (Omnichannel CPaaS Platform).",
+      "OPV AI Realty Tech offers AARNA GrowthOS, Open Plots & Villas, OPV AI Solutions, and OPV Connect (Omnichannel CPaaS Platform).",
   },
   {
     question: "What is OPV Connect CPaaS?",
@@ -249,10 +252,10 @@ export default function ProductsPage() {
       ====================================== */}
 
       <section className="relative overflow-hidden border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 pb-20 pt-14 sm:px-10 sm:pb-24 lg:pt-20">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
           <nav
             aria-label="Breadcrumb"
-            className="mb-7 flex flex-wrap gap-2 text-xs text-[#647586]"
+            className="mb-4 flex flex-wrap gap-2 text-xs text-[#647586]"
           >
             <Link href="/" className="hover:text-[#075B3B]">
               Home
@@ -263,7 +266,7 @@ export default function ProductsPage() {
             </span>
           </nav>
 
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
             <Zap className="h-4 w-4" />
             Our Products &amp; Platforms
           </div>
@@ -275,7 +278,7 @@ export default function ProductsPage() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
             Discover digital platforms and intelligent
             technology solutions from OPV AI Realty Tech.
             We bring together AI, software engineering
@@ -283,7 +286,7 @@ export default function ProductsPage() {
             modern organizations.
           </p>
 
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-4 flex flex-col gap-4 sm:flex-row">
             <Link
               href="#our-products"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -303,7 +306,7 @@ export default function ProductsPage() {
 
           {/* PRODUCT CATEGORY HIGHLIGHTS */}
 
-          <div className="mt-16 grid grid-cols-2 gap-6 border-t border-[#E5E9E3] pt-8 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-5 border-t border-[#E5E9E3] pt-5 sm:grid-cols-4">
             {[
               ["01", "Live Platform"],
               ["AI", "Intelligent Solutions"],
@@ -328,8 +331,8 @@ export default function ProductsPage() {
           02 — INTRODUCTION
       ====================================== */}
 
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-2 lg:items-center">
 
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
@@ -345,9 +348,9 @@ export default function ProductsPage() {
           </div>
 
           <p className="text-sm leading-8 text-[#526577] sm:text-base">
-            Our product ecosystem brings together real estate discovery
-            platforms, business growth CRM systems, OPV AI Solutions, and OPV
-            Connect multi-tenant CPaaS communication infrastructure.
+            Our product ecosystem unites real estate discovery platforms,
+            connected CRM and business management systems, OPV AI Solutions,
+            and OPV Connect multi-tenant CPaaS communication infrastructure.
           </p>
         </div>
       </section>
@@ -358,11 +361,11 @@ export default function ProductsPage() {
 
       <section
         id="our-products"
-        className="scroll-mt-28 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-28 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Product Ecosystem
             </p>
@@ -377,21 +380,22 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {products.map((product) => {
               const Icon = product.icon;
 
               return (
                 <article
+                  id={product.id}
                   key={product.number}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-[0_18px_45px_rgba(38,60,80,0.07)]"
+                  className="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-[0_18px_45px_rgba(38,60,80,0.07)]"
                 >
                   {/* PRODUCT HEADER */}
 
-                  <div className="border-b border-[#E5E9E3] bg-white p-7 sm:p-9">
+                  <div className="border-b border-[#E5E9E3] bg-white p-4 sm:p-5">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0F6F1] text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
-                        <Icon className="h-7 w-7" />
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F0F6F1] text-[#075B3B] transition group-hover:bg-[#075B3B] group-hover:text-white">
+                        <Icon className="h-5 w-5" />
                       </div>
 
                       <span className="text-2xl font-extrabold text-[#C6A052]">
@@ -399,7 +403,7 @@ export default function ProductsPage() {
                       </span>
                     </div>
 
-                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
                       <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#075B3B]">
                         {product.category}
                       </span>
@@ -416,12 +420,12 @@ export default function ProductsPage() {
 
                   {/* PRODUCT DETAILS */}
 
-                  <div className="flex flex-1 flex-col p-7 sm:p-9">
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
                     <p className="text-sm leading-8 text-[#526577]">
                       {product.description}
                     </p>
 
-                    <div className="mt-7">
+                    <div className="mt-4">
                       <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#263C50]">
                         Key Focus Areas
                       </h4>
@@ -439,7 +443,7 @@ export default function ProductsPage() {
                       </ul>
                     </div>
 
-                    <div className="mt-auto pt-8">
+                    <div className="mt-auto pt-5">
                       {product.external ? (
                         <a
                           href={product.href}
@@ -472,7 +476,7 @@ export default function ProductsPage() {
           04 — TECHNOLOGY FOUNDATION
       ====================================== */}
 
-      <section className="bg-white py-20 lg:py-24">
+      <section className="bg-white py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
           <div className="max-w-3xl">
@@ -492,14 +496,14 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {capabilities.map((item) => {
               const Icon = item.icon;
 
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition hover:border-[#075B3B]/30 hover:shadow-[0_10px_30px_rgba(38,60,80,0.05)]"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition hover:border-[#075B3B]/30 hover:shadow-[0_10px_30px_rgba(38,60,80,0.05)]"
                 >
                   <div className="mb-5 inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
                     <Icon className="h-6 w-6" />
@@ -523,8 +527,8 @@ export default function ProductsPage() {
           05 — BUSINESS APPROACH
       ====================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:items-center">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
+        <div className="mx-auto grid max-w-7xl gap-5 px-6 sm:px-10 lg:grid-cols-2 lg:items-center">
 
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
@@ -538,7 +542,7 @@ export default function ProductsPage() {
               </span>
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               We focus on understanding business
               requirements before shaping technology
               solutions. Our approach combines
@@ -549,7 +553,7 @@ export default function ProductsPage() {
 
             <Link
               href="/solutions"
-              className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
             >
               Explore Our Solutions
               <ArrowRight className="h-4 w-4" />
@@ -560,7 +564,7 @@ export default function ProductsPage() {
             {principles.map((item, index) => (
               <article
                 key={item}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
                   <Layers3 className="h-5 w-5" />
@@ -583,10 +587,10 @@ export default function ProductsPage() {
           06 — FREQUENTLY ASKED QUESTIONS
       ====================================== */}
 
-      <section className="bg-white py-20 lg:py-24">
+      <section className="bg-white py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
 
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -600,7 +604,7 @@ export default function ProductsPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-bold text-[#263C50] sm:text-base [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -623,17 +627,11 @@ export default function ProductsPage() {
       </section>
 
       {/* ======================================
-          07 — CLIENT REVIEWS
+          07 — FINAL CTA
       ====================================== */}
 
-      <ReviewsSection />
-
-      {/* ======================================
-          08 — FINAL CTA
-      ====================================== */}
-
-      <section className="bg-white px-6 pb-24 sm:px-10">
-        <div className="mx-auto max-w-7xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-7 py-14 text-center sm:px-14 sm:py-16">
+      <section className="bg-white px-6 pb-12 sm:px-10 sm:pb-14">
+        <div className="mx-auto max-w-7xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-5 py-7 text-center sm:px-8 sm:py-8">
 
           <h2 className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight text-[#263C50] sm:text-4xl">
             Have a Business Idea or
@@ -648,7 +646,7 @@ export default function ProductsPage() {
             product or technology solution.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"

@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import IndustryWorkflowExamples from "@/app/components/industries/IndustryWorkflowExamples";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -385,8 +386,8 @@ export default function HealthcarePage() {
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -406,14 +407,14 @@ export default function HealthcarePage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <HeartPulse className="h-4 w-4" />
                 Healthcare Technology Solutions
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Healthcare Software
                 <span className="block text-[#075B3B]">
                   & Technology Solutions
@@ -423,7 +424,7 @@ export default function HealthcarePage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base font-semibold leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base font-semibold leading-8 text-[#526577] sm:text-lg">
                 Connect Healthcare. Simplify Digital Experiences.
               </p>
 
@@ -435,7 +436,7 @@ export default function HealthcarePage() {
                 their operational and digital requirements.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -453,13 +454,13 @@ export default function HealthcarePage() {
                 </Link>
               </div>
 
-              <p className="mt-8 text-sm text-[#647586]">
+              <p className="mt-5 text-sm text-[#647586]">
                 Hyderabad, Telangana · Serving businesses across India
               </p>
             </div>
 
             {/* HEALTHCARE TECHNOLOGY VISUAL */}
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-6 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-4 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-5">
               <div className="flex items-center justify-between gap-4 border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -470,13 +471,13 @@ export default function HealthcarePage() {
                   </h2>
                 </div>
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <HeartPulse className="h-7 w-7" />
+                  <HeartPulse className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-5">
+              <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-5">
                 <div className="rounded-xl bg-white p-3 text-[#075B3B]">
-                  <Hospital className="h-7 w-7" />
+                  <Hospital className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="font-extrabold">
@@ -517,7 +518,7 @@ export default function HealthcarePage() {
                       key={item.title}
                       className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
                     >
-                      <Icon className="h-7 w-7 text-[#075B3B]" />
+                      <Icon className="h-5 w-5 text-[#075B3B]" />
                       <h3 className="mt-4 text-sm font-extrabold">
                         {item.title}
                       </h3>
@@ -541,7 +542,7 @@ export default function HealthcarePage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -550,7 +551,7 @@ export default function HealthcarePage() {
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
               Digital Solutions for Connected Healthcare Services
             </h2>
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Healthcare organisations manage a wide range of digital and
               administrative activities, from service information and
               appointments to customer communication and operational reporting.
@@ -565,10 +566,10 @@ export default function HealthcarePage() {
       {/* SOLUTIONS */}
       <section
         id="healthcare-solutions"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Capabilities
             </p>
@@ -581,16 +582,16 @@ export default function HealthcarePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
             {solutions.map((solution) => {
               const Icon = solution.icon;
               return (
                 <article
                   key={solution.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-lg font-extrabold">
                     {solution.title}
@@ -606,9 +607,9 @@ export default function HealthcarePage() {
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Who We Serve
             </p>
@@ -622,14 +623,14 @@ export default function HealthcarePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {businessTypes.map((business) => (
               <article
                 key={business.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition hover:border-[#075B3B]/30 hover:shadow-lg"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition hover:border-[#075B3B]/30 hover:shadow-lg"
               >
                 <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Hospital className="h-7 w-7" />
+                  <Hospital className="h-5 w-5" />
                 </div>
                 <h3 className="mt-5 text-xl font-extrabold">
                   {business.title}
@@ -644,9 +645,9 @@ export default function HealthcarePage() {
       </section>
 
       {/* DIGITAL HEALTHCARE JOURNEY */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Connected Service Journey
             </p>
@@ -666,13 +667,13 @@ export default function HealthcarePage() {
               return (
                 <li
                   key={stage.number}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
                 >
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                     Stage {stage.number}
                   </p>
                   <div className="mt-5 inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-xl font-extrabold">
                     {stage.title}
@@ -688,8 +689,8 @@ export default function HealthcarePage() {
       </section>
 
       {/* TECHNOLOGY CAPABILITIES */}
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Technology Capabilities
@@ -697,14 +698,14 @@ export default function HealthcarePage() {
             <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
               A Connected Digital Toolkit for Healthcare
             </h2>
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               From websites and appointment workflows to applications and
               analytics, we help organisations identify technology capabilities
               that fit their operational needs.
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Healthcare Requirements
               <ArrowRight className="h-4 w-4" />
@@ -728,9 +729,9 @@ export default function HealthcarePage() {
       </section>
 
       {/* BUSINESS OUTCOMES */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Outcomes
             </p>
@@ -743,11 +744,11 @@ export default function HealthcarePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Outcome {String(index + 1).padStart(2, "0")}
@@ -764,10 +765,56 @@ export default function HealthcarePage() {
         </div>
       </section>
 
+      <IndustryWorkflowExamples
+        heading="Appointment, Clinic & Responsible Health-Data Workflows"
+        subheading="Streamlining administrative scheduling and patient communication with privacy-conscious engineering."
+        workflows={[
+          {
+            number: "01",
+            title: "Appointment Scheduling & Reminder Automation",
+            challenge:
+              "Front-desk phone bottlenecks and missed appointment confirmations increase no-shows across clinics and diagnostics.",
+            implementation:
+              "Online slot booking linked to practitioner calendars with automated WhatsApp/SMS confirmations, rescheduling links, and pre-visit prep instructions.",
+            capabilities: [
+              "Doctor & department slot calendars",
+              "Automated WhatsApp & SMS visit reminders",
+              "Instant front-desk queue visibility",
+            ],
+          },
+          {
+            number: "02",
+            title: "Clinic Intake & Follow-Up Coordination",
+            challenge:
+              "Paper intake forms and manual follow-up lists slow down reception and post-consultation coordination.",
+            implementation:
+              "Digital pre-visit intake portals, visit-status tracking, and structured follow-up reminders for care coordinators.",
+            capabilities: [
+              "Mobile-friendly digital intake forms",
+              "Follow-up & lab-readiness alerts",
+              "Multi-branch clinic desk coordination",
+            ],
+          },
+          {
+            number: "03",
+            title: "Privacy-Conscious Access & Data Handling",
+            challenge:
+              "Sensitive patient and administrative records require strict separation from marketing tools and public forms.",
+            implementation:
+              "Role-based access controls, encrypted transport and storage, consent-aware communication logs, and minimal-exposure enquiry routing.",
+            capabilities: [
+              "Least-privilege staff permissions",
+              "Consent tracking & audit logging",
+              "Human clinical oversight boundaries",
+            ],
+          },
+        ]}
+      />
+
       {/* IMPLEMENTATION PROCESS */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Approach
             </p>
@@ -784,7 +831,7 @@ export default function HealthcarePage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -802,16 +849,16 @@ export default function HealthcarePage() {
       </section>
 
       {/* HEALTHCARE PRIVACY */}
-      <section className="border-y border-[#E5E9E3] bg-white py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="border-y border-[#E5E9E3] bg-white py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-4 sm:gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
               <ShieldCheck className="h-8 w-8" />
             </div>
-            <h2 className="mt-6 text-3xl font-extrabold sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
               Healthcare Technology with Privacy in Mind
             </h2>
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Healthcare applications may handle sensitive information and
               require careful planning around access, storage, communication
               and integration.
@@ -849,9 +896,9 @@ export default function HealthcarePage() {
       </section>
 
       {/* FAQs */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -868,7 +915,7 @@ export default function HealthcarePage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -889,7 +936,7 @@ export default function HealthcarePage() {
       </section>
 
       {/* RELATED SOLUTIONS */}
-      <section className="py-16">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -898,7 +945,7 @@ export default function HealthcarePage() {
             Connect healthcare technology with AI automation, business
             systems and data intelligence.
           </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -914,23 +961,23 @@ export default function HealthcarePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Build Better Healthcare Digital Experiences?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us about your hospital, clinic, healthcare startup or
             organisation. Explore how software, AI and connected technology
             can support your digital objectives.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -952,7 +999,7 @@ export default function HealthcarePage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
           <p className="mt-2 text-sm font-medium text-white/80">

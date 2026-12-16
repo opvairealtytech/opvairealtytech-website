@@ -1,5 +1,4 @@
 import Link from "next/link";
-import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -212,7 +211,7 @@ export default function SolutionsSection() {
     <section
       id="solutions"
       aria-labelledby="solutions-heading"
-      className="scroll-mt-24 bg-[#F8F6F0] py-16 sm:py-20 lg:py-20"
+      className="scroll-mt-24 bg-[#F8F6F0] py-8"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* SECTION INTRO */}
@@ -227,7 +226,7 @@ export default function SolutionsSection() {
 
           <h2
             id="solutions-heading"
-            className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
+            className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
           >
             One Technology Partner.
             <span className="mt-2 block text-[#075B3B]">
@@ -235,7 +234,7 @@ export default function SolutionsSection() {
             </span>
           </h2>
 
-          <p className="mt-6 text-sm leading-8 text-[#526577] sm:text-base">
+          <p className="mt-4 text-sm leading-8 text-[#526577] sm:text-base">
             From artificial intelligence and software engineering to intelligent
             communication, digital marketing, and strategic personal and corporate
             branding, OPV AI Realty Tech helps businesses build, automate,
@@ -243,7 +242,7 @@ export default function SolutionsSection() {
           </p>
 
           {/* THREE STRATEGIC DIVISIONS */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             {divisions.map((division) => (
               <div
                 key={division.label}
@@ -260,7 +259,7 @@ export default function SolutionsSection() {
         </div>
 
         {/* SOLUTIONS GRID */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {solutions.map((item) => {
             const Icon = item.icon;
 
@@ -268,7 +267,7 @@ export default function SolutionsSection() {
               <article
                 key={item.id}
                 id={item.id}
-                className="group flex scroll-mt-28 flex-col rounded-2xl border border-[#E5E9E3] bg-white p-6 shadow-[0_8px_25px_rgba(38,60,80,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_18px_45px_rgba(38,60,80,0.09)]"
+                className="group flex scroll-mt-28 flex-col rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 shadow-[0_8px_25px_rgba(38,60,80,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_18px_45px_rgba(38,60,80,0.09)]"
               >
                 {/* CARD HEADER */}
                 <div className="flex items-center justify-between">
@@ -287,7 +286,7 @@ export default function SolutionsSection() {
                 </span>
 
                 {/* TITLE */}
-                <h3 className="mt-3 min-h-[55px] text-lg font-extrabold leading-6 text-[#263C50] transition-colors group-hover:text-[#075B3B]">
+                <h3 className="mt-3 text-lg font-extrabold leading-6 text-[#263C50] transition-colors group-hover:text-[#075B3B]">
                   <Link href={item.href} className="hover:underline">
                     {item.title}
                   </Link>
@@ -299,12 +298,8 @@ export default function SolutionsSection() {
                 </p>
 
                 {/* SERVICE LIST */}
-                <div className="mt-5 space-y-3 border-t border-[#E8EAE5] pt-5">
-                  <p className="mb-4 text-[9px] font-extrabold uppercase tracking-[0.17em] text-[#647586]">
-                    Key Capabilities
-                  </p>
-
-                  {item.services.map((service) => (
+                <div className="mt-5 space-y-2.5 border-t border-[#E8EAE5] pt-4">
+                  {item.services.slice(0, 3).map((service) => (
                     <div
                       key={service}
                       className="flex items-start gap-2.5"
@@ -319,7 +314,7 @@ export default function SolutionsSection() {
                 </div>
 
                 {/* CARD CTA */}
-                <div className="mt-auto pt-7">
+                <div className="mt-auto pt-4">
                   <Link
                     href={item.href}
                     className="inline-flex items-center gap-2 text-xs font-extrabold text-[#075B3B] transition-all group-hover:gap-3"
@@ -334,36 +329,14 @@ export default function SolutionsSection() {
         </div>
 
         {/* BOTTOM CTA */}
-        <div className="mt-14 overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white p-8 text-center shadow-[0_12px_40px_rgba(38,60,80,0.05)] sm:p-12">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
-            Your Vision. Our Technology. Your Growth.
-          </p>
-
-          <h3 className="mt-5 text-2xl font-extrabold text-[#263C50] sm:text-3xl">
-            Have a Project in Mind?
-          </h3>
-
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#526577]">
-            Whether you need AI development, custom software engineering, SaaS,
-            CRM, ERP, OPV Connect communication infrastructure, digital growth,
-            or strategic branding, let&apos;s build the right ecosystem for your
-            business.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#06472F]"
-            >
-              Let&apos;s Build With OPV
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-
-            <CalendlyButton
-              label="Book 30-Min Call"
-              variant="pill-outline"
-            />
-          </div>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/solutions"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#06472F]"
+          >
+            Explore All 10 Solutions
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

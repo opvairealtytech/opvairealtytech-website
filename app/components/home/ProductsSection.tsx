@@ -1,5 +1,4 @@
 import Link from "next/link";
-import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,7 +18,7 @@ const products = [
     title: "AARNA GrowthOS",
     subtitle: "Real Estate CRM & Business Management",
     description:
-      "A real estate business management initiative bringing CRM, lead management, sales workflows, channel partner management and business intelligence into a connected ecosystem.",
+      "A real estate CRM and operations platform uniting lead pipelines, sales workflows, channel partner management and executive reporting.",
     icon: Layers3,
     status: "Live Platform",
     features: [
@@ -38,14 +37,14 @@ const products = [
     title: "Open Plots & Villas",
     subtitle: "AI-Powered Real Estate Discovery Portal",
     description:
-      "An AI-powered real estate discovery portal connecting property buyers, owners, builders, developers and property professionals through listings, intelligent search and digital property experiences.",
+      "An AI-powered real estate discovery portal and mobile app connecting property buyers, owners, builders and developers across India.",
     icon: Building2,
     status: "Live Platform",
     features: [
       "AI-Powered Property Discovery",
       "Property Listings & Search",
       "Buyer & Seller Connections",
-      "Real Estate Digital Experience",
+      "Web & Android Experience",
     ],
     href: "https://www.openplotsandvillas.com",
     external: true,
@@ -57,7 +56,7 @@ const products = [
     title: "OPV AI Solutions",
     subtitle: "AI Agents, Chatbots & Intelligent Automation",
     description:
-      "Custom AI sales agents, conversational chatbots, RAG assistants, and intelligent workflow automation engineered to support customer interactions and business operations.",
+      "Custom AI sales agents, conversational chatbots, RAG assistants, and intelligent workflow automation engineered for customer engagement and operations.",
     icon: BrainCircuit,
     status: "Custom Solutions",
     features: [
@@ -76,19 +75,19 @@ const products = [
     title: "OPV Connect — CPaaS",
     subtitle: "AI-Powered Multi-Tenant CPaaS Platform",
     description:
-      "Connect, authenticate and engage customers with a unified CPaaS hub for WhatsApp Business API, bulk SMS, Smart OTP fallback, voice IVR and email APIs.",
+      "Unified multi-tenant CPaaS platform for WhatsApp Business API, bulk SMS, Smart OTP fallback, voice IVR, email APIs and delivery analytics.",
     icon: MessageCircle,
-    status: "CPaaS & SaaS",
+    status: "Enterprise Onboarding",
     compactTypography: true,
     features: [
       "WhatsApp Business API & Campaigns",
       "Bulk, Transactional SMS & Smart OTP",
       "Voice API, Cloud IVR & Email APIs",
-      "Multi-Tenant CPaaS, DLT & Webhooks",
+      "Multi-Tenant Workspaces, DLT & Webhooks",
     ],
-    href: "/solutions/opv-connect",
+    href: "/products#opv-connect",
     external: false,
-    ctaLabel: "Explore OPV Connect CPaaS",
+    ctaLabel: "View OPV Connect Platform",
   },
 ];
 
@@ -97,7 +96,7 @@ export default function ProductsSection() {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="scroll-mt-24 overflow-hidden bg-[#F8F6F0] py-16 text-[#263C50] sm:py-20 lg:py-20"
+      className="scroll-mt-24 overflow-hidden bg-[#F8F6F0] py-9 text-[#263C50]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
@@ -113,7 +112,7 @@ export default function ProductsSection() {
 
           <h2
             id="products-heading"
-            className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
+            className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
           >
             Products &amp; Platforms.
             <span className="mt-2 block text-[#075B3B]">
@@ -121,7 +120,7 @@ export default function ProductsSection() {
             </span>
           </h2>
 
-          <p className="mt-6 text-sm leading-8 text-[#526577] sm:text-base">
+          <p className="mt-4 text-sm leading-8 text-[#526577] sm:text-base">
             Beyond technology services, OPV AI Realty Tech
             develops digital products, SaaS platforms,
             AI-powered business solutions and intelligent
@@ -131,7 +130,7 @@ export default function ProductsSection() {
         </div>
 
         {/* PRODUCT CARDS */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-4 grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
           {products.map((product) => {
             const Icon = product.icon;
 
@@ -141,36 +140,36 @@ export default function ProductsSection() {
                 className="group flex flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-white shadow-[0_10px_35px_rgba(38,60,80,0.04)] transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_20px_55px_rgba(38,60,80,0.10)]"
               >
                 {/* CARD VISUAL */}
-                <div className="relative flex min-h-[190px] items-center justify-center overflow-hidden border-b border-[#E5E9E3] bg-[#F1F5F0] p-7">
+                <div className="relative flex min-h-[108px] items-center justify-center overflow-hidden border-b border-[#E5E9E3] bg-[#F1F5F0] p-4">
                   <div
                     aria-hidden="true"
-                    className="absolute h-40 w-40 rounded-full border border-[#075B3B]/10"
+                    className="absolute h-28 w-28 rounded-full border border-[#075B3B]/10"
                   />
 
                   <div
                     aria-hidden="true"
-                    className="absolute h-56 w-56 rounded-full border border-dashed border-[#C6A052]/25"
+                    className="absolute h-40 w-40 rounded-full border border-dashed border-[#C6A052]/25"
                   />
 
-                  <div className="absolute left-6 top-5 text-[10px] font-bold tracking-[0.2em] text-[#647586]">
+                  <div className="absolute left-5 top-4 text-[10px] font-bold tracking-[0.2em] text-[#647586]">
                     OPV / {product.number}
                   </div>
 
-                  <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-[28px] border border-[#075B3B]/15 bg-white shadow-[0_12px_35px_rgba(7,91,59,0.08)] transition duration-500 group-hover:scale-110">
+                  <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#075B3B]/15 bg-white shadow-[0_10px_25px_rgba(7,91,59,0.08)] transition duration-500 group-hover:scale-105">
                     <Icon
-                      className="h-12 w-12 text-[#075B3B]"
-                      strokeWidth={1.4}
+                      className="h-8 w-8 text-[#075B3B]"
+                      strokeWidth={1.5}
                     />
                   </div>
 
-                  <div className="absolute bottom-5 right-6 flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-[#647586]">
+                  <div className="absolute bottom-3.5 right-5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-[#647586]">
                     <Globe2 className="h-3.5 w-3.5 text-[#075B3B]" />
                     OPV ECOSYSTEM
                   </div>
                 </div>
 
                 {/* CARD CONTENT */}
-                <div className="flex flex-1 flex-col p-7">
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="text-[9px] font-extrabold tracking-[0.15em] text-[#075B3B]">
                       {product.category}
@@ -212,7 +211,7 @@ export default function ProductsSection() {
                   </p>
 
                   {/* FEATURES */}
-                  <div className="mt-6 space-y-3 border-t border-[#E8EAE5] pt-6">
+                  <div className="mt-4 space-y-3 border-t border-[#E8EAE5] pt-6">
                     <p className="mb-4 text-[9px] font-extrabold uppercase tracking-[0.17em] text-[#647586]">
                       Key Capabilities
                     </p>
@@ -238,7 +237,7 @@ export default function ProductsSection() {
                   </div>
 
                   {/* CTA */}
-                  <div className="mt-auto pt-8">
+                  <div className="mt-auto pt-5">
                     <Link
                       href={product.href}
                       target={
@@ -266,72 +265,15 @@ export default function ProductsSection() {
           })}
         </div>
 
-        {/* FUTURE PRODUCT ECOSYSTEM */}
-        <div className="mt-12 rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-sm sm:p-10">
-          <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-            <div>
-              <div className="flex items-center gap-2 text-[#075B3B]">
-                <Sparkles className="h-4 w-4" />
-
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em]">
-                  Continuous Innovation
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-2xl font-extrabold text-[#263C50] sm:text-3xl">
-                Building the Next Generation
-                <span className="text-[#075B3B]">
-                  {" "}of Digital Products.
-                </span>
-              </h3>
-
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-[#526577]">
-                Our product vision extends across
-                industry-specific SaaS development,
-                intelligent business systems, AI agents,
-                custom CRM and ERP software, workflow
-                automation and connected digital platforms.
-              </p>
-            </div>
-
-            <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#075B3B]/15 bg-[#F0F6F1] text-[#075B3B]">
-              <BrainCircuit className="h-10 w-10" />
-            </div>
-          </div>
-        </div>
-
         {/* FINAL CTA */}
-        <div className="mt-14 text-center">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
-            Your Idea. Our Technology.
-          </p>
-
-          <h3 className="mt-4 text-2xl font-extrabold text-[#263C50] sm:text-3xl">
-            Have an Idea for Your Own Digital Product?
-          </h3>
-
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#526577]">
-            Let&apos;s explore how we can help you
-            design, develop and launch your next
-            AI-powered application, SaaS product
-            or business technology platform.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-            >
-              Build Your Product With OPV
-
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <CalendlyButton
-              label="Book 30-Min Call"
-              variant="pill-outline"
-            />
-          </div>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+          >
+            Explore All Products &amp; Platforms
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

@@ -201,14 +201,14 @@ export const CORE_PRODUCTS: ProductCatalogItem[] = [
   {
     title: "OPV AI Solutions",
     description: "AI Agents, Chatbots & Intelligent Automation",
-    href: "/solutions/ai-intelligent-automation",
+    href: "/products#opv-ai-solutions",
     external: false,
   },
   {
     title: "OPV Connect — CPaaS",
     description:
       "Multi-Tenant CPaaS: WhatsApp API, Bulk SMS, Smart OTP, Voice IVR & Email",
-    href: "/solutions/opv-connect",
+    href: "/products#opv-connect",
     external: false,
   },
 ];

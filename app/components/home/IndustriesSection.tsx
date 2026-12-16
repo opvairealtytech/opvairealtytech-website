@@ -1,5 +1,4 @@
 import Link from "next/link";
-import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,9 +20,9 @@ const industries = [
   {
     id: "finance",
     href: "/industries/banking-finance",
-    number: "01",
+    number: "02",
     icon: Landmark,
-    title: "Finance & Professional Services",
+    title: "Banking & Financial Services",
     description:
       "Custom business management software, CRM development, financial reporting dashboards and intelligent workflow solutions.",
     services: [
@@ -185,7 +184,7 @@ export default function IndustriesSection() {
     <section
       id="industries"
       aria-labelledby="industries-heading"
-      className="scroll-mt-24 bg-white py-16 text-[#263C50] sm:py-20 lg:py-20"
+      className="scroll-mt-24 bg-white py-9 text-[#263C50]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
@@ -202,7 +201,7 @@ export default function IndustriesSection() {
 
           <h2
             id="industries-heading"
-            className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
+            className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
           >
             Technology for Every
             <span className="block text-[#075B3B]">
@@ -210,7 +209,7 @@ export default function IndustriesSection() {
             </span>
           </h2>
 
-          <p className="mt-6 text-sm leading-8 text-[#526577] sm:text-base">
+          <p className="mt-4 text-sm leading-8 text-[#526577] sm:text-base">
             Every industry has unique challenges and
             opportunities. We combine artificial intelligence,
             custom software development, SaaS, CRM, ERP,
@@ -222,7 +221,7 @@ export default function IndustriesSection() {
         {/* FEATURED REAL ESTATE */}
         <div
           id="real-estate"
-          className="group relative mt-14 scroll-mt-28 overflow-hidden rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-7 sm:p-10 lg:p-12"
+          className="group relative mt-4 scroll-mt-28 overflow-hidden rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
         >
 
           <div
@@ -230,7 +229,7 @@ export default function IndustriesSection() {
             className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#075B3B]/[0.045] blur-[100px]"
           />
 
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="relative grid items-center gap-4 sm:gap-5 lg:grid-cols-[1.05fr_0.95fr]">
 
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2">
@@ -241,7 +240,7 @@ export default function IndustriesSection() {
                 </span>
               </div>
 
-              <span className="mt-7 block text-xs font-bold tracking-[0.18em] text-[#98732F]">
+              <span className="mt-4 block text-xs font-bold tracking-[0.18em] text-[#98732F]">
                 01 / REAL ESTATE TECHNOLOGY
               </span>
 
@@ -261,7 +260,7 @@ export default function IndustriesSection() {
                 connected digital property experiences.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   href="https://www.openplotsandvillas.com"
                   target="_blank"
@@ -302,9 +301,9 @@ export default function IndustriesSection() {
         </div>
 
         {/* OTHER INDUSTRIES */}
-        <div className="mt-16">
+        <div className="mt-5">
 
-          <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#075B3B]">
@@ -328,14 +327,15 @@ export default function IndustriesSection() {
 
             {industries
               .filter((item) => item.id !== "real-estate")
-              .map((item) => {
+              .map((item, index) => {
                 const Icon = item.icon;
+                const displayNumber = String(index + 2).padStart(2, "0");
 
                 return (
                   <article
                     id={item.id}
                     key={item.id}
-                    className="group flex scroll-mt-28 flex-col rounded-2xl border border-[#E5E9E3] bg-white p-6 shadow-[0_8px_25px_rgba(38,60,80,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_16px_40px_rgba(38,60,80,0.08)]"
+                    className="group flex scroll-mt-28 flex-col rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 shadow-[0_8px_25px_rgba(38,60,80,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_16px_40px_rgba(38,60,80,0.08)]"
                   >
 
                     {/* ICON AND NUMBER */}
@@ -346,12 +346,12 @@ export default function IndustriesSection() {
                       </div>
 
                       <span className="text-xs font-bold tracking-wider text-[#C6A052]">
-                        {item.number}
+                        {displayNumber}
                       </span>
                     </div>
 
                     {/* TITLE */}
-                    <h3 className="mt-6 text-lg font-extrabold leading-7 text-[#263C50] transition group-hover:text-[#075B3B]">
+                    <h3 className="mt-4 text-lg font-extrabold leading-7 text-[#263C50] transition group-hover:text-[#075B3B]">
                       {item.title}
                     </h3>
 
@@ -382,7 +382,7 @@ export default function IndustriesSection() {
                     </div>
 
                     {/* CTA */}
-                    <div className="mt-auto pt-7">
+                    <div className="mt-auto pt-4">
                       <Link
                         href={item.href}
                         className="inline-flex items-center gap-2 text-xs font-bold text-[#075B3B] transition group-hover:gap-3"
@@ -399,39 +399,14 @@ export default function IndustriesSection() {
         </div>
 
         {/* FINAL CTA */}
-        <div className="mt-16 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-8 text-center sm:p-12">
-
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#075B3B]">
-            Technology Without Industry Boundaries
-          </p>
-
-          <h3 className="mt-5 text-2xl font-extrabold text-[#263C50] sm:text-3xl">
-            Your Industry. Your Challenges. Our Technology.
-          </h3>
-
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#526577]">
-            Tell us about your industry and business goals.
-            Let&apos;s explore the right AI development,
-            custom software, SaaS, CRM, ERP,
-            automation and digital solutions
-            for your organization.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
-            >
-              Discuss Your Business
-
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-
-            <CalendlyButton
-              label="Book 30-Min Call"
-              variant="pill-outline"
-            />
-          </div>
+        <div className="mt-4 flex justify-center">
+          <Link
+            href="/industries"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition hover:-translate-y-1 hover:bg-[#06472F]"
+          >
+            Explore All 10 Industries
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

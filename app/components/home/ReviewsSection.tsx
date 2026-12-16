@@ -157,12 +157,12 @@ export default function ReviewsSection() {
       <section
         id="reviews"
         aria-labelledby="reviews-heading"
-        className="scroll-mt-24 overflow-hidden bg-white py-16 text-[#263C50] sm:py-20 lg:py-20"
+        className="scroll-mt-24 overflow-hidden border-t border-[#E5E9E3] bg-[#F8F6F0] py-9 text-[#263C50]"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           {/* SECTION HEADER */}
           <div className="text-center">
-            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-[#F8F6F0] px-4 py-2">
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2">
               <Star className="h-4 w-4 fill-[#075B3B] text-[#075B3B]" />
               <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
                 Client Reviews &amp; Testimonials
@@ -171,20 +171,20 @@ export default function ReviewsSection() {
 
             <h2
               id="reviews-heading"
-              className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
+              className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
             >
               Real Experiences. Real Relationships.
               <span className="block text-[#075B3B]">Lasting Trust.</span>
             </h2>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#526577] sm:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-[#526577] sm:text-base">
               Hear from businesses and property seekers who have partnered with
               OPV AI Realty Tech for technology solutions, real estate innovation
               and digital transformation.
             </p>
 
             {/* Live Google Rating */}
-            <div className="mt-8 flex items-center justify-center gap-3">
+            <div className="mt-5 flex items-center justify-center gap-3">
               <div className="flex items-center gap-2">
                 {[...Array(5)].map((_, i) => (
                   <Star
@@ -205,9 +205,9 @@ export default function ReviewsSection() {
           </div>
 
           {/* REVIEWS AUTO-SCROLLING MARQUEE */}
-          <div className="relative mt-7">
-            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-10 bg-gradient-to-r from-white to-transparent sm:w-20" />
-            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-10 bg-gradient-to-l from-white to-transparent sm:w-20" />
+          <div className="relative mt-4">
+            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-10 bg-gradient-to-r from-[#F8F6F0] to-transparent sm:w-20" />
+            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-10 bg-gradient-to-l from-[#F8F6F0] to-transparent sm:w-20" />
 
             <div className="reviews-marquee flex overflow-hidden py-2">
               {MARQUEE_TRACKS.map((track, trackIndex) => (
@@ -219,7 +219,7 @@ export default function ReviewsSection() {
                   {reviews.map((review) => (
                     <article
                       key={`${track}-${review.id}`}
-                      className="flex w-[245px] shrink-0 flex-col rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg sm:w-[275px]"
+                      className="flex w-[245px] shrink-0 flex-col rounded-xl border border-[#E5E9E3] bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg sm:w-[275px]"
                     >
                       {/* Rating & Quote Icon */}
                       <div className="flex items-center justify-between gap-2">
@@ -270,7 +270,7 @@ export default function ReviewsSection() {
           </div>
 
           {/* CTA BUTTONS */}
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-5 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
               href={READ_REVIEWS_URL}
               target="_blank"

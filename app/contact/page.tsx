@@ -88,8 +88,8 @@ export default function ContactPage() {
           HERO SECTION
       ===================================== */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 pb-20 pt-14 sm:px-10 lg:pb-24 lg:pt-20">
-          <nav aria-label="Breadcrumb" className="mb-12">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -110,7 +110,7 @@ export default function ContactPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             {/* HERO CONTENT */}
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -118,13 +118,13 @@ export default function ContactPage() {
                 Let&apos;s Connect
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
                 Let&apos;s Build
                 <span className="block text-[#075B3B]">Something Great</span>
                 Together.
               </h1>
 
-              <p className="mt-7 max-w-xl text-lg leading-8 text-[#526577]">
+              <p className="mt-4 max-w-xl text-lg leading-8 text-[#526577]">
                 Have a business idea, technology requirement or digital
                 transformation project in mind?
               </p>
@@ -135,7 +135,7 @@ export default function ContactPage() {
                 tailored to your business requirements.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <a
                   href="#contact-form"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -163,14 +163,14 @@ export default function ContactPage() {
                 </a>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 shrink-0 text-[#075B3B]" />
                 {SITE_CONFIG.location}
               </p>
             </div>
 
             {/* HERO VISUAL */}
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.07)]">
               <div className="flex items-center justify-between gap-4 border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -183,11 +183,11 @@ export default function ContactPage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Sparkles className="h-7 w-7" />
+                  <Sparkles className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {[
                   {
                     icon: MessageCircle,
@@ -217,7 +217,7 @@ export default function ContactPage() {
                       key={item.title}
                       className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-5"
                     >
-                      <Icon className="h-7 w-7 text-[#075B3B]" />
+                      <Icon className="h-5 w-5 text-[#075B3B]" />
 
                       <h3 className="mt-4 font-extrabold">{item.title}</h3>
 
@@ -244,10 +244,10 @@ export default function ContactPage() {
       ===================================== */}
       <section
         id="contact-information"
-        className="scroll-mt-24 py-20 lg:py-24"
+        className="scroll-mt-24 py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Contact OPV AI
             </p>
@@ -263,9 +263,9 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-[0.85fr_1.15fr]">
             {/* CONTACT INFORMATION */}
-            <div className="space-y-5">
+            <div className="space-y-3">
               {[
                 {
                   icon: Mail,
@@ -305,7 +305,7 @@ export default function ContactPage() {
                 return (
                   <div
                     key={item.title}
-                    className="flex gap-5 rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:border-[#075B3B]/30 hover:shadow-lg"
+                    className="flex gap-5 rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition hover:border-[#075B3B]/30 hover:shadow-lg"
                   >
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
                       <Icon className="h-6 w-6" />
@@ -332,7 +332,7 @@ export default function ContactPage() {
               })}
 
               {/* OFFICE ADDRESS */}
-              <div className="flex gap-5 rounded-2xl border border-[#E5E9E3] bg-white p-6">
+              <div className="flex gap-5 rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
                   <MapPin className="h-6 w-6" />
                 </div>
@@ -363,7 +363,7 @@ export default function ContactPage() {
               </div>
 
               {/* BUSINESS ENQUIRIES */}
-              <div className="flex gap-5 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6">
+              <div className="flex gap-5 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#075B3B]">
                   <Clock3 className="h-6 w-6" />
                 </div>
@@ -408,9 +408,9 @@ export default function ContactPage() {
           ===================================== */}
           <div
             id="schedule-meeting"
-            className="mt-16 scroll-mt-24 border-t border-[#E5E9E3] pt-16"
+            className="mt-4 scroll-mt-24 border-t border-[#E5E9E3] pt-16"
           >
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
                   Calendly Scheduling
@@ -441,24 +441,24 @@ export default function ContactPage() {
       {/* =====================================
           FINAL CTA
       ===================================== */}
-      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-20">
+      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="rounded-3xl bg-[#075B3B] px-7 py-14 text-center text-white sm:px-12 lg:py-20">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-              <Sparkles className="h-7 w-7 text-[#E9CF91]" />
+          <div className="rounded-3xl bg-[#075B3B] px-7 py-8 text-center text-white sm:px-12">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+              <Sparkles className="h-5 w-5 text-[#E9CF91]" />
             </div>
 
-            <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
               Build Smarter. Automate Better.
               <span className="block">Grow Faster.</span>
             </h2>
 
-            <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+            <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
               Partner with OPV AI Realty Tech to explore technology solutions
               aligned with your business goals.
             </p>
 
-            <div className="mt-9 flex flex-wrap justify-center gap-4">
+            <div className="mt-4 flex flex-wrap justify-center gap-4">
               <Link
                 href="/solutions"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -481,7 +481,7 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="mt-12 border-t border-white/20 pt-8">
+            <div className="mt-5 border-t border-white/20 pt-5">
               <p className="font-bold">{SITE_CONFIG.legalName}</p>
 
               <p className="mt-3 text-sm leading-7 text-white/70">

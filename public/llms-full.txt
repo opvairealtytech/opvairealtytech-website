@@ -42,10 +42,10 @@
     - 7-stage strategic framework (`Discover -> Strategize -> Build -> Communicate -> Amplify -> Protect -> Evolve`) across Executive & Leadership Branding, Personal Branding, Corporate Brand Identity, Thought Leadership, PR & Media Positioning, Reputation Management & Brand Intelligence, Creative Media Production, Partnerships, and Employer Branding.
 
 ## 3. Product Ecosystem (`/products`)
-- **Open Plots & Villas** (`https://www.openplotsandvillas.com`): AI-powered real estate discovery portal connecting property buyers, sellers, tenants, promoters, agents, builders, and developers across India.
+- **Open Plots & Villas** (`https://www.openplotsandvillas.com`): AI-powered real estate discovery portal and Android app connecting property buyers, sellers, tenants, promoters, agents, builders, and developers across India.
 - **AARNA GrowthOS** (`https://www.aarnainfradevelopers.in/`): Real estate CRM, operations management, channel partner tracking, workflow automation, and business intelligence platform.
-- **OPV AI Solutions** (`/solutions/ai-intelligent-automation`): Custom autonomous AI sales agents, conversational chatbots, and automated business workflows.
-- **OPV Connect — CPaaS** (`/solutions/opv-connect`): Multi-tenant omnichannel communication and Smart OTP authentication platform.
+- **OPV AI Solutions** (`/products#opv-ai-solutions` & `/solutions/ai-intelligent-automation`): Custom autonomous AI sales agents, conversational chatbots, and automated business workflows.
+- **OPV Connect — CPaaS** (`/products#opv-connect` & `/solutions/opv-connect`): Multi-tenant omnichannel CPaaS platform and Smart OTP authentication infrastructure.
 
 ## 4. Trusted Client Partnerships & Portfolio (`/#valued-clients`, `/case-studies`)
 - **Open Plots and Villas (OPV)**: App Development, AI Agent Calling, Social Integrations, Lead Management and CRM.
@@ -56,14 +56,17 @@
 ## 5. 8-Stage Technology Delivery Methodology (`/approach`)
 01 Discover → 02 Strategise → 03 Design → 04 Develop → 05 Integrate → 06 Automate → 07 Optimise → 08 Grow.
 
-## 6. Product & Technology Knowledge Hub (`/insights`, `/blog`)
+## 6. OPV Insights Knowledge Hub (`/insights`)
 - `/insights/open-plots-and-villas-property-discovery`: How AI Property Discovery Is Simplifying Real Estate Across India
 - `/insights/aarna-growthos-operations-crm`: Inside AARNA GrowthOS: Unifying Real Estate CRM & Operations
 - `/insights/opv-connect-omnichannel-cpaas`: OPV Connect CPaaS: Unifying WhatsApp, Smart OTP, SMS & Voice
-- `/insights/seo-aeo-geo`: Understanding SEO, AEO and GEO
-- `/insights/ai-agents-for-business`: AI Agents for Business
-- `/insights/scalable-saas-development`: Scalable SaaS Development
-- `/insights/crm-business-automation`: CRM and Business Automation
-- `/insights/cloud-business-intelligence`: Cloud Business Intelligence
-- `/insights/business-cybersecurity`: Business Cybersecurity
-- `/blog`: In-depth articles on AI in modern business, real estate technology, workflow automation, scalable software, and SEO/AEO/GEO growth.
+- `/insights/seo-aeo-geo`: SEO, AEO and GEO: Understanding the Future of Digital Discovery
+- `/insights/ai-agents-for-business`: AI Agents for Business: Architecture, Guardrails & Real Workflows
+- `/insights/scalable-saas-development`: Scalable SaaS Architecture: Multi-Tenancy, Security & Cloud Readiness
+- `/insights/crm-business-automation`: CRM & Business Automation: Designing Pipelines That Teams Actually Use
+- `/insights/cloud-business-intelligence`: Cloud Business Intelligence: Turning Operational Data into Decisions
+- `/insights/business-cybersecurity`: Business Cybersecurity: Practical Controls for Web, API & Cloud Systems
+- `/insights/ai-business`: How AI Is Changing the Way Businesses Operate
+- `/insights/business-automation`: From Manual Work to Intelligent Automation
+- `/insights/connected-systems`: Why Businesses Need Connected Digital Systems
+- `/insights/digital-foundation`: Building a Digital Foundation for Business Growth

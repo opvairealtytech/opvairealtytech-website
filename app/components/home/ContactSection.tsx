@@ -200,7 +200,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 overflow-hidden border-t border-[#E5E9E3] bg-[#F8F6F0] py-16 sm:py-20 lg:py-20"
+      className="scroll-mt-24 overflow-hidden border-t border-[#E5E9E3] bg-[#F8F6F0] py-8"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
@@ -219,7 +219,7 @@ export default function ContactSection() {
 
           <h2
             id="contact-heading"
-            className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
+            className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-4xl lg:text-5xl"
           >
             Have a Business
             <span className="block text-[#075B3B]">
@@ -227,7 +227,7 @@ export default function ContactSection() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#526577] sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-[#526577] sm:text-base">
             Tell us what you want to build, automate or
             grow. Whether you&apos;re launching a digital
             product, implementing AI or transforming
@@ -240,7 +240,7 @@ export default function ContactSection() {
             02 — CONTACT CONTENT
         ====================================== */}
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+        <div className="mt-5 grid gap-4 sm:gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
 
           {/* LEFT COLUMN */}
 
@@ -266,7 +266,7 @@ export default function ContactSection() {
 
               {/* CONTACT OPTIONS */}
 
-              <div className="mt-10 space-y-6">
+              <div className="mt-4 space-y-6">
                 {contactOptions.map((option) => {
                   const Icon = option.icon;
 
@@ -311,12 +311,12 @@ export default function ContactSection() {
 
             {/* CAPABILITIES CARD */}
 
-            <div className="mt-12 rounded-2xl border border-[#E5E9E3] bg-white p-6 sm:p-7">
+            <div className="mt-5 rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5">
               <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#263C50]">
                 What Can We Help You Build?
               </p>
 
-              <div className="mt-6 grid grid-cols-2 gap-5">
+              <div className="mt-4 grid grid-cols-2 gap-5">
                 {capabilities.map((item) => {
                   const Icon = item.icon;
 
@@ -341,7 +341,7 @@ export default function ContactSection() {
               03 — ENQUIRY FORM & CALENDLY
           ====================================== */}
 
-          <div className="rounded-3xl border border-[#E5E9E3] bg-white p-6 shadow-[0_18px_50px_rgba(38,60,80,0.05)] sm:p-9">
+          <div className="rounded-3xl border border-[#E5E9E3] bg-white p-4 shadow-[0_18px_50px_rgba(38,60,80,0.05)] sm:p-5">
 
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -370,7 +370,7 @@ export default function ContactSection() {
             <div
               role="tablist"
               aria-label="Contact options"
-              className="mb-7 grid grid-cols-2 gap-2 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-1.5"
+              className="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-1.5"
             >
               <button
                 suppressHydrationWarning
@@ -414,9 +414,9 @@ export default function ContactSection() {
             {submitted ? (
               <div
                 role="status"
-                className="rounded-2xl border border-[#075B3B]/20 bg-[#F0F6F1] p-7 text-center"
+                className="rounded-2xl border border-[#075B3B]/20 bg-[#F0F6F1] p-5 text-center"
               >
-                <CheckCircle2 className="mx-auto h-14 w-14 text-[#075B3B]" />
+                <CheckCircle2 className="mx-auto h-11 w-11 text-[#075B3B]" />
 
                 <h4 className="mt-5 text-xl font-extrabold text-[#263C50]">
                   Enquiry Sent Successfully!
@@ -432,7 +432,7 @@ export default function ContactSection() {
                   {EMAIL_ADDRESS}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
                   <button
                     suppressHydrationWarning
                     type="button"
@@ -459,7 +459,7 @@ export default function ContactSection() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="space-y-5"
+                className="space-y-3"
               >
 
                 {/* NAME & EMAIL */}
@@ -722,23 +722,6 @@ export default function ContactSection() {
           </div>
         </div>
 
-        {/* ======================================
-            04 — BRAND STATEMENT
-        ====================================== */}
-
-        <div className="mt-16 border-t border-[#E5E9E3] pt-10 text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
-            OPV AI Realty Tech Private Limited
-          </p>
-
-          <p className="mt-4 text-xl font-extrabold text-[#263C50] sm:text-2xl">
-            Build Smarter. Automate Better. Grow Faster.
-          </p>
-
-          <p className="mt-3 text-xs text-[#647586]">
-            AI-Powered Business Technology &amp; Growth Platform
-          </p>
-        </div>
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ export default function ClientLogosSection() {
     <section
       id="trusted-by"
       aria-labelledby="trusted-by-heading"
-      className="overflow-hidden bg-white py-12 text-[#263C50]"
+      className="overflow-hidden bg-white py-6 text-[#263C50] sm:py-8"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* SECTION HEADER */}
@@ -37,7 +37,7 @@ export default function ClientLogosSection() {
         </div>
 
         {/* CLIENT LOGOS STRIP */}
-        <div className="relative mt-10">
+        <div className="relative mt-5">
           {/* Gradient Overlays */}
           <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-white to-transparent" />
           <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-white to-transparent" />

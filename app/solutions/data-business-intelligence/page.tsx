@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -446,8 +447,8 @@ export default function DataBusinessIntelligencePage() {
       {/* HERO SECTION */}
 
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -481,21 +482,21 @@ export default function DataBusinessIntelligencePage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <BarChart3 className="h-4 w-4" />
                 Service 05 · Data, Analytics &amp; Business Intelligence
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Data, Analytics &amp; Business Intelligence
                 <span className="mt-3 block text-[#075B3B]">
                   Transform Data Into Business Advantage.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
                 Convert complex business data into meaningful insights,
                 actionable intelligence and informed strategic decisions.
               </p>
@@ -507,7 +508,7 @@ export default function DataBusinessIntelligencePage() {
                 Realty Tech turns enterprise data into measurable clarity.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -525,7 +526,7 @@ export default function DataBusinessIntelligencePage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Hyderabad, Telangana · Serving businesses across India
               </p>
@@ -533,7 +534,7 @@ export default function DataBusinessIntelligencePage() {
 
             {/* BUSINESS INTELLIGENCE VISUAL */}
 
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-6 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-8">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-4 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-5">
               <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -546,11 +547,11 @@ export default function DataBusinessIntelligencePage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <BarChart3 className="h-7 w-7" />
+                  <BarChart3 className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-4">
+              <div className="mt-4 grid grid-cols-2 gap-4">
                 <div className="rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4">
                   <p className="text-xs text-[#647586]">
                     Sales Overview
@@ -663,7 +664,7 @@ export default function DataBusinessIntelligencePage() {
 
       {/* INTRODUCTION */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -674,7 +675,7 @@ export default function DataBusinessIntelligencePage() {
               See the Bigger Picture Behind Your Business Data
             </h2>
 
-            <p className="mt-6 text-base leading-8 text-[#526577]">
+            <p className="mt-4 text-base leading-8 text-[#526577]">
               Businesses generate information across
               sales, customer interactions, finance,
               operations and digital platforms.
@@ -697,10 +698,10 @@ export default function DataBusinessIntelligencePage() {
 
       <section
         id="services"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Key Capabilities
             </p>
@@ -715,25 +716,25 @@ export default function DataBusinessIntelligencePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
                       {service.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold">
+                  <h3 className="mt-4 text-xl font-extrabold">
                     {service.title}
                   </h3>
 
@@ -749,9 +750,9 @@ export default function DataBusinessIntelligencePage() {
 
       {/* ANALYTICS AREAS */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Analytics
             </p>
@@ -767,17 +768,17 @@ export default function DataBusinessIntelligencePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {analyticsAreas.map((area) => {
               const Icon = area.icon;
 
               return (
                 <article
                   key={area.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-8"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-xl font-extrabold">
@@ -796,8 +797,8 @@ export default function DataBusinessIntelligencePage() {
 
       {/* CAPABILITIES */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Intelligence Capabilities
@@ -807,7 +808,7 @@ export default function DataBusinessIntelligencePage() {
               From Raw Information to Useful Business Insights
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Every organization has different
               reporting needs. We help define
               the information, metrics and
@@ -817,7 +818,7 @@ export default function DataBusinessIntelligencePage() {
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Analytics Requirements
               <ArrowRight className="h-4 w-4" />
@@ -843,9 +844,9 @@ export default function DataBusinessIntelligencePage() {
 
       {/* BUSINESS BENEFITS */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Value
             </p>
@@ -862,11 +863,11 @@ export default function DataBusinessIntelligencePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Benefit {String(index + 1).padStart(2, "0")}
@@ -887,9 +888,9 @@ export default function DataBusinessIntelligencePage() {
 
       {/* IMPLEMENTATION PROCESS */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Approach
             </p>
@@ -910,7 +911,7 @@ export default function DataBusinessIntelligencePage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -931,8 +932,8 @@ export default function DataBusinessIntelligencePage() {
 
       {/* AI-ASSISTED BUSINESS INTELLIGENCE */}
 
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               AI-Assisted Analytics
@@ -942,7 +943,7 @@ export default function DataBusinessIntelligencePage() {
               Explore Business Information with AI-Assisted Insights
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               AI-assisted analytics can support
               natural-language questions,
               information summaries and
@@ -983,9 +984,9 @@ export default function DataBusinessIntelligencePage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                  className="rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
                 >
-                  <Icon className="h-7 w-7 text-[#075B3B]" />
+                  <Icon className="h-5 w-5 text-[#075B3B]" />
 
                   <h3 className="mt-4 font-bold">
                     {item.title}
@@ -997,11 +998,55 @@ export default function DataBusinessIntelligencePage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Data Architecture & Dashboards"
+        heading="Sample BI Pipeline & Executive Dashboard Blueprints"
+        subheading="How raw CRM, finance, and marketing logs become trusted executive metrics without manual spreadsheet merges."
+        cards={[
+          {
+            number: "01",
+            badge: "Data Architecture",
+            title: "Ingestion → Warehouse → Semantic Layer",
+            description:
+              "Automated ETL/ELT pipelines standardize operational records before dashboards ever query them.",
+            points: [
+              "Scheduled syncs from CRM, ERP, ads & billing DBs",
+              "Deduplication, schema validation & error alerts",
+              "Shared metric definitions across teams",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Executive BI",
+            title: "Sales & Pipeline Velocity Dashboard",
+            description:
+              "Track enquiry sources, stage conversion timing, rep follow-up adherence, and projected bookings.",
+            points: [
+              "Channel-to-booking attribution funnel",
+              "Stage-aging & bottleneck heatmaps",
+              "Branch or partner performance breakdowns",
+            ],
+          },
+          {
+            number: "03",
+            badge: "Operations & Finance",
+            title: "Inventory, Collections & SLA Reporting",
+            description:
+              "Give leadership live visibility into stock turnover, scheduled receivables, and service SLAs.",
+            points: [
+              "Aging receivables & milestone collection views",
+              "Low-stock & procurement lead-time triggers",
+              "AI-assisted weekly anomaly summaries",
+            ],
+          },
+        ]}
+      />
+
       {/* FAQ SECTION */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -1021,7 +1066,7 @@ export default function DataBusinessIntelligencePage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -1045,7 +1090,7 @@ export default function DataBusinessIntelligencePage() {
 
       {/* RELATED SOLUTIONS */}
 
-      <section className="py-16">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -1057,7 +1102,7 @@ export default function DataBusinessIntelligencePage() {
             integrated business technologies.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -1083,24 +1128,24 @@ export default function DataBusinessIntelligencePage() {
 
       {/* FINAL CTA */}
 
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Make Better Use of Your Business Data?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us about your reporting,
             analytics and data integration
             requirements. Explore how business
             intelligence can support your organization.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -1123,7 +1168,7 @@ export default function DataBusinessIntelligencePage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

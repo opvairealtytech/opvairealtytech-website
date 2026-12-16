@@ -4,26 +4,16 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import CalendlyButton from "../contact/CalendlyButton";
 import {
-  ArrowRight,
   ArrowUpRight,
-  BarChart3,
-  Bot,
   BrainCircuit,
   CheckCircle2,
-  Cloud,
-  Code2,
-  Database,
   Globe2,
-  Layers3,
-  MessageSquareText,
   Pause,
   Play,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Volume2,
   VolumeX,
-  Workflow,
 } from "lucide-react";
 
 // ==========================================
@@ -32,68 +22,6 @@ import {
 
 // File path: public/opv-ai-intro.mp4
 const VIDEO_URL = "/opv-ai-intro.mp4";
-
-// ==========================================
-// BUSINESS CAPABILITIES
-// ==========================================
-
-const capabilities = [
-  {
-    icon: Bot,
-    title: "AI Development",
-    description:
-      "AI agents, generative AI, chatbots and enterprise AI solutions",
-  },
-  {
-    icon: Code2,
-    title: "Web, Mobile & SaaS",
-    description:
-      "Custom websites, mobile applications and scalable SaaS products",
-  },
-  {
-    icon: Database,
-    title: "CRM & ERP",
-    description:
-      "Custom CRM, ERP, lead management and business intelligence",
-  },
-  {
-    icon: Workflow,
-    title: "AI Automation",
-    description:
-      "Workflow automation, WhatsApp automation and AI integrations",
-  },
-];
-
-// ==========================================
-// SERVICE TAGS
-// ==========================================
-
-const serviceTags = [
-  "AI & Agents",
-  "Software Engineering",
-  "SaaS & Cloud",
-  "CRM & ERP",
-  "Data & BI",
-  "Web & Mobile",
-  "Cybersecurity",
-  "SEO, AEO & GEO",
-  "OPV Connect",
-  "Brand Strategy",
-];
-
-// ==========================================
-// TECHNOLOGY STRIP
-// ==========================================
-
-const technologyStrip = [
-  { icon: Code2, label: "SOFTWARE" },
-  { icon: Smartphone, label: "MOBILE APPS" },
-  { icon: Sparkles, label: "ARTIFICIAL INTELLIGENCE" },
-  { icon: Cloud, label: "CLOUD & SAAS" },
-  { icon: Database, label: "CRM & ERP" },
-  { icon: MessageSquareText, label: "AI CHATBOTS" },
-  { icon: Layers3, label: "AUTOMATION" },
-];
 
 // ==========================================
 // HERO SECTION
@@ -176,7 +104,7 @@ export default function HeroSection() {
           MAIN HERO
       ====================================== */}
 
-      <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 sm:px-8 lg:min-h-[720px] lg:grid-cols-[1.03fr_0.97fr] lg:gap-14 lg:px-12 lg:py-24">
+      <div className="relative mx-auto grid max-w-[1440px] items-center gap-4 sm:gap-5 px-5 py-9 sm:px-8 lg:grid-cols-[1.03fr_0.97fr] lg:gap-8 lg:px-12 sm:py-8">
 
         {/* ======================================
             LEFT — CORPORATE CONTENT
@@ -186,7 +114,7 @@ export default function HeroSection() {
 
           {/* EYEBROW */}
 
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2.5 shadow-sm">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2.5 shadow-sm">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#075B3B] opacity-20" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#075B3B]" />
@@ -216,7 +144,7 @@ export default function HeroSection() {
 
           {/* SEO POSITIONING */}
 
-          <h2 className="mt-7 max-w-xl text-base font-bold leading-7 text-[#075B3B] sm:text-lg">
+          <h2 className="mt-4 max-w-xl text-base font-bold leading-7 text-[#075B3B] sm:text-lg">
             Your End-to-End AI, Technology, Communication &amp; Business Growth
             Partner.
           </h2>
@@ -224,16 +152,15 @@ export default function HeroSection() {
           {/* BUSINESS DESCRIPTION */}
 
           <p className="mt-4 max-w-xl text-sm leading-8 text-[#526577] sm:text-base">
-            OPV AI Realty Tech empowers organizations with artificial
-            intelligence, software engineering, SaaS, cloud, CRM, ERP,
-            OPV Connect communication APIs, cybersecurity, digital marketing,
-            and personal &amp; corporate brand strategy across Hyderabad and
-            India.
+            OPV AI Realty Tech builds intelligent digital products, connected
+            business systems and scalable technology solutions that help
+            organizations automate operations, enhance customer experiences and
+            accelerate growth.
           </p>
 
           {/* CTA BUTTONS */}
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="#solutions"
               className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(7,91,59,0.12)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#06472F]"
@@ -243,43 +170,15 @@ export default function HeroSection() {
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
 
-            <Link
-              href="#contact"
-              className="group inline-flex items-center justify-center gap-3 rounded-xl border border-[#075B3B]/20 bg-white px-7 py-4 text-sm font-bold text-[#075B3B] transition hover:border-[#075B3B]/40 hover:bg-[#F0F6F1]"
-            >
-              Build With OPV
-
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-
             <CalendlyButton
-              label="Book 30-Min Call"
+              label="Book a Consultation"
               variant="card-outline"
             />
           </div>
 
-          {/* SERVICE TAGS */}
-
-          <div className="mt-9">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#647586]">
-              Our Technology Capabilities
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {serviceTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-[#E3E5DE] bg-white px-3 py-1.5 text-[11px] font-medium text-[#526577] transition hover:border-[#075B3B]/30 hover:text-[#075B3B]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
           {/* TRUST STATEMENT */}
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#E3E5DE] pt-6">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#E3E5DE] pt-6">
             <div className="flex items-center gap-2 text-xs text-[#526577]">
               <Globe2 className="h-4 w-4 shrink-0 text-[#075B3B]" />
               Serving Hyderabad &amp; businesses across India
@@ -287,7 +186,7 @@ export default function HeroSection() {
 
             <div className="flex items-center gap-2 text-xs text-[#526577]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#075B3B]" />
-              One Technology Partner &bull; Ten Capabilities
+              Three Strategic Divisions &bull; Ten Core Capabilities
             </div>
           </div>
         </div>
@@ -441,35 +340,6 @@ export default function HeroSection() {
               Discover how technology connects business possibilities
             </div>
 
-            {/* ==================================
-                CAPABILITY CARDS
-            ================================== */}
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              {capabilities.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <div
-                    key={item.title}
-                    className="group rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0]/60 p-3.5 transition duration-300 hover:-translate-y-0.5 hover:border-[#075B3B]/25 hover:bg-white hover:shadow-sm sm:p-4"
-                  >
-                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#075B3B] shadow-sm">
-                      <Icon className="h-5 w-5" />
-                    </div>
-
-                    <h3 className="text-xs font-bold text-[#263C50] sm:text-sm">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-[10px] leading-5 text-[#647586]">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
             {/* PANEL FOOTER */}
 
             <Link
@@ -487,64 +357,6 @@ export default function HeroSection() {
               <ArrowUpRight className="h-4 w-4 text-[#075B3B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
-
-          {/* FLOATING CLOUD CARD */}
-
-          <div className="absolute -right-3 top-24 hidden items-center gap-3 rounded-xl border border-[#E5E9E3] bg-white/95 p-3 shadow-lg backdrop-blur-xl sm:flex lg:-right-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F0F6F1]">
-              <Cloud className="h-5 w-5 text-[#075B3B]" />
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-[#263C50]">
-                Cloud &amp; SaaS
-              </p>
-
-              <p className="text-[9px] text-[#647586]">
-                Built to scale
-              </p>
-            </div>
-          </div>
-
-          {/* FLOATING GROWTH CARD */}
-
-          <div className="absolute -bottom-4 -left-3 hidden items-center gap-3 rounded-xl border border-[#E5E9E3] bg-white/95 p-3 shadow-lg backdrop-blur-xl sm:flex lg:-left-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C6A052]/[0.12]">
-              <BarChart3 className="h-5 w-5 text-[#98732F]" />
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-[#263C50]">
-                Digital Growth
-              </p>
-
-              <p className="text-[9px] text-[#647586]">
-                Strategy to scale
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ======================================
-          BOTTOM TECHNOLOGY STRIP
-      ====================================== */}
-
-      <div className="relative border-t border-[#E8EAE5] bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-7 gap-y-4 px-5 py-7 sm:gap-x-10 lg:px-12">
-          {technologyStrip.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <div
-                key={item.label}
-                className="flex items-center gap-2 text-[9px] font-bold tracking-[0.12em] text-[#647586] transition hover:text-[#075B3B] sm:text-[10px]"
-              >
-                <Icon className="h-4 w-4 text-[#075B3B]" />
-                {item.label}
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>

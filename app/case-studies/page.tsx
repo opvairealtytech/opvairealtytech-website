@@ -50,15 +50,20 @@ export const metadata: Metadata = {
 const projects = [
   {
     number: "01",
+    ownership: "OPV Product Platform",
+    client: "OPV AI Realty Tech (Flagship PropTech)",
     category: "Real Estate Technology",
     status: "Live Platform",
     title: "Open Plots & Villas",
     description:
       "An AI-powered real estate discovery portal connecting buyers, property owners, builders, developers and property professionals through a digital property ecosystem.",
     challenge:
-      "Property seekers and real estate professionals need a convenient way to discover, compare, list and explore property opportunities.",
+      "Property seekers and real estate professionals face fragmented listings and slow coordination across plots, villas, apartments, and agricultural land.",
     solution:
-      "A dedicated real estate discovery platform featuring property listings, search, filtering, enquiries and AI-assisted digital experiences.",
+      "Engineered a dedicated real estate discovery platform featuring structured listings, location search, filtering, direct enquiries, and AI-assisted digital experiences.",
+    stack: "Next.js, Cloud APIs, AI Calling & Search Workflows",
+    modulesDelivered:
+      "Location discovery, property category catalogs, buyer-seller enquiry routing, AI calling workflows",
     services: [
       "Web Development",
       "Real Estate Technology",
@@ -71,20 +76,27 @@ const projects = [
       "AI-Assisted Real Estate UX",
     ],
     href: "https://www.openplotsandvillas.com",
+    imageSrc: "/images/opv-website-preview.png",
+    imageContain: false,
     icon: Building2,
     featured: true,
   },
   {
     number: "02",
+    ownership: "Client Implementation",
+    client: "Aarna Infra Developers",
     category: "SaaS & Business Systems",
-    status: "Live Platform",
+    status: "Implemented & Deployed",
     title: "AARNA GrowthOS",
     description:
-      "A business growth and management platform initiative focused on connecting workflows, business insights and operational processes.",
+      "An integrated real estate CRM and operations management system connecting lead pipelines, site visits, channel partners, and management reporting.",
     challenge:
-      "Businesses need connected systems to manage customer information, operational activities and performance visibility.",
+      "Disconnected sales trackers, manual spreadsheet updates, and fragmented channel partner workflows slow down real estate conversions.",
     solution:
-      "A platform initiative bringing together business processes, workflow management and digital operational experiences.",
+      "Delivered a centralized real estate CRM and GrowthOS unifying enquiry capture, automated follow-ups, partner coordination, and live operational dashboards.",
+    stack: "Full-Stack Web Platform, Role-Based CRM APIs & Analytics",
+    modulesDelivered:
+      "Leads, projects, site visits, sales, payments, and channel partner commissions",
     services: [
       "SaaS Solutions",
       "Business Systems",
@@ -97,20 +109,27 @@ const projects = [
       "Connected Operations",
     ],
     href: "https://www.aarnainfradevelopers.in/",
+    imageSrc: "/images/aarna-crm-preview.png",
+    imageContain: false,
     icon: Layers3,
     featured: false,
   },
   {
     number: "03",
+    ownership: "OPV Product Platform",
+    client: "OPV AI Realty Tech (Google Play)",
     category: "Mobile App & Real Estate Technology",
     status: "Live Android App",
     title: "OPV Mobile App",
     description:
       "An Android real estate app for discovering residential and commercial plots, villas, apartments and agricultural land, with location search, property details and direct enquiries.",
     challenge:
-      "Property seekers need a convenient way to explore different property types, compare listings and contact property owners from a mobile device.",
+      "Property seekers need a fast mobile interface to explore varied property categories, save shortlisted options, and contact owners directly.",
     solution:
-      "The OPV app brings property discovery to Android with location-based search, listing photos and details, saved favourites and owner contact options.",
+      "Published the OPV Android application on Google Play with location-based search, structured listing photos and details, saved favourites, and direct contact.",
+    stack: "Android Mobile App, REST APIs & Property Search Backend",
+    modulesDelivered:
+      "Location search, category filtering, listing media galleries, saved favourites, owner contact",
     services: [
       "Android App Development",
       "Real Estate Technology",
@@ -123,20 +142,27 @@ const projects = [
       "Saved Favourites & Owner Contact",
     ],
     href: "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+    imageSrc: "/images/opv-mobile-preview.png",
+    imageContain: false,
     icon: Smartphone,
     featured: false,
   },
   {
     number: "04",
+    ownership: "Client Implementation",
+    client: "Aarna Infra Developers",
     category: "Real Estate Website & Property Discovery",
-    status: "Live Platform",
+    status: "Live Client Platform",
     title: "Aarna Infra Developers",
     description:
       "A property website helping buyers explore open plots, farm lands, villas and apartments around Hyderabad, review location information and contact the property team.",
     challenge:
-      "Property buyers need a clear online way to explore different property types, compare locations and request information from the real estate team.",
+      "Property buyers need a clear online showcase to compare residential layouts, inspect project locations, and submit direct enquiries into the sales pipeline.",
     solution:
-      "A responsive property discovery experience presenting property categories, location guides and direct enquiry paths in one website.",
+      "Built a responsive property discovery experience presenting property categories, location guides, and direct CRM enquiry paths.",
+    stack: "Responsive Web Platform, SEO Architecture & CRM Integration",
+    modulesDelivered:
+      "Project showcases, location guides, category filtering, direct CRM lead capture",
     services: [
       "Website Development",
       "Real Estate Technology",
@@ -149,20 +175,27 @@ const projects = [
       "Responsive Browsing",
     ],
     href: "https://www.aarnainfradevelopers.com/",
+    imageSrc: "/images/aarna-infra-preview.png",
+    imageContain: false,
     icon: Building2,
     featured: false,
   },
   {
     number: "05",
+    ownership: "Custom Engineering Practice",
+    client: "Enterprise & Growth Organizations",
     category: "Business & Digital Solutions",
-    status: "Custom Solutions",
+    status: "Custom Delivery",
     title: "Custom Digital Platforms",
     description:
-      "Business-focused websites, applications and digital platforms designed around different operational requirements and customer experiences.",
+      "Business-focused websites, applications and digital platforms designed around specific operational requirements and customer experiences.",
     challenge:
-      "Organizations need flexible digital platforms that support their business processes, customer engagement and evolving requirements.",
+      "Organizations outgrow generic spreadsheets and disconnected tools when customer portals, approvals, and integrations require tailored logic.",
     solution:
-      "Our custom development approach combines responsive interfaces, software engineering and integration planning to create suitable digital solutions.",
+      "Our custom engineering combines responsive interfaces, API integration, and workflow automation to deliver maintainable operational platforms.",
+    stack: "Next.js / React, Cloud APIs, Custom CRM/ERP Integrations",
+    modulesDelivered:
+      "Role-based portals, approval workflows, automated notifications, reporting dashboards",
     services: [
       "Frontend Engineering",
       "Web Applications",
@@ -175,6 +208,8 @@ const projects = [
       "System & API Connectivity",
     ],
     href: "/contact",
+    imageSrc: "/images/custom-solutions-preview.png",
+    imageContain: true,
     icon: Code2,
     featured: false,
   },
@@ -315,10 +350,10 @@ export default function CaseStudiesPage() {
       ====================================== */}
 
       <section className="relative overflow-hidden border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-14 sm:px-10 sm:pb-24 lg:pt-20">
+        <div className="relative mx-auto max-w-7xl px-6 py-8 sm:px-10">
           <nav
             aria-label="Breadcrumb"
-            className="mb-7 flex flex-wrap gap-2 text-xs text-[#647586]"
+            className="mb-4 flex flex-wrap gap-2 text-xs text-[#647586]"
           >
             <Link href="/" className="hover:text-[#075B3B]">
               Home
@@ -329,7 +364,7 @@ export default function CaseStudiesPage() {
             </span>
           </nav>
 
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
             <Sparkles className="h-4 w-4" />
             Our Work &amp; Expertise
           </div>
@@ -341,7 +376,7 @@ export default function CaseStudiesPage() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-8 text-[#526577] sm:text-lg">
             Explore the digital platforms, technology
             initiatives and software development
             capabilities behind OPV AI Realty Tech.
@@ -349,7 +384,7 @@ export default function CaseStudiesPage() {
             be translated into practical digital solutions.
           </p>
 
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-4 flex flex-col gap-4 sm:flex-row">
             <Link
               href="#projects"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -367,7 +402,7 @@ export default function CaseStudiesPage() {
             </Link>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-6 border-t border-[#E5E9E3] pt-8 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-5 border-t border-[#E5E9E3] pt-5 sm:grid-cols-4">
             {[
               ["01", "Live Platform"],
               ["AI", "Technology Focus"],
@@ -392,8 +427,8 @@ export default function CaseStudiesPage() {
           02 — INTRODUCTION
       ====================================== */}
 
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
+      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-2 lg:items-end">
 
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
@@ -421,9 +456,10 @@ export default function CaseStudiesPage() {
 
       <section
         id="projects"
-        className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-24 sm:px-10"
+        className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-12 sm:px-10 sm:pb-14"
       >
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div id="product-case-studies" className="scroll-mt-28" />
+        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
@@ -455,266 +491,151 @@ export default function CaseStudiesPage() {
 
                   {/* PROJECT VISUAL */}
 
-                  {project.number === "02" ? (
-                    // AARNA GrowthOS - Card with Screenshot
-                    <div className="relative flex min-h-[280px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#F8F6F0] via-[#F5F3ED] to-[#F0F6F1] p-6 sm:min-h-[350px] sm:p-8 lg:min-h-[480px]">
-
-                      <div className="relative w-full rounded-2xl border-2 border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.08)] sm:p-7">
-
-                        <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-4">
-
-                          <div className="flex items-center gap-3">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#F0F6F1] to-[#DCE6E0] text-[#075B3B]">
-                              <Icon className="h-6 w-6" />
-                            </div>
-
-                            <div>
-                              <p className="text-base font-extrabold text-[#263C50]">
-                                {project.title}
-                              </p>
-
-                              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#647586]">
-                                {project.status}
-                              </p>
-                            </div>
+                  <div className="flex flex-col justify-between gap-3 overflow-hidden bg-gradient-to-br from-[#F8F6F0] via-[#F5F3ED] to-[#F0F6F1] p-4 sm:p-5">
+                    <div className="w-full rounded-2xl border-2 border-[#E5E9E3] bg-white p-4 shadow-[0_20px_60px_rgba(38,60,80,0.08)] sm:p-5">
+                      <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-3.5">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#F0F6F1] to-[#DCE6E0] text-[#075B3B]">
+                            <Icon className="h-5 w-5" />
                           </div>
 
-                          <span className="rounded-full bg-[#F0F6F1] px-3 py-1.5 text-xs font-extrabold text-[#075B3B]">
-                            {project.number}
-                          </span>
-                        </div>
+                          <div>
+                            <p className="text-base font-extrabold text-[#263C50]">
+                              {project.title}
+                            </p>
 
-                        {/* SCREENSHOT PREVIEW */}
-
-                        <div className="mt-5">
-                          <div className="relative overflow-hidden rounded-2xl border-2 border-[#E5E9E3] bg-white shadow-lg">
-                            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                              <Image
-                                src="/images/aarna-crm-preview.png"
-                                alt={`${project.title} Screenshot`}
-                                fill
-                                className="object-cover rounded-2xl"
-                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px"
-                                priority={false}
-                                unoptimized={true}
-                              />
-                            </div>
+                            <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#647586]">
+                              {project.status}
+                            </p>
                           </div>
                         </div>
 
-                        <div className="mt-5 flex items-center justify-between border-t border-[#E5E9E3] pt-4">
-                          <span className="text-[11px] font-bold uppercase tracking-wide text-[#647586]">
-                            OPV AI REALTY TECH
-                          </span>
+                        <span className="rounded-full bg-[#F0F6F1] px-3 py-1.5 text-xs font-extrabold text-[#075B3B]">
+                          {project.number}
+                        </span>
+                      </div>
 
-                          <CheckCircle2 className="h-5 w-5 text-[#075B3B]" />
+                      {/* SCREENSHOT PREVIEW */}
+
+                      <div className="mt-4">
+                        <div className="relative overflow-hidden rounded-2xl border-2 border-[#E5E9E3] bg-white shadow-lg">
+                          <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
+                            <Image
+                              src={project.imageSrc}
+                              alt={`${project.title} Preview`}
+                              fill
+                              className={
+                                project.imageContain
+                                  ? "rounded-2xl object-contain p-4"
+                                  : "rounded-2xl object-cover"
+                              }
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px"
+                              priority={project.number === "01"}
+                              unoptimized={true}
+                            />
+                          </div>
                         </div>
                       </div>
 
-                      <div className="absolute bottom-6 left-6 rounded-lg bg-white/95 backdrop-blur-sm border border-[#E5E9E3] px-4 py-2 shadow-sm">
-                        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#075B3B]">
+                      <div className="mt-4 flex items-center justify-between border-t border-[#E5E9E3] pt-3.5">
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-[#647586]">
+                          OPV AI REALTY TECH
+                        </span>
+
+                        <CheckCircle2 className="h-5 w-5 text-[#075B3B]" />
+                      </div>
+                    </div>
+
+                    {/* CATEGORY & VISIT PLATFORM BOXES SIDE BY SIDE */}
+
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="rounded-lg border border-[#E5E9E3] bg-white px-3.5 py-2 shadow-sm">
+                        <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#075B3B]">
                           {project.category}
                         </span>
                       </div>
+
+                      <Link
+                        href={project.href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#075B3B] bg-[#075B3B] px-3.5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-sm transition hover:bg-[#06472F]"
+                      >
+                        {isExternal ? "Visit Platform" : "Discuss Project"}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
-                  ) : project.number === "01" ? (
-                    // Open Plots & Villas - Card with Screenshot
-                    <div className="relative flex min-h-[280px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#F8F6F0] via-[#F5F3ED] to-[#F0F6F1] p-6 sm:min-h-[350px] sm:p-8 lg:min-h-[480px]">
-
-                      <div className="relative w-full rounded-2xl border-2 border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.08)] sm:p-7">
-
-                        <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-4">
-
-                          <div className="flex items-center gap-3">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#F0F6F1] to-[#DCE6E0] text-[#075B3B]">
-                              <Icon className="h-6 w-6" />
-                            </div>
-
-                            <div>
-                              <p className="text-base font-extrabold text-[#263C50]">
-                                {project.title}
-                              </p>
-
-                              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#647586]">
-                                {project.status}
-                              </p>
-                            </div>
-                          </div>
-
-                          <span className="rounded-full bg-[#F0F6F1] px-3 py-1.5 text-xs font-extrabold text-[#075B3B]">
-                            {project.number}
-                          </span>
-                        </div>
-
-                        {/* SCREENSHOT PREVIEW */}
-
-                        <div className="mt-5">
-                          <div className="relative overflow-hidden rounded-2xl border-2 border-[#E5E9E3] bg-white shadow-lg">
-                            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                              <Image
-                                src="/images/opv-website-preview.png"
-                                alt={`${project.title} Screenshot`}
-                                fill
-                                className="object-cover rounded-2xl"
-                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px"
-                                priority
-                                unoptimized={true}
-                              />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="mt-5 flex items-center justify-between border-t border-[#E5E9E3] pt-4">
-                          <span className="text-[11px] font-bold uppercase tracking-wide text-[#647586]">
-                            OPV AI REALTY TECH
-                          </span>
-
-                          <CheckCircle2 className="h-5 w-5 text-[#075B3B]" />
-                        </div>
-                      </div>
-
-                      <div className="absolute bottom-6 left-6 rounded-lg bg-white/95 backdrop-blur-sm border border-[#E5E9E3] px-4 py-2 shadow-sm">
-                        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#075B3B]">
-                          {project.category}
-                        </span>
-                      </div>
-                    </div>
-                  ) : (
-                    // Other Projects - Card Design
-                    <div className="relative flex min-h-[280px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#F8F6F0] via-[#F5F3ED] to-[#F0F6F1] p-6 sm:min-h-[350px] sm:p-8 lg:min-h-[480px]">
-
-                      <div className="relative w-full rounded-2xl border-2 border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.08)] sm:p-7">
-
-                        <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-4">
-
-                          <div className="flex items-center gap-3">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#F0F6F1] to-[#DCE6E0] text-[#075B3B]">
-                              <Icon className="h-6 w-6" />
-                            </div>
-
-                            <div>
-                              <p className="text-base font-extrabold text-[#263C50]">
-                                {project.title}
-                              </p>
-
-                              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#647586]">
-                                {project.status}
-                              </p>
-                            </div>
-                          </div>
-
-                          <span className="rounded-full bg-[#F0F6F1] px-3 py-1.5 text-xs font-extrabold text-[#075B3B]">
-                            {project.number}
-                          </span>
-                        </div>
-
-                        {/* PREVIEW AREA */}
-
-                        <div className="mt-5">
-                          {project.number === "04" ? (
-                            // AARNA Infra Developers - Screenshot
-                            <div className="relative overflow-hidden rounded-2xl border-2 border-[#E5E9E3] bg-white shadow-lg">
-                              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                                <Image
-                                  src="/images/aarna-infra-preview.png"
-                                  alt={`${project.title} Screenshot`}
-                                  fill
-                                  className="object-cover rounded-2xl"
-                                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px"
-                                  unoptimized={true}
-                                />
-                              </div>
-                            </div>
-                          ) : project.number === "03" ? (
-                            // OPV Mobile App - Screenshot
-                            <div className="relative overflow-hidden rounded-2xl border-2 border-[#E5E9E3] bg-white shadow-lg">
-                              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                                <Image
-                                  src="/images/opv-mobile-preview.png"
-                                  alt={`${project.title} Screenshot`}
-                                  fill
-                                  className="object-cover rounded-2xl"
-                                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px"
-                                  unoptimized={true}
-                                />
-                              </div>
-                            </div>
-                          ) : project.number === "05" ? (
-                            // Custom Digital Platforms - Illustration
-                            <div className="relative overflow-hidden rounded-2xl border-2 border-[#E5E9E3] bg-white shadow-lg">
-                              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                                <Image
-                                  src="/images/custom-solutions-preview.png"
-                                  alt={`${project.title} Illustration`}
-                                  fill
-                                  className="object-contain rounded-2xl p-4"
-                                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px"
-                                  unoptimized={true}
-                                />
-                              </div>
-                            </div>
-                          ) : null}
-                        </div>
-
-                        <div className="mt-5 flex items-center justify-between border-t border-[#E5E9E3] pt-4">
-                          <span className="text-[11px] font-bold uppercase tracking-wide text-[#647586]">
-                            OPV AI REALTY TECH
-                          </span>
-
-                          <CheckCircle2 className="h-5 w-5 text-[#075B3B]" />
-                        </div>
-                      </div>
-
-                      <div className="absolute bottom-6 left-6 rounded-lg bg-white/95 backdrop-blur-sm border border-[#E5E9E3] px-4 py-2 shadow-sm">
-                        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#075B3B]">
-                          {project.category}
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                  </div>
 
                   {/* PROJECT DETAILS */}
 
-                  <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
+                  <div className="flex flex-col justify-center p-4 sm:p-5">
 
                     <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                       <span>{project.number}</span>
                       <span className="h-px w-8 bg-[#C6A052]" />
-                      {project.category}
+                      <span>{project.category}</span>
+                      <span className="ml-auto rounded-full border border-[#075B3B]/20 bg-[#F0F6F1] px-3 py-1 text-[10px] font-bold text-[#075B3B]">
+                        {project.ownership}
+                      </span>
                     </div>
 
                     <h3 className="mt-5 text-2xl font-extrabold text-[#263C50] sm:text-3xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-5 text-sm leading-7 text-[#526577]">
+                    <p className="mt-2 text-xs font-semibold text-[#647586]">
+                      Client / Entity: <span className="text-[#263C50]">{project.client}</span>
+                    </p>
+
+                    <p className="mt-4 text-sm leading-7 text-[#526577]">
                       {project.description}
                     </p>
 
-                    <div className="mt-7 space-y-5">
+                    <div className="mt-4 space-y-4">
 
                       <div>
                         <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#263C50]">
                           Business Challenge
                         </h4>
 
-                        <p className="mt-2 text-sm leading-6 text-[#526577]">
+                        <p className="mt-1.5 text-sm leading-6 text-[#526577]">
                           {project.challenge}
                         </p>
                       </div>
 
                       <div>
                         <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#263C50]">
-                          Our Approach
+                          Solution Delivered
                         </h4>
 
-                        <p className="mt-2 text-sm leading-6 text-[#526577]">
+                        <p className="mt-1.5 text-sm leading-6 text-[#526577]">
                           {project.solution}
                         </p>
                       </div>
+
+                      <div className="grid gap-3 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:grid-cols-2">
+                        <div>
+                          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#075B3B]">
+                            Modules Delivered
+                          </p>
+                          <p className="mt-1 text-xs leading-5 text-[#526577]">
+                            {project.modulesDelivered}
+                          </p>
+                        </div>
+
+                        <div>
+                          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#075B3B]">
+                            Architecture &amp; Status
+                          </p>
+                          <p className="mt-1 text-xs leading-5 text-[#526577]">
+                            {project.stack} &bull; <strong className="text-[#263C50]">{project.status}</strong>
+                          </p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="mt-7">
+                    <div className="mt-4">
                       <p className="text-xs font-extrabold uppercase tracking-wider text-[#263C50]">
                         Core Capabilities
                       </p>
@@ -730,25 +651,6 @@ export default function CaseStudiesPage() {
                         ))}
                       </div>
                     </div>
-
-                    <div className="mt-8">
-                      <Link
-                        href={project.href}
-                        target={isExternal ? "_blank" : undefined}
-                        rel={
-                          isExternal
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-6 py-3.5 text-xs font-bold text-white transition hover:bg-[#06472F]"
-                      >
-                        {isExternal
-                          ? "Visit Live Platform"
-                          : "Discuss a Similar Project"}
-
-                        <ArrowUpRight className="h-4 w-4" />
-                      </Link>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -761,7 +663,7 @@ export default function CaseStudiesPage() {
           04 — TECHNOLOGY CAPABILITIES
       ====================================== */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
           <div className="mx-auto max-w-2xl text-center">
@@ -780,20 +682,20 @@ export default function CaseStudiesPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((item) => {
               const Icon = item.icon;
 
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-sm"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/25 hover:shadow-sm"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0F6F1] text-[#075B3B]">
                     <Icon className="h-6 w-6" />
                   </div>
 
-                  <h3 className="mt-6 text-base font-extrabold text-[#263C50]">
+                  <h3 className="mt-4 text-base font-extrabold text-[#263C50]">
                     {item.title}
                   </h3>
 
@@ -811,7 +713,7 @@ export default function CaseStudiesPage() {
           05 — DEVELOPMENT PROCESS
       ====================================== */}
 
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
+      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
 
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
@@ -823,7 +725,7 @@ export default function CaseStudiesPage() {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step) => (
             <article
               key={step.number}
@@ -849,7 +751,7 @@ export default function CaseStudiesPage() {
           06 — FREQUENTLY ASKED QUESTIONS
       ====================================== */}
 
-      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-20">
+      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
 
           <div className="text-center">
@@ -862,7 +764,7 @@ export default function CaseStudiesPage() {
             </h2>
           </div>
 
-          <div className="mt-12 space-y-4">
+          <div className="mt-5 space-y-4">
             {faqs.map((faq) => (
               <details
                 key={faq.q}
@@ -892,27 +794,27 @@ export default function CaseStudiesPage() {
           07 — FINAL CTA
       ====================================== */}
 
-      <section className="bg-white px-6 py-24 sm:px-10">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-7 py-14 text-center sm:px-14">
+      <section className="bg-white px-6 py-8 sm:px-10">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-5 py-7 text-center sm:px-8">
 
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
-            <Rocket className="h-7 w-7" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
+            <Rocket className="h-5 w-5" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold text-[#263C50] sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-extrabold text-[#263C50] sm:text-5xl">
             Have an Idea?
             <span className="block text-[#075B3B]">
               Let&apos;s Build It Together.
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-[#526577] sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-[#526577] sm:text-base">
             Partner with OPV AI Realty Tech to plan,
             design and develop digital solutions
             that support your business goals.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"

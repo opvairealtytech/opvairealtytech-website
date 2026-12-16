@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   Accessibility,
   AppWindow,
@@ -431,8 +432,8 @@ export default function WebMobileExperiencesPage() {
 
       {/* HERO SECTION */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -462,21 +463,21 @@ export default function WebMobileExperiencesPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Globe className="h-4 w-4" />
                 Service 06 · Web &amp; Mobile Development
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Web &amp; Mobile Development
                 <span className="mt-3 block text-[#075B3B]">
                   Digital Experiences That Make an Impact.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
                 Create modern, high-performance websites and mobile applications
                 that strengthen digital presence and deliver seamless customer
                 experiences.
@@ -489,7 +490,7 @@ export default function WebMobileExperiencesPage() {
                 platforms crafted for results.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -507,14 +508,14 @@ export default function WebMobileExperiencesPage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Hyderabad, Telangana · Serving businesses across India
               </p>
             </div>
 
             {/* RESPONSIVE EXPERIENCE ILLUSTRATION */}
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-6 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-8">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-4 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-5">
               <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -526,11 +527,11 @@ export default function WebMobileExperiencesPage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Monitor className="h-7 w-7" />
+                  <Monitor className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-7 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4">
+              <div className="mt-4 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4">
                 <div className="flex items-center gap-2 border-b border-[#E5E9E3] pb-3">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#C6A052]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#075B3B]/40" />
@@ -549,7 +550,7 @@ export default function WebMobileExperiencesPage() {
                   </div>
 
                   <div className="flex min-h-36 items-center justify-center rounded-xl bg-[#F0F6F1]">
-                    <Globe className="h-14 w-14 text-[#075B3B]" />
+                    <Globe className="h-11 w-11 text-[#075B3B]" />
                   </div>
                 </div>
               </div>
@@ -592,7 +593,7 @@ export default function WebMobileExperiencesPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -603,7 +604,7 @@ export default function WebMobileExperiencesPage() {
               Make Every Digital Interaction Count
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Your website and applications are important
               touchpoints between your business and its
               audience. A considered digital experience
@@ -623,10 +624,10 @@ export default function WebMobileExperiencesPage() {
       {/* SERVICES */}
       <section
         id="services"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Key Capabilities
             </p>
@@ -642,25 +643,25 @@ export default function WebMobileExperiencesPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
                       {service.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold">
+                  <h3 className="mt-4 text-xl font-extrabold">
                     {service.title}
                   </h3>
 
@@ -675,9 +676,9 @@ export default function WebMobileExperiencesPage() {
       </section>
 
       {/* PLATFORMS */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Digital Platforms
             </p>
@@ -692,17 +693,17 @@ export default function WebMobileExperiencesPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {platforms.map((platform) => {
               const Icon = platform.icon;
 
               return (
                 <article
                   key={platform.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-lg font-extrabold">
@@ -720,8 +721,8 @@ export default function WebMobileExperiencesPage() {
       </section>
 
       {/* CAPABILITIES */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Capabilities
@@ -731,7 +732,7 @@ export default function WebMobileExperiencesPage() {
               Everything Your Digital Experience Needs
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Each project has different design,
               technical and functional requirements.
               We help define the right combination
@@ -740,7 +741,7 @@ export default function WebMobileExperiencesPage() {
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Digital Project
               <ArrowRight className="h-4 w-4" />
@@ -765,9 +766,9 @@ export default function WebMobileExperiencesPage() {
       </section>
 
       {/* DESIGN PRINCIPLES */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Experience Principles
             </p>
@@ -783,17 +784,17 @@ export default function WebMobileExperiencesPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {principles.map((principle) => {
               const Icon = principle.icon;
 
               return (
                 <article
                   key={principle.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-xl font-extrabold">
@@ -811,9 +812,9 @@ export default function WebMobileExperiencesPage() {
       </section>
 
       {/* DEVELOPMENT PROCESS */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Approach
             </p>
@@ -833,7 +834,7 @@ export default function WebMobileExperiencesPage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -852,10 +853,90 @@ export default function WebMobileExperiencesPage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Live Web & Mobile Work"
+        heading="Delivered Websites, Portals & Mobile Applications"
+        subheading="Real-world platforms engineered for speed, responsive UX, search visibility, and direct lead conversion."
+        previews={[
+          {
+            tag: "Web Portal • OPV Flagship",
+            title: "Open Plots & Villas Web Portal",
+            description:
+              "AI-powered real estate discovery platform featuring category filtering, location exploration, and buyer-seller enquiries.",
+            image: "/images/opv-website-preview.png",
+            imageAlt: "Open Plots and Villas web portal interface",
+            ctaLabel: "Visit Live Portal",
+            ctaHref: "https://www.openplotsandvillas.com",
+            external: true,
+          },
+          {
+            tag: "Android App • Google Play",
+            title: "OPV Mobile App",
+            description:
+              "Native Android discovery experience for searching plots, villas, apartments, and agricultural land with saved favourites.",
+            image: "/images/opv-mobile-preview.png",
+            imageAlt: "OPV Android mobile application preview",
+            ctaLabel: "View on Google Play",
+            ctaHref:
+              "https://play.google.com/store/apps/details?id=com.openplotsandvillas.opvapp",
+            external: true,
+          },
+          {
+            tag: "Client Website • Hyderabad",
+            title: "Aarna Infra Developers Website",
+            description:
+              "Responsive property showcase with project pages, location guides, and direct CRM enquiry routing.",
+            image: "/images/aarna-infra-preview.png",
+            imageAlt: "Aarna Infra Developers responsive website preview",
+            ctaLabel: "Visit Client Website",
+            ctaHref: "https://www.aarnainfradevelopers.com/",
+            external: true,
+          },
+        ]}
+        cards={[
+          {
+            number: "01",
+            badge: "Web Engineering",
+            title: "Fast, SEO-Ready Next.js Web Platforms",
+            description:
+              "Accessible semantic markup, structured JSON-LD, and mobile-first layouts built for conversion.",
+            points: [
+              "Clean Core Web Vitals & image optimization",
+              "Canonical URLs & structured metadata",
+              "Direct CRM, WhatsApp & Calendly capture",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Mobile Apps",
+            title: "Android, iOS & PWA Experiences",
+            description:
+              "Smooth mobile interfaces with location search, push notifications, and offline-friendly caching.",
+            points: [
+              "Play Store & App Store release readiness",
+              "OTP login & OPV Connect notification hooks",
+              "Shared API contracts with web portals",
+            ],
+          },
+          {
+            number: "03",
+            badge: "UI/UX & Redesign",
+            title: "Modernization & Accessibility Audits",
+            description:
+              "Simplify cluttered navigation, reduce popup friction, and establish cohesive design systems.",
+            points: [
+              "Clear visual hierarchy & CTA discipline",
+              "Keyboard navigation & WCAG contrast checks",
+              "Full case study breakdowns on /case-studies",
+            ],
+          },
+        ]}
+      />
+
       {/* FAQ SECTION */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -875,7 +956,7 @@ export default function WebMobileExperiencesPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -898,7 +979,7 @@ export default function WebMobileExperiencesPage() {
       </section>
 
       {/* RELATED SOLUTIONS */}
-      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-16">
+      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -910,7 +991,7 @@ export default function WebMobileExperiencesPage() {
             and digital growth services.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -929,24 +1010,24 @@ export default function WebMobileExperiencesPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Build Your Next Digital Experience?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us about your website, web application
             or mobile app idea. Explore how to turn
             your requirements into a useful digital
             experience for your business.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -969,7 +1050,7 @@ export default function WebMobileExperiencesPage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

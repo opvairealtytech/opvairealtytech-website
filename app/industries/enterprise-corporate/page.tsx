@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import IndustryWorkflowExamples from "@/app/components/industries/IndustryWorkflowExamples";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -443,8 +444,8 @@ export default function EnterpriseCorporatePage() {
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -474,14 +475,14 @@ export default function EnterpriseCorporatePage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Building2 className="h-4 w-4" />
                 Enterprise & Corporate Technology
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Enterprise & Corporate
                 <span className="block text-[#075B3B]">
                   Technology Solutions
@@ -491,7 +492,7 @@ export default function EnterpriseCorporatePage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base font-semibold leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base font-semibold leading-8 text-[#526577] sm:text-lg">
                 Transform Your Enterprise. Engineer What&apos;s Next.
               </p>
 
@@ -504,7 +505,7 @@ export default function EnterpriseCorporatePage() {
                 with their operational needs and strategic objectives.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -522,14 +523,14 @@ export default function EnterpriseCorporatePage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 shrink-0 text-[#075B3B]" />
                 Hyderabad, Telangana · Serving businesses across India
               </p>
             </div>
 
             {/* ENTERPRISE TECHNOLOGY ILLUSTRATION */}
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-6 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-4 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-5">
               <div className="flex items-center justify-between gap-4 border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -541,13 +542,13 @@ export default function EnterpriseCorporatePage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Building2 className="h-7 w-7" />
+                  <Building2 className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-5">
+              <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-5">
                 <div className="rounded-xl bg-white p-3 text-[#075B3B]">
-                  <Layers3 className="h-7 w-7" />
+                  <Layers3 className="h-5 w-5" />
                 </div>
 
                 <div>
@@ -590,7 +591,7 @@ export default function EnterpriseCorporatePage() {
                       key={item.title}
                       className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
                     >
-                      <Icon className="h-7 w-7 text-[#075B3B]" />
+                      <Icon className="h-5 w-5 text-[#075B3B]" />
 
                       <h3 className="mt-4 text-sm font-extrabold">
                         {item.title}
@@ -617,7 +618,7 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -628,7 +629,7 @@ export default function EnterpriseCorporatePage() {
               Build a Connected and Intelligent Business Environment
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Enterprises manage interconnected departments,
               business applications, customer relationships,
               data and operational workflows. Technology
@@ -649,10 +650,10 @@ export default function EnterpriseCorporatePage() {
       {/* SOLUTIONS */}
       <section
         id="enterprise-solutions"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Capabilities
             </p>
@@ -668,17 +669,17 @@ export default function EnterpriseCorporatePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
             {solutions.map((solution) => {
               const Icon = solution.icon;
 
               return (
                 <article
                   key={solution.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-lg font-extrabold">
@@ -696,9 +697,9 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Who We Serve
             </p>
@@ -714,14 +715,14 @@ export default function EnterpriseCorporatePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {businessTypes.map((business) => (
               <article
                 key={business.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition hover:border-[#075B3B]/30 hover:shadow-lg"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition hover:border-[#075B3B]/30 hover:shadow-lg"
               >
                 <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Building2 className="h-7 w-7" />
+                  <Building2 className="h-5 w-5" />
                 </div>
 
                 <h3 className="mt-5 text-xl font-extrabold">
@@ -738,9 +739,9 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* ENTERPRISE OPERATIONS */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Connected Enterprise Operations
             </p>
@@ -757,17 +758,17 @@ export default function EnterpriseCorporatePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
             {enterpriseAreas.map((area) => {
               const Icon = area.icon;
 
               return (
                 <article
                   key={area.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-xl font-extrabold">
@@ -785,8 +786,8 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* DIGITAL TRANSFORMATION CAPABILITIES */}
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Technology Capabilities
@@ -796,7 +797,7 @@ export default function EnterpriseCorporatePage() {
               A Connected Digital Foundation for Enterprises
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               From enterprise applications to AI,
               cloud infrastructure and business
               intelligence, we help identify technology
@@ -806,7 +807,7 @@ export default function EnterpriseCorporatePage() {
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Enterprise Requirements
               <ArrowRight className="h-4 w-4" />
@@ -831,9 +832,9 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* BUSINESS OUTCOMES */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Outcomes
             </p>
@@ -850,11 +851,11 @@ export default function EnterpriseCorporatePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Outcome {String(index + 1).padStart(2, "0")}
@@ -873,10 +874,56 @@ export default function EnterpriseCorporatePage() {
         </div>
       </section>
 
+      <IndustryWorkflowExamples
+        heading="Enterprise Integration & Multi-Location Workflows"
+        subheading="Unifying multi-branch operations, executive reporting, and custom business applications across departments."
+        workflows={[
+          {
+            number: "01",
+            title: "Multi-Location CRM & ERP Synchronization",
+            challenge:
+              "Regional offices operate on separate spreadsheets or legacy tools, delaying consolidated leadership reporting.",
+            implementation:
+              "API-connected central CRM/ERP architecture with branch-level permissions and real-time corporate rollups.",
+            capabilities: [
+              "Branch-scoped data & centralized governance",
+              "Automated ERP-to-CRM order & invoice sync",
+              "Single executive KPI dashboard",
+            ],
+          },
+          {
+            number: "02",
+            title: "Custom Approval & Procurement Portals",
+            challenge:
+              "Purchase requisitions, vendor onboarding, and capex approvals stall in long email chains.",
+            implementation:
+              "Rule-driven approval workflows with budget thresholds, digital audit trails, and automated escalation reminders.",
+            capabilities: [
+              "Multi-tier role-based sign-offs",
+              "Vendor compliance & document vault",
+              "Complete approval audit history",
+            ],
+          },
+          {
+            number: "03",
+            title: "Enterprise Knowledge & Support Automation",
+            challenge:
+              "Internal HR, IT, and operations teams repeatedly answer identical policy and SOP queries across large workforces.",
+            implementation:
+              "Grounded RAG knowledge assistants connected to verified internal SOPs with ticketing escalation.",
+            capabilities: [
+              "Permission-aware document retrieval",
+              "Structured ticket creation & routing",
+              "WhatsApp/email status alerts via OPV Connect",
+            ],
+          },
+        ]}
+      />
+
       {/* IMPLEMENTATION PROCESS */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Approach
             </p>
@@ -896,7 +943,7 @@ export default function EnterpriseCorporatePage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -916,9 +963,9 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* FAQs */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -937,7 +984,7 @@ export default function EnterpriseCorporatePage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -960,7 +1007,7 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* RELATED SOLUTIONS */}
-      <section className="py-16">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -972,7 +1019,7 @@ export default function EnterpriseCorporatePage() {
             systems and cloud infrastructure.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -991,17 +1038,17 @@ export default function EnterpriseCorporatePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Modernise Your Enterprise?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us about your organisational goals,
             existing systems and technology requirements.
             Explore how custom software, AI, cloud
@@ -1009,7 +1056,7 @@ export default function EnterpriseCorporatePage() {
             stage of growth.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -1032,7 +1079,7 @@ export default function EnterpriseCorporatePage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

@@ -113,15 +113,15 @@ export default function ContactFormPanel({
       id={idPrefix === "contact" ? "contact-form" : `${idPrefix}-form`}
       className={
         compact
-          ? "flex h-full max-h-full flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] shadow-sm"
-          : "scroll-mt-28 flex flex-col rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-6 shadow-sm sm:p-9 lg:p-10"
+          ? "flex flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] shadow-sm"
+          : "scroll-mt-28 flex flex-col rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 shadow-sm sm:p-5"
       }
     >
       <div
         className={
           compact
             ? "shrink-0 border-b border-[#E5E9E3] bg-[#F8F6F0] px-3 pb-1.5 pt-2 sm:px-4"
-            : "mb-8"
+            : "mb-5"
         }
       >
         <div className="flex items-start justify-between gap-4">
@@ -178,9 +178,9 @@ export default function ContactFormPanel({
       {submitted ? (
         <div
           role="status"
-          className="rounded-2xl border border-[#075B3B]/20 bg-white p-8 text-center"
+          className="rounded-2xl border border-[#075B3B]/20 bg-white p-4 sm:p-5 text-center"
         >
-          <CheckCircle2 className="mx-auto h-14 w-14 text-[#075B3B]" />
+          <CheckCircle2 className="mx-auto h-11 w-11 text-[#075B3B]" />
 
           <h3 className={`mt-5 font-extrabold ${compact ? "text-xl" : "text-2xl"}`}>
             Enquiry Sent Successfully!
@@ -191,7 +191,7 @@ export default function ContactFormPanel({
             submitted.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <a
               href={SITE_CONFIG.calendlyUrl}
               target="_blank"

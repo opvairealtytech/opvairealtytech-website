@@ -107,6 +107,53 @@ export const metadata: Metadata = {
 // HOMEPAGE
 // ==========================================
 
+const homeFaqSchema = {
+  "@type": "FAQPage",
+  "@id": `${SITE_CONFIG.url}/#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What services does OPV AI Realty Tech offer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "OPV AI Realty Tech offers AI & Intelligent Automation, Software & Product Engineering, SaaS, Cloud & DevOps, CRM, ERP & Business Systems, Data, Analytics & Business Intelligence, Web & Mobile Development, Cybersecurity & IT Infrastructure, Digital Marketing & Revenue Growth, OPV Connect (CPaaS), and Personal & Corporate Brand Strategy.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Where is OPV AI Realty Tech located?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "OPV AI Realty Tech is headquartered in Hyderabad, Telangana, India at #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur, Hyderabad - 500081.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is OPV Connect?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "OPV Connect is an AI-powered multi-tenant CPaaS (Communications Platform as a Service) platform that enables businesses to connect, authenticate, and engage customers across WhatsApp, SMS, voice, and email channels.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does OPV AI Realty Tech serve clients across India?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, OPV AI Realty Tech serves clients across India and internationally, providing AI development, software engineering, CPaaS, digital marketing, and branding services to businesses of all sizes.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How can I contact OPV AI Realty Tech?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `You can contact OPV AI Realty Tech through our website contact form, by phone at ${SITE_CONFIG.displayPhone}, by email at ${SITE_CONFIG.email}, or by booking a 30-minute consultation call through Calendly.`,
+      },
+    },
+  ],
+};
+
 const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -135,6 +182,7 @@ const homeSchema = {
         })),
       ],
     },
+    homeFaqSchema,
   ],
 };
 
@@ -145,42 +193,41 @@ export default function HomePage() {
       {/* 01 — HERO */}
       <HeroSection />
 
-      {/* 02 — TRUSTED BY BUSINESSES - CLIENT LOGOS */}
+      {/* 02 — TRUSTED CLIENTS & TECHNOLOGY PARTNERS */}
       <ClientLogosSection />
 
-      {/* 03 — ABOUT OPV AI REALTY TECH */}
-      <AboutSection />
-
-      {/* 04 — AI & TECHNOLOGY SOLUTIONS */}
+      {/* 03 — TEN CORE TECHNOLOGY CAPABILITIES */}
       <SolutionsSection />
 
-      {/* 05 — INDUSTRIES WE SERVE */}
+      {/* 04 — INDUSTRIES WE SERVE */}
       <IndustriesSection />
 
-      {/* 06 — PRODUCTS & DIGITAL PLATFORMS */}
+      {/* 05 — OUR PRODUCTS & PLATFORMS */}
       <ProductsSection />
 
-      {/* 07 — OUR TECHNOLOGY DELIVERY APPROACH */}
-      <ApproachSection />
-
-      {/* 08 — BUSINESS OUTCOMES */}
-      <BusinessOutcomes />
-
-      {/* 09 — CASE STUDIES & TECHNOLOGY INITIATIVES */}
+      {/* 06 — OPV EDGE — FEATURED PROJECTS & CLIENT SUCCESS */}
       <CaseStudiesSection />
 
-      {/* 10 — OUR VALUED CLIENTS */}
-      <ValuedClientsSection />
+      {/* 07 — OUR VALUED CLIENTS (COMPACT CARDS) */}
+      <ValuedClientsSection compact />
+
+      {/* 08 — WHY OPV — OUR BUSINESS DIFFERENTIATORS */}
+      <BusinessOutcomes />
+
+      {/* 09 — OUR TECHNOLOGY DELIVERY APPROACH */}
+      <ApproachSection />
+
+      {/* 10 — ABOUT OPV AI REALTY TECH & LEADERSHIP */}
+      <AboutSection />
 
       {/* 11 — CLIENT TESTIMONIALS & GOOGLE REVIEWS */}
       <ReviewsSection />
 
-      {/* 12 — AI & TECHNOLOGY INSIGHTS */}
+      {/* 12 — OPV INSIGHTS */}
       <InsightsSection />
 
       {/* 13 — CONTACT & BUSINESS ENQUIRIES */}
       <ContactSection />
-
     </main>
   );
 }

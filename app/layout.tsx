@@ -373,14 +373,6 @@ const organizationSchema = {
     name: "India",
   },
 
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "50",
-    bestRating: "5",
-    worstRating: "1",
-  },
-
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "OPV AI Realty Tech Technology & Growth Solutions",
@@ -411,57 +403,6 @@ const organizationSchema = {
     "WhatsApp Business API",
     "Personal & Corporate Brand Strategy",
     "Real Estate Technology",
-  ],
-};
-
-// ==========================================
-// FAQ STRUCTURED DATA
-// ==========================================
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What services does OPV AI Realty Tech offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "OPV AI Realty Tech offers AI & Intelligent Automation, Software & Product Engineering, SaaS, Cloud & DevOps, CRM, ERP & Business Systems, Data, Analytics & Business Intelligence, Web & Mobile Development, Cybersecurity & IT Infrastructure, Digital Marketing & Revenue Growth, OPV Connect (CPaaS), and Personal & Corporate Brand Strategy.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where is OPV AI Realty Tech located?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "OPV AI Realty Tech is headquartered in Hyderabad, Telangana, India at #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur, Hyderabad - 500081.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is OPV Connect?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "OPV Connect is an AI-powered multi-tenant CPaaS (Communications Platform as a Service) platform that enables businesses to connect, authenticate, and engage customers across WhatsApp, SMS, voice, and email channels.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does OPV AI Realty Tech serve clients across India?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, OPV AI Realty Tech serves clients across India and internationally, providing AI development, software engineering, CPaaS, digital marketing, and branding services to businesses of all sizes.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How can I contact OPV AI Realty Tech?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "You can contact OPV AI Realty Tech through their website contact form, by phone at +91 79979 99999, by email at contact@opvairealtytech.com, or by booking a consultation call through Calendly.",
-      },
-    },
   ],
 };
 
@@ -497,6 +438,10 @@ const localBusinessSchema = {
   "@type": "SoftwareCompany",
 
   "@id": `${SITE_URL}/#localbusiness`,
+
+  parentOrganization: {
+    "@id": `${SITE_URL}/#organization`,
+  },
 
   name: COMPANY_NAME,
 
@@ -582,7 +527,6 @@ export default function RootLayout({
         <JsonLd data={organizationSchema} />
         <JsonLd data={localBusinessSchema} />
         <JsonLd data={websiteSchema} />
-        <JsonLd data={faqSchema} />
       </head>
 
       <body className="flex min-h-screen flex-col bg-white font-sans text-[#263C50]">

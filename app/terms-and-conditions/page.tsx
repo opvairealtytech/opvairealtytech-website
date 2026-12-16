@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}/terms-and-conditions`;
 const LAST_UPDATED = "November 6, 2026";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | OPV AI Realty Tech",
+  title: "Terms and Conditions",
   description:
     "Read the Terms and Conditions of OPV AI Realty Tech, covering website usage, intellectual property, project agreements, payments, privacy, liability and applicable laws.",
   alternates: {
@@ -254,8 +254,8 @@ export default function TermsAndConditionsPage() {
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 pb-16 pt-16 sm:px-10 lg:pb-20 lg:pt-24">
-          <nav aria-label="Breadcrumb" className="mb-10">
+        <div className="mx-auto max-w-7xl px-6 pb-16 pt-16 sm:px-10 lg:pb-8 sm:pb-10 lg:pt-24">
+          <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link
@@ -279,27 +279,27 @@ export default function TermsAndConditionsPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_0.6fr]">
+          <div className="grid items-center gap-5 lg:grid-cols-[1.4fr_0.6fr]">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#075B3B]">
                 <Scale className="h-4 w-4" />
                 Legal Information
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
                 Terms &
                 <span className="block text-[#075B3B]">
                   Conditions
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-8 text-[#526577]">
+              <p className="mt-4 max-w-2xl text-base leading-8 text-[#526577]">
                 Please read these Terms and Conditions carefully
                 before accessing our website or engaging with
                 OPV AI Realty Tech services.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-[#526577]">
+              <div className="mt-5 flex flex-wrap items-center gap-5 text-sm text-[#526577]">
                 <span className="inline-flex items-center gap-2">
                   <FileText className="h-4 w-4 text-[#075B3B]" />
                   Last Updated: {LAST_UPDATED}
@@ -312,12 +312,12 @@ export default function TermsAndConditionsPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.06)]">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0F6F1] text-[#075B3B]">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.06)]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F0F6F1] text-[#075B3B]">
                 <ShieldCheck className="h-8 w-8" />
               </div>
 
-              <h2 className="mt-6 text-xl font-extrabold">
+              <h2 className="mt-4 text-xl font-extrabold">
                 Website Legal Framework
               </h2>
 
@@ -327,7 +327,7 @@ export default function TermsAndConditionsPage() {
                 and applicable legal responsibilities.
               </p>
 
-              <div className="mt-6 border-t border-[#E5E9E3] pt-5">
+              <div className="mt-4 border-t border-[#E5E9E3] pt-5">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Document Overview
                 </p>
@@ -342,13 +342,13 @@ export default function TermsAndConditionsPage() {
       </section>
 
       {/* MAIN LEGAL CONTENT */}
-      <section className="py-16 lg:py-24">
+      <section className="py-8 sm:py-9">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="grid items-start gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
+          <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
 
             {/* TABLE OF CONTENTS */}
             <aside className="hidden lg:block">
-              <div className="sticky top-28 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6">
+              <div className="sticky top-28 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
                 <div className="mb-5 flex items-center gap-3">
                   <FileText className="h-5 w-5 text-[#075B3B]" />
 
@@ -381,7 +381,7 @@ export default function TermsAndConditionsPage() {
             <div className="min-w-0">
 
               {/* INTRODUCTION */}
-              <div className="mb-12 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-6 sm:p-8">
+              <div className="mb-5 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-4 sm:p-5">
                 <div className="flex items-start gap-4">
                   <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-[#075B3B]" />
 
@@ -402,7 +402,7 @@ export default function TermsAndConditionsPage() {
               </div>
 
               {/* MOBILE SECTION NAVIGATION */}
-              <details className="mb-10 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-5 lg:hidden">
+              <details className="mb-6 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-5 lg:hidden">
                 <summary className="cursor-pointer font-bold text-[#075B3B]">
                   Browse Legal Sections
                 </summary>
@@ -462,12 +462,12 @@ export default function TermsAndConditionsPage() {
                       )}
 
                       {section.id === "contact" && (
-                        <div className="mt-6 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6">
+                        <div className="mt-4 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
                           <h3 className="mb-5 text-base font-extrabold">
                             Contact OPV AI Realty Tech
                           </h3>
 
-                          <div className="space-y-5">
+                          <div className="space-y-3">
                             <div className="flex items-center gap-3">
                               <Mail className="h-5 w-5 shrink-0 text-[#075B3B]" />
 
@@ -501,7 +501,7 @@ export default function TermsAndConditionsPage() {
 
                           <Link
                             href="/contact"
-                            className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] hover:underline"
+                            className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] hover:underline"
                           >
                             Contact Our Team
                             <ArrowUpRight className="h-4 w-4" />
@@ -514,7 +514,7 @@ export default function TermsAndConditionsPage() {
               </div>
 
               {/* IMPORTANT NOTICE */}
-              <div className="mt-12 rounded-2xl border border-[#C6A052]/30 bg-[#FCF9F0] p-6 sm:p-8">
+              <div className="mt-5 rounded-2xl border border-[#C6A052]/30 bg-[#FCF9F0] p-4 sm:p-5">
                 <div className="flex items-start gap-4">
                   <Scale className="mt-1 h-6 w-6 shrink-0 text-[#98732F]" />
 
@@ -541,7 +541,7 @@ export default function TermsAndConditionsPage() {
       </section>
 
       {/* LEGAL PRINCIPLES */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-14">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:grid-cols-3 sm:px-10">
           {[
             {
@@ -587,7 +587,7 @@ export default function TermsAndConditionsPage() {
       </section>
 
       {/* RELATED LEGAL LINKS */}
-      <section className="py-16">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Related Information
@@ -598,10 +598,10 @@ export default function TermsAndConditionsPage() {
             our team regarding our services and agreements.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Link
               href="/privacy-policy"
-              className="flex items-center justify-between gap-4 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6 transition hover:border-[#075B3B]/30"
+              className="flex items-center justify-between gap-4 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5 transition hover:border-[#075B3B]/30"
             >
               <span className="font-bold">
                 Privacy Policy
@@ -612,7 +612,7 @@ export default function TermsAndConditionsPage() {
 
             <Link
               href="/contact"
-              className="flex items-center justify-between gap-4 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6 transition hover:border-[#075B3B]/30"
+              className="flex items-center justify-between gap-4 rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5 transition hover:border-[#075B3B]/30"
             >
               <span className="font-bold">
                 Contact Us
@@ -625,22 +625,22 @@ export default function TermsAndConditionsPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#075B3B] py-20 text-white">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Scale className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Scale className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Have Questions About Our Terms?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Contact our team for clarification about website
             usage, business enquiries or service agreements.
           </p>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
+          <div className="mt-4 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -658,7 +658,7 @@ export default function TermsAndConditionsPage() {
             </a>
           </div>
 
-          <p className="mt-10 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

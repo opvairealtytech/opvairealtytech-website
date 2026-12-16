@@ -203,7 +203,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#075B3B]/[0.04] blur-3xl"
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:py-28">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 py-8 sm:px-10 lg:grid-cols-2">
 
           {/* HERO CONTENT */}
 
@@ -226,14 +226,14 @@ export default function AboutPage() {
               About OPV AI Realty Tech
             </div>
 
-            <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-[#263C50] sm:text-5xl lg:text-6xl">
               Technology for
               <span className="block text-[#075B3B]">
                 a Smarter Business Future.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
               OPV AI Realty Tech Private Limited is an
               AI-powered business technology and growth
               company focused on helping organizations
@@ -249,7 +249,7 @@ export default function AboutPage() {
               technology-focused vision.
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/solutions"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -266,7 +266,7 @@ export default function AboutPage() {
               </Link>
             </div>
 
-            <p className="mt-8 text-sm font-semibold tracking-wide text-[#075B3B]">
+            <p className="mt-5 text-sm font-semibold tracking-wide text-[#075B3B]">
               Build Smarter. Automate Better. Grow Faster.
             </p>
           </div>
@@ -274,7 +274,7 @@ export default function AboutPage() {
           {/* HERO BRAND VISUAL */}
 
           <div className="relative">
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.06)] sm:p-10">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.06)]">
 
               <div className="flex items-center justify-center">
                 <div className="relative flex h-36 w-36 items-center justify-center rounded-[2rem] border border-[#075B3B]/15 bg-[#F0F6F1]">
@@ -288,7 +288,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="mt-8 text-center">
+              <div className="mt-5 text-center">
                 <p className="text-3xl font-extrabold tracking-[0.16em] text-[#263C50]">
                   OPV{" "}
                   <span className="text-[#075B3B]">
@@ -306,7 +306,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-3">
+              <div className="mt-5 grid grid-cols-2 gap-3">
                 {[
                   {
                     icon: BrainCircuit,
@@ -353,8 +353,8 @@ export default function AboutPage() {
           02 — WHO WE ARE
       ====================================== */}
 
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+        <div className="grid gap-5 lg:grid-cols-2 lg:items-center">
 
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
@@ -365,7 +365,7 @@ export default function AboutPage() {
               A Technology Company with a Business-First Vision
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               OPV AI Realty Tech Private Limited
               brings together business technology,
               artificial intelligence and digital innovation
@@ -392,7 +392,7 @@ export default function AboutPage() {
 
           {/* BRAND PROMISE */}
 
-          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-7 sm:p-9">
+          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
               Our Brand Promise
             </p>
@@ -407,7 +407,7 @@ export default function AboutPage() {
               </span>
             </h3>
 
-            <p className="mt-6 leading-7 text-[#526577]">
+            <p className="mt-4 leading-7 text-[#526577]">
               We believe technology should do more than
               introduce digital tools. It should help
               businesses work more effectively,
@@ -415,7 +415,7 @@ export default function AboutPage() {
               opportunities for sustainable growth.
             </p>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-5 space-y-4">
               {[
                 "Understand business requirements",
                 "Identify useful technology opportunities",
@@ -445,7 +445,7 @@ export default function AboutPage() {
           03 — MISSION & VISION
       ====================================== */}
 
-      <section className="bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
           <div className="mx-auto max-w-2xl text-center">
@@ -464,16 +464,16 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="mt-4 grid gap-4 sm:gap-5 lg:grid-cols-2">
 
             {/* MISSION */}
 
-            <article className="rounded-3xl border border-[#E5E9E3] bg-white p-8 sm:p-10">
+            <article className="rounded-3xl border border-[#E5E9E3] bg-white p-4 sm:p-5">
               <div className="inline-flex rounded-2xl bg-[#F0F6F1] p-4 text-[#075B3B]">
                 <Target size={32} />
               </div>
 
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
+              <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
                 Our Mission
               </p>
 
@@ -492,12 +492,12 @@ export default function AboutPage() {
 
             {/* VISION */}
 
-            <article className="rounded-3xl border border-[#E5E9E3] bg-white p-8 sm:p-10">
+            <article className="rounded-3xl border border-[#E5E9E3] bg-white p-4 sm:p-5">
               <div className="inline-flex rounded-2xl bg-[#F0F6F1] p-4 text-[#075B3B]">
                 <Globe2 size={32} />
               </div>
 
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
+              <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
                 Our Vision
               </p>
 
@@ -518,10 +518,123 @@ export default function AboutPage() {
       </section>
 
       {/* ======================================
+          03B — LEADERSHIP & COMPANY JOURNEY
+      ====================================== */}
+
+      <section className="mx-auto max-w-7xl border-b border-[#E5E9E3] px-6 py-8 sm:px-10">
+        <div className="max-w-3xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
+            Our Leadership
+          </p>
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#263C50] sm:text-4xl">
+            Guided by Vision, Strategy &amp; Execution
+          </h2>
+          <p className="mt-4 leading-7 text-[#526577]">
+            OPV AI Realty Tech Private Limited is led by founders committed to
+            practical AI, transparent engineering, and measurable operational
+            value across real estate and enterprise technology.
+          </p>
+        </div>
+
+        <div className="mt-5 grid gap-4 sm:gap-5 lg:grid-cols-2">
+          <article className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
+            <div className="flex items-center gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#075B3B]/20 bg-white text-xl font-extrabold text-[#075B3B]">
+                AK
+              </div>
+              <div>
+                <h3 className="text-2xl font-extrabold text-[#263C50]">
+                  Dr. Arjun Kommalapati
+                </h3>
+                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
+                  Founder, Chairman &amp; Managing Director
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-4 text-sm leading-7 text-[#526577]">
+              Spearheads OPV AI Realty Tech&apos;s long-term vision, PropTech
+              ecosystem strategy, and enterprise client partnerships—guiding the
+              evolution from real estate discovery platforms into multi-industry
+              AI, custom software, and omnichannel CPaaS solutions.
+            </p>
+          </article>
+
+          <article className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
+            <div className="flex items-center gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#075B3B]/20 bg-white text-xl font-extrabold text-[#075B3B]">
+                SRK
+              </div>
+              <div>
+                <h3 className="text-2xl font-extrabold text-[#263C50]">
+                  Sandhya Rani Kommalapati
+                </h3>
+                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
+                  Co-Founder &amp; Chief Executive Officer
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-4 text-sm leading-7 text-[#526577]">
+              Leads organizational operations, client delivery governance,
+              quality assurance, and cross-functional execution—ensuring every
+              platform, CRM deployment, and digital growth engagement translates
+              into dependable client outcomes.
+            </p>
+          </article>
+        </div>
+
+        {/* COMPANY JOURNEY & CORPORATE FACTS */}
+        <div className="mt-5 grid gap-4 sm:gap-5 rounded-3xl border border-[#E5E9E3] bg-white p-4 sm:p-5 lg:grid-cols-3">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
+              01 &bull; Roots in PropTech
+            </p>
+            <h3 className="mt-3 text-lg font-extrabold text-[#263C50]">
+              Open Plots &amp; Villas
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-[#526577]">
+              Built and launched a live web and Android real estate discovery
+              portal connecting buyers, owners, builders, and developers across
+              India.
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
+              02 &bull; Operational Platforms
+            </p>
+            <h3 className="mt-3 text-lg font-extrabold text-[#263C50]">
+              AARNA GrowthOS &amp; OPV Connect
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-[#526577]">
+              Expanded from consumer property discovery into enterprise CRM
+              workflows and multi-tenant CPaaS communications across WhatsApp,
+              SMS, Smart OTP, Voice, and Email.
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
+              03 &bull; Registered Entity
+            </p>
+            <h3 className="mt-3 text-lg font-extrabold text-[#263C50]">
+              Hyderabad Headquarters
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-[#526577]">
+              OPV AI Realty Tech Private Limited operates from Madhapur,
+              Hyderabad (Telangana, India), delivering AI, software, and growth
+              systems across 10 industries.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================
           04 — WHAT WE DO
       ====================================== */}
 
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-24">
+      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
             What We Do
@@ -538,20 +651,20 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {focusAreas.map((area) => {
             const Icon = area.icon;
 
             return (
               <article
                 key={area.title}
-                className="group rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_15px_40px_rgba(38,60,80,0.07)]"
+                className="group rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_15px_40px_rgba(38,60,80,0.07)]"
               >
                 <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
                   <Icon size={25} />
                 </div>
 
-                <h3 className="mt-6 text-xl font-extrabold text-[#263C50]">
+                <h3 className="mt-4 text-xl font-extrabold text-[#263C50]">
                   {area.title}
                 </h3>
 
@@ -563,7 +676,7 @@ export default function AboutPage() {
           })}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-4 text-center">
           <Link
             href="/solutions"
             className="inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] transition hover:underline"
@@ -578,8 +691,8 @@ export default function AboutPage() {
           05 — REAL ESTATE CONNECTION
       ====================================== */}
 
-      <section className="bg-[#F8F6F0] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="bg-[#F8F6F0] py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
 
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
@@ -593,7 +706,7 @@ export default function AboutPage() {
               </span>
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Real estate is an important part of the
               OPV ecosystem. We see opportunities
               to connect property discovery, AI,
@@ -610,7 +723,7 @@ export default function AboutPage() {
 
             <Link
               href="/industries/real-estate"
-              className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#06472F]"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#06472F]"
             >
               Explore Real Estate Solutions
               <ArrowRight size={18} />
@@ -619,7 +732,7 @@ export default function AboutPage() {
 
           {/* OPEN PLOTS & VILLAS */}
 
-          <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-sm sm:p-9">
+          <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-sm">
             <div className="flex items-center gap-4">
               <div className="rounded-2xl bg-[#F0F6F1] p-4 text-[#075B3B]">
                 <Building2 size={34} />
@@ -636,13 +749,13 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <p className="mt-7 leading-7 text-[#526577]">
+            <p className="mt-4 leading-7 text-[#526577]">
               Open Plots &amp; Villas is a dedicated
               AI-powered real estate discovery portal
               within the wider OPV technology ecosystem.
             </p>
 
-            <div className="mt-7 space-y-3">
+            <div className="mt-4 space-y-3">
               {[
                 "Dedicated real estate discovery brand",
                 "Property-focused digital platform",
@@ -669,7 +782,7 @@ export default function AboutPage() {
               href="https://www.openplotsandvillas.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] transition hover:underline"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] transition hover:underline"
             >
               Visit Open Plots &amp; Villas
               <ArrowRight size={18} />
@@ -682,7 +795,7 @@ export default function AboutPage() {
           06 — INDUSTRIES
       ====================================== */}
 
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-24">
+      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#075B3B]">
             Industries We Serve
@@ -700,7 +813,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
           {industries.map((industry) => (
             <span
               key={industry}
@@ -711,7 +824,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-9 text-center">
+        <div className="mt-4 text-center">
           <Link
             href="/industries"
             className="inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] transition hover:underline"
@@ -726,7 +839,7 @@ export default function AboutPage() {
           07 — CORPORATE VALUES
       ====================================== */}
 
-      <section className="bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
 
           <div className="mx-auto max-w-2xl text-center">
@@ -745,14 +858,14 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {values.map((value) => {
               const Icon = value.icon;
 
               return (
                 <article
                   key={value.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_15px_40px_rgba(38,60,80,0.06)]"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-[0_15px_40px_rgba(38,60,80,0.06)]"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
                     <Icon size={25} />
@@ -776,8 +889,8 @@ export default function AboutPage() {
           08 — FINAL CTA
       ====================================== */}
 
-      <section className="bg-white px-6 py-20 sm:px-10 lg:py-24">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-7 py-14 text-center sm:px-14">
+      <section className="bg-white px-6 py-8 sm:px-10">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] px-5 py-7 text-center sm:px-8">
 
           <div className="mx-auto inline-flex rounded-2xl bg-white p-3 text-[#075B3B]">
             <Sparkles size={28} />
@@ -795,7 +908,7 @@ export default function AboutPage() {
             practical technology solution.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"

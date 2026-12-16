@@ -43,6 +43,16 @@ const nextConfig: NextConfig = {
       { source: "/products/opv-connect", destination: "/solutions/opv-connect", permanent: true },
       { source: "/solutions/personal-corporate-branding", destination: "/solutions/exclusive-branding", permanent: true },
       { source: "/solutions/personal-corporate-brand-strategy", destination: "/solutions/exclusive-branding", permanent: true },
+      { source: "/blog", destination: "/insights", permanent: true },
+      { source: "/blog/category/:category", destination: "/insights", permanent: true },
+      { source: "/blog/how-ai-is-transforming-modern-businesses", destination: "/insights/ai-business", permanent: true },
+      { source: "/blog/ai-business-transformation", destination: "/insights/ai-business", permanent: true },
+      { source: "/blog/ai-powered-customer-engagement", destination: "/insights/ai-agents-for-business", permanent: true },
+      { source: "/blog/role-of-technology-in-modern-real-estate", destination: "/insights/open-plots-and-villas-property-discovery", permanent: true },
+      { source: "/blog/business-automation-guide-for-growing-companies", destination: "/insights/business-automation", permanent: true },
+      { source: "/blog/why-custom-software-matters-for-business-growth", destination: "/insights/connected-systems", permanent: true },
+      { source: "/blog/building-a-strong-digital-presence", destination: "/insights/digital-foundation", permanent: true },
+      { source: "/blog/:slug", destination: "/insights", permanent: true },
     ];
   },
   experimental: {

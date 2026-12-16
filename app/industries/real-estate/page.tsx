@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
@@ -447,8 +448,8 @@ export default function RealEstateIndustryPage() {
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -478,14 +479,14 @@ export default function RealEstateIndustryPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Building2 className="h-4 w-4" />
                 Real Estate Technology Solutions
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Real Estate Software
                 <span className="block text-[#075B3B]">
                   & AI Technology Solutions
@@ -495,7 +496,7 @@ export default function RealEstateIndustryPage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base font-semibold leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base font-semibold leading-8 text-[#526577] sm:text-lg">
                 Transform Real Estate with AI & Technology.
               </p>
 
@@ -507,7 +508,7 @@ export default function RealEstateIndustryPage() {
                 designed for the future of property.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -527,14 +528,14 @@ export default function RealEstateIndustryPage() {
                 </a>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 shrink-0 text-[#075B3B]" />
                 Hyderabad, Telangana · Serving businesses across India
               </p>
             </div>
 
             {/* PROPERTY TECHNOLOGY VISUAL */}
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-6 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-4 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-5">
               <div className="flex items-center justify-between gap-4 border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -547,13 +548,13 @@ export default function RealEstateIndustryPage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Building2 className="h-7 w-7" />
+                  <Building2 className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-5">
+              <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[#075B3B]/15 bg-[#F0F6F1] p-5">
                 <div className="rounded-xl bg-white p-3 text-[#075B3B]">
-                  <Home className="h-7 w-7" />
+                  <Home className="h-5 w-5" />
                 </div>
 
                 <div>
@@ -597,7 +598,7 @@ export default function RealEstateIndustryPage() {
                       key={item.title}
                       className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
                     >
-                      <Icon className="h-7 w-7 text-[#075B3B]" />
+                      <Icon className="h-5 w-5 text-[#075B3B]" />
 
                       <h3 className="mt-4 text-sm font-extrabold">
                         {item.title}
@@ -624,7 +625,7 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -635,7 +636,7 @@ export default function RealEstateIndustryPage() {
               Smarter Technology for the Entire Property Journey
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Real estate businesses operate across property discovery,
               marketing, customer communication, sales and project
               management. Connected digital platforms and intelligent
@@ -653,10 +654,10 @@ export default function RealEstateIndustryPage() {
       {/* SOLUTIONS */}
       <section
         id="real-estate-solutions"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Capabilities
             </p>
@@ -672,17 +673,17 @@ export default function RealEstateIndustryPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
             {solutions.map((solution) => {
               const Icon = solution.icon;
 
               return (
                 <article
                   key={solution.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-lg font-extrabold">
@@ -700,9 +701,9 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Who We Serve
             </p>
@@ -718,14 +719,14 @@ export default function RealEstateIndustryPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {businessTypes.map((business) => (
               <article
                 key={business.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition hover:border-[#075B3B]/30 hover:shadow-lg"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition hover:border-[#075B3B]/30 hover:shadow-lg"
               >
                 <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Building2 className="h-7 w-7" />
+                  <Building2 className="h-5 w-5" />
                 </div>
 
                 <h3 className="mt-5 text-xl font-extrabold">
@@ -742,9 +743,9 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* PROPERTY BUSINESS JOURNEY */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Connected Property Journey
             </p>
@@ -766,14 +767,14 @@ export default function RealEstateIndustryPage() {
               return (
                 <li
                   key={stage.number}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
                 >
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                     Stage {stage.number}
                   </p>
 
                   <div className="mt-5 inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-xl font-extrabold">
@@ -791,22 +792,22 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* OPV REAL ESTATE PORTAL SHOWCASE */}
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-[#F0F6F1] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
               <Zap className="h-4 w-4" />
               OPV Real Estate Ecosystem
             </div>
 
-            <h2 className="mt-6 text-3xl font-extrabold sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
               Open Plots & Villas
               <span className="mt-2 block text-[#075B3B]">
                 AI-Powered Real Estate Discovery Portal
               </span>
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Open Plots & Villas is OPV&apos;s dedicated real estate
               discovery platform. It represents the company&apos;s
               real estate-focused digital initiative, bringing
@@ -823,15 +824,15 @@ export default function RealEstateIndustryPage() {
               href={OPV_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-9 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
             >
               Visit Open Plots & Villas
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-7 sm:p-9">
-            <div className="flex items-center gap-4 border-b border-[#E5E9E3] pb-6">
+          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
+            <div className="flex items-center gap-4 border-b border-[#E5E9E3] pb-4">
               <div className="rounded-2xl bg-[#F0F6F1] p-4 text-[#075B3B]">
                 <Home className="h-8 w-8" />
               </div>
@@ -847,7 +848,7 @@ export default function RealEstateIndustryPage() {
               </div>
             </div>
 
-            <div className="mt-6 space-y-4">
+            <div className="mt-4 space-y-4">
               {[
                 {
                   icon: Search,
@@ -901,8 +902,8 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* TECHNOLOGY CAPABILITIES */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Technology Capabilities
@@ -912,7 +913,7 @@ export default function RealEstateIndustryPage() {
               A Connected Digital Toolkit for Property Businesses
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               From customer enquiries to digital property experiences,
               we help identify suitable software, AI and automation
               capabilities for your real estate business.
@@ -920,7 +921,7 @@ export default function RealEstateIndustryPage() {
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Requirements
               <ArrowRight className="h-4 w-4" />
@@ -945,9 +946,9 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* BUSINESS OUTCOMES */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Outcomes
             </p>
@@ -963,11 +964,11 @@ export default function RealEstateIndustryPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-7"
+                className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
                   Outcome {String(index + 1).padStart(2, "0")}
@@ -986,10 +987,105 @@ export default function RealEstateIndustryPage() {
         </div>
       </section>
 
-      {/* IMPLEMENTATION PROCESS */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      {/* DEPLOYED REAL ESTATE CASE STUDIES */}
+      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#075B3B]">
+                Live Real Estate Deployments
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold text-[#263C50] sm:text-4xl">
+                Proven Real Estate Platforms &amp; Client Case Studies
+              </h2>
+            </div>
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#075B3B] hover:underline"
+            >
+              View Full Case Studies
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:gap-5 lg:grid-cols-3">
+            {[
+              {
+                tag: "Client Implementation",
+                title: "AARNA GrowthOS CRM",
+                client: "Aarna Infra Developers",
+                image: "/images/aarna-crm-preview.png",
+                summary:
+                  "Integrated real estate CRM managing lead pipelines, project inventory, site visits, payments, and channel partner commissions.",
+                href: "https://www.aarnainfradevelopers.in/",
+                cta: "Explore AARNA GrowthOS",
+              },
+              {
+                tag: "OPV Product Platform",
+                title: "Open Plots & Villas (Web & App)",
+                client: "OPV Flagship PropTech",
+                image: "/images/opv-website-preview.png",
+                summary:
+                  "AI-powered property discovery portal and Android mobile app connecting buyers, sellers, builders, and developers across India.",
+                href: "https://www.openplotsandvillas.com",
+                cta: "Visit Open Plots & Villas",
+              },
+              {
+                tag: "Client Website",
+                title: "Aarna Infra Developers Portal",
+                client: "Aarna Infra Developers",
+                image: "/images/aarna-infra-preview.png",
+                summary:
+                  "Responsive Hyderabad property website showcasing open plots, villas, and farmlands with direct CRM enquiry capture.",
+                href: "https://www.aarnainfradevelopers.com/",
+                cta: "Visit Client Website",
+              },
+            ].map((item) => (
+              <article
+                key={item.title}
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#E5E9E3] bg-white shadow-xs"
+              >
+                <div className="border-b border-[#E5E9E3] bg-[#F1F5F0] p-3.5">
+                  <div className="relative aspect-video overflow-hidden rounded-xl border border-[#E5E9E3] bg-white">
+                    <Image
+                      src={item.image}
+                      alt={`${item.title} preview`}
+                      fill
+                      className="object-contain p-1"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#075B3B]">
+                    {item.tag} &bull; {item.client}
+                  </span>
+                  <h3 className="mt-2 text-lg font-extrabold text-[#263C50]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-[#526577]">
+                    {item.summary}
+                  </p>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#075B3B] hover:underline"
+                  >
+                    {item.cta}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* IMPLEMENTATION PROCESS */}
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Approach
             </p>
@@ -1009,7 +1105,7 @@ export default function RealEstateIndustryPage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -1029,9 +1125,9 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -1050,7 +1146,7 @@ export default function RealEstateIndustryPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -1073,7 +1169,7 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* RELATED SOLUTIONS */}
-      <section className="border-t border-[#E5E9E3] py-16">
+      <section className="border-t border-[#E5E9E3] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -1084,7 +1180,7 @@ export default function RealEstateIndustryPage() {
             business systems and digital marketing.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -1103,24 +1199,24 @@ export default function RealEstateIndustryPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Transform Your Real Estate Business?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Whether you are a developer, property consultant,
             real estate agency or property entrepreneur,
             explore how AI, software and connected technology
             can support your business.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -1143,7 +1239,7 @@ export default function RealEstateIndustryPage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

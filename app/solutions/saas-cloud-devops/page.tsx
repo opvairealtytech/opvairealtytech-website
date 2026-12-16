@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
 import { buildFaqSchema } from "@/lib/schema";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -412,8 +413,8 @@ export default function SaaSCloudDevOpsPage() {
       {/* HERO SECTION */}
 
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -447,21 +448,21 @@ export default function SaaSCloudDevOpsPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Cloud className="h-4 w-4" />
                 Service 03 · SaaS, Cloud &amp; DevOps
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 SaaS, Cloud &amp; DevOps
                 <span className="mt-3 block text-[#075B3B]">
                   Build for Today. Scale for Tomorrow.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-8 text-[#526577] sm:text-lg">
                 Develop scalable cloud-native applications and subscription-based
                 software platforms with reliable infrastructure and efficient
                 deployment systems.
@@ -474,7 +475,7 @@ export default function SaaSCloudDevOpsPage() {
                 foundations aligned with business growth.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -492,7 +493,7 @@ export default function SaaSCloudDevOpsPage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Hyderabad, Telangana · Serving businesses across India
               </p>
@@ -500,7 +501,7 @@ export default function SaaSCloudDevOpsPage() {
 
             {/* CLOUD ARCHITECTURE VISUAL */}
 
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.07)]">
               <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -513,11 +514,11 @@ export default function SaaSCloudDevOpsPage() {
                 </div>
 
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Cloud className="h-7 w-7" />
+                  <Cloud className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-7 grid grid-cols-2 gap-4">
+              <div className="mt-4 grid grid-cols-2 gap-4">
                 {[
                   {
                     icon: CloudCog,
@@ -551,7 +552,7 @@ export default function SaaSCloudDevOpsPage() {
                       key={item.title}
                       className="rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-5"
                     >
-                      <Icon className="h-7 w-7 text-[#075B3B]" />
+                      <Icon className="h-5 w-5 text-[#075B3B]" />
 
                       <h3 className="mt-4 text-sm font-extrabold">
                         {item.title}
@@ -579,7 +580,7 @@ export default function SaaSCloudDevOpsPage() {
 
       {/* INTRODUCTION */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
@@ -590,7 +591,7 @@ export default function SaaSCloudDevOpsPage() {
               Technology Infrastructure That Grows with Your Business
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               Digital products need more than
               application code. They also require
               suitable infrastructure, deployment
@@ -612,10 +613,10 @@ export default function SaaSCloudDevOpsPage() {
 
       <section
         id="services"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Key Capabilities
             </p>
@@ -631,25 +632,25 @@ export default function SaaSCloudDevOpsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-sm font-extrabold tracking-wider text-[#C6A052]">
                       {service.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold">
+                  <h3 className="mt-4 text-xl font-extrabold">
                     {service.title}
                   </h3>
 
@@ -665,8 +666,8 @@ export default function SaaSCloudDevOpsPage() {
 
       {/* CLOUD CAPABILITIES */}
 
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Technology Capabilities
@@ -676,7 +677,7 @@ export default function SaaSCloudDevOpsPage() {
               Cloud & Infrastructure Building Blocks
             </h2>
 
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               The right cloud environment depends
               on your application architecture,
               workloads, security requirements
@@ -691,7 +692,7 @@ export default function SaaSCloudDevOpsPage() {
 
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-[#075B3B] hover:underline"
             >
               Discuss Your Infrastructure Needs
               <ArrowRight className="h-4 w-4" />
@@ -717,9 +718,9 @@ export default function SaaSCloudDevOpsPage() {
 
       {/* SAAS ARCHITECTURE */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               SaaS Product Engineering
             </p>
@@ -736,7 +737,7 @@ export default function SaaSCloudDevOpsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: Code2,
@@ -768,10 +769,10 @@ export default function SaaSCloudDevOpsPage() {
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-lg font-extrabold">
@@ -790,9 +791,9 @@ export default function SaaSCloudDevOpsPage() {
 
       {/* BUSINESS BENEFITS */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Business Value
             </p>
@@ -808,17 +809,17 @@ export default function SaaSCloudDevOpsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {benefits.map((benefit) => {
               const Icon = benefit.icon;
 
               return (
                 <article
                   key={benefit.title}
-                  className="rounded-2xl border border-[#E5E9E3] bg-white p-7"
+                  className="rounded-2xl border border-[#E5E9E3] bg-white p-5"
                 >
                   <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                    <Icon className="h-7 w-7" />
+                    <Icon className="h-5 w-5" />
                   </div>
 
                   <h3 className="mt-5 text-xl font-extrabold">
@@ -837,9 +838,9 @@ export default function SaaSCloudDevOpsPage() {
 
       {/* IMPLEMENTATION PROCESS */}
 
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Our Approach
             </p>
@@ -860,7 +861,7 @@ export default function SaaSCloudDevOpsPage() {
             {process.map((step) => (
               <li
                 key={step.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {step.number}
@@ -879,11 +880,55 @@ export default function SaaSCloudDevOpsPage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Architecture & Stack Blueprint"
+        heading="Multi-Tenant SaaS & Cloud DevOps Architecture"
+        subheading="Engineering blueprints designed for clean tenant isolation, reliable background processing, and predictable cloud releases."
+        cards={[
+          {
+            number: "01",
+            badge: "Multi-Tenancy",
+            title: "Tenant Isolation, Auth & RBAC Layer",
+            description:
+              "Enforce strict organization boundaries across API middleware, database queries, and object storage.",
+            points: [
+              "Organization-scoped tokens & fine-grained RBAC",
+              "Row-level or schema-level tenant isolation",
+              "Self-serve workspace onboarding & audit logs",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Async & APIs",
+            title: "API Gateway, Webhooks & Worker Queues",
+            description:
+              "Decouple user-facing requests from heavy exports, billing syncs, and omnichannel messaging.",
+            points: [
+              "Rate-limited REST/GraphQL endpoints",
+              "Idempotent background job queues with retries",
+              "Structured observability & error alerting",
+            ],
+          },
+          {
+            number: "03",
+            badge: "Cloud & CI/CD",
+            title: "Automated Pipelines & Supported Stacks",
+            description:
+              "Zero-downtime deployments across modern cloud providers with reproducible infrastructure.",
+            points: [
+              "Next.js / React, Node.js, Python & PostgreSQL stacks",
+              "Docker containers, AWS / GCP / Azure / Vercel hosting",
+              "Automated lint, typecheck, build & migration gates",
+            ],
+          },
+        ]}
+      />
+
       {/* FAQ */}
 
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -903,7 +948,7 @@ export default function SaaSCloudDevOpsPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -927,7 +972,7 @@ export default function SaaSCloudDevOpsPage() {
 
       {/* RELATED SOLUTIONS */}
 
-      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-16">
+      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <h2 className="text-2xl font-extrabold">
             Explore Related Technology Solutions
@@ -939,7 +984,7 @@ export default function SaaSCloudDevOpsPage() {
             systems and cybersecurity.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedSolutions.map((item) => (
               <Link
                 key={item.href}
@@ -959,17 +1004,17 @@ export default function SaaSCloudDevOpsPage() {
 
       {/* FINAL CTA */}
 
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Rocket className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Rocket className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Ready to Build Your Next Cloud-Powered Product?
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Tell us about your SaaS product,
             cloud infrastructure or DevOps
             requirements. Explore a practical
@@ -977,7 +1022,7 @@ export default function SaaSCloudDevOpsPage() {
             your business.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -1000,7 +1045,7 @@ export default function SaaSCloudDevOpsPage() {
             </a>
           </div>
 
-          <p className="mt-9 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
 

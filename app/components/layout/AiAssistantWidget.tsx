@@ -326,23 +326,23 @@ export default function AiAssistantWidget({
         aria-label={isOpen ? "Close OPV AI Assistant" : "Open OPV AI Assistant"}
         aria-expanded={isOpen}
         aria-controls="opv-ai-assistant-panel"
-        className="relative flex h-[56px] w-[56px] items-center justify-center rounded-full bg-gradient-to-br from-[#075B3B] to-[#0A744C] text-white shadow-2xl ring-2 ring-[#C6A052]/50 transition-all duration-300 hover:scale-110 hover:from-[#06472F] hover:to-[#075B3B] hover:shadow-[0_0_20px_rgba(7,91,59,0.4)] sm:h-[60px] sm:w-[60px]"
+        className="relative flex h-[42px] w-[42px] items-center justify-center rounded-full bg-gradient-to-br from-[#075B3B] to-[#0A744C] text-white shadow-xl ring-1 ring-[#C6A052]/60 transition-all duration-300 hover:scale-105 hover:from-[#06472F] hover:to-[#075B3B] hover:shadow-[0_0_16px_rgba(7,91,59,0.4)] sm:h-[46px] sm:w-[46px]"
       >
         {isOpen ? (
-          <X className="h-[24px] w-[24px]" />
+          <X className="h-[18px] w-[18px]" />
         ) : (
           <>
             <Image
               src="/icon.png"
               alt="OPV AI Assistant"
-              width={40}
-              height={40}
-              className="h-[42px] w-[42px] rounded-full object-contain"
+              width={32}
+              height={32}
+              className="h-[28px] w-[28px] rounded-full object-contain sm:h-[32px] sm:w-[32px]"
             />
             <span className="sr-only">AI Assistant</span>
             <span
               aria-hidden="true"
-              className="absolute -right-1 -top-1 rounded-full bg-[#C6A052] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-[#263C50] shadow-md"
+              className="absolute -right-1 -top-1 rounded-full bg-[#C6A052] px-1.5 py-px text-[9px] font-extrabold leading-tight tracking-wider text-[#263C50] shadow-sm"
             >
               AI
             </span>

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import ContactFormPanel from "./ContactFormPanel";
 
-const POPUP_INTERVAL_MS = 30_000;
+const POPUP_INTERVAL_MS = 20_000;
 
 type EnquiryPopupModalProps = {
   isAssistantOpen: boolean;
@@ -12,12 +13,20 @@ type EnquiryPopupModalProps = {
 export default function EnquiryPopupModal({
   isAssistantOpen,
 }: EnquiryPopupModalProps) {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
 
   useEffect(() => {
-    if (isOpen || hasSubmitted) return;
+    if (
+      isOpen ||
+      hasSubmitted ||
+      isAssistantOpen ||
+      pathname === "/contact"
+    ) {
+      return;
+    }
 
     const timer = window.setTimeout(() => {
       const activeTag = document.activeElement?.tagName;
@@ -26,8 +35,8 @@ export default function EnquiryPopupModal({
         activeTag === "TEXTAREA" ||
         activeTag === "SELECT";
 
-      if (isAssistantOpen || isTyping) {
-        setRetryTick((tick) => tick + 1);
+      if (isTyping) {
+        setRetryTick((count) => count + 1);
         return;
       }
 
@@ -35,14 +44,18 @@ export default function EnquiryPopupModal({
     }, POPUP_INTERVAL_MS);
 
     return () => window.clearTimeout(timer);
-  }, [isOpen, hasSubmitted, isAssistantOpen, retryTick]);
+  }, [isOpen, hasSubmitted, isAssistantOpen, pathname, retryTick]);
+
+  const closePopup = () => {
+    setIsOpen(false);
+  };
 
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        closePopup();
       }
     };
 
@@ -50,26 +63,24 @@ export default function EnquiryPopupModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen || pathname === "/contact") return null;
 
   return (
     <div
       role="dialog"
-      aria-modal="true"
-      aria-label="Business Enquiry Form"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          setIsOpen(false);
-        }
-      }}
-      className="fixed inset-0 z-[10000] flex items-end justify-end bg-[#263C50]/25 p-3 pb-20 backdrop-blur-xs sm:p-5 sm:pb-24"
+      aria-modal="false"
+      aria-label="Quick Project Enquiry"
+      className="pointer-events-none fixed inset-0 z-[10000] flex items-end justify-end p-3 pb-[72px] sm:p-5 sm:pb-[80px]"
     >
-      <div className="min-h-[500px] max-h-[80vh] w-[min(calc(100vw-2rem),410px)] overflow-hidden rounded-3xl shadow-[0_24px_70px_rgba(38,60,80,0.22)]">
+      <div className="pointer-events-auto max-h-[calc(100vh-6.5rem)] w-[min(calc(100vw-2rem),400px)] overflow-y-auto rounded-3xl border border-[#E5E9E3] shadow-[0_24px_70px_rgba(38,60,80,0.18)]">
         <ContactFormPanel
           idPrefix="popup-contact"
           compact
-          onClose={() => setIsOpen(false)}
-          onSubmitted={() => setHasSubmitted(true)}
+          onClose={closePopup}
+          onSubmitted={() => {
+            setHasSubmitted(true);
+            setIsOpen(false);
+          }}
         />
       </div>
     </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/site";
 import JsonLd from "@/app/components/shared/JsonLd";
 import CalendlyButton from "@/app/components/contact/CalendlyButton";
+import SolutionProofSection from "@/app/components/solutions/SolutionProofSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -497,8 +498,8 @@ export default function PersonalCorporateBrandStrategyPage() {
 
       {/* HERO */}
       <section className="border-b border-[#E5E9E3] bg-[#F8F6F0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-          <nav aria-label="Breadcrumb" className="mb-9">
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10">
+          <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-[#647586]">
               <li>
                 <Link href="/" className="hover:text-[#075B3B]">
@@ -528,14 +529,14 @@ export default function PersonalCorporateBrandStrategyPage() {
             </ol>
           </nav>
 
-          <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075B3B]">
                 <Sparkles className="h-4 w-4" />
                 OPV AI REALTY TECH · SERVICE 10
               </div>
 
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[54px]">
                 Personal &amp; Corporate
                 <span className="block text-[#075B3B]">
                   Brand Strategy
@@ -549,7 +550,7 @@ export default function PersonalCorporateBrandStrategyPage() {
                 Identity • Authority • Reputation • Influence
               </p>
 
-              <p className="mt-6 max-w-2xl text-base font-bold text-[#263C50] sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base font-bold text-[#263C50] sm:text-lg">
                 Build a Distinctive Identity. Establish Authority. Earn Lasting Trust.
               </p>
 
@@ -567,7 +568,7 @@ export default function PersonalCorporateBrandStrategyPage() {
                 public visibility.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#06472F]"
@@ -585,14 +586,14 @@ export default function PersonalCorporateBrandStrategyPage() {
                 </Link>
               </div>
 
-              <p className="mt-8 flex items-center gap-2 text-sm text-[#647586]">
+              <p className="mt-5 flex items-center gap-2 text-sm text-[#647586]">
                 <MapPin className="h-4 w-4 text-[#075B3B]" />
                 Madhapur, Hyderabad · Serving clients across India
               </p>
             </div>
 
             {/* BRAND STRATEGY OVERVIEW CARD */}
-            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-7 shadow-[0_20px_60px_rgba(38,60,80,0.07)] sm:p-9">
+            <div className="rounded-3xl border border-[#E5E9E3] bg-white p-5 shadow-[0_20px_60px_rgba(38,60,80,0.07)]">
               <div className="flex items-center justify-between border-b border-[#E5E9E3] pb-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#98732F]">
@@ -603,11 +604,11 @@ export default function PersonalCorporateBrandStrategyPage() {
                   </h2>
                 </div>
                 <div className="rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                  <Award className="h-7 w-7" />
+                  <Award className="h-5 w-5" />
                 </div>
               </div>
 
-              <div className="mt-7 space-y-3">
+              <div className="mt-4 space-y-3">
                 {[
                   {
                     icon: UserCheck,
@@ -669,8 +670,8 @@ export default function PersonalCorporateBrandStrategyPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-10 lg:grid-cols-2">
+      <section className="py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:px-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Strategic Brand Development
@@ -681,7 +682,7 @@ export default function PersonalCorporateBrandStrategyPage() {
                 Establish Authority. Earn Lasting Trust.
               </span>
             </h2>
-            <p className="mt-6 leading-8 text-[#526577]">
+            <p className="mt-4 leading-8 text-[#526577]">
               By combining strategic brand consulting, creative storytelling,
               digital technology, public relations and reputation intelligence,
               we help transform professional expertise and organizational vision
@@ -695,12 +696,12 @@ export default function PersonalCorporateBrandStrategyPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-8 sm:p-10">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
-              <Layers3 className="h-7 w-7" />
+          <div className="rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#075B3B]">
+              <Layers3 className="h-5 w-5" />
             </div>
 
-            <h3 className="mt-7 text-2xl font-extrabold">
+            <h3 className="mt-4 text-2xl font-extrabold">
               Clear Positioning Across Every Touchpoint
             </h3>
 
@@ -709,7 +710,7 @@ export default function PersonalCorporateBrandStrategyPage() {
               and how stakeholders experience your presence online and offline.
             </p>
 
-            <ul className="mt-6 space-y-3.5">
+            <ul className="mt-4 space-y-3.5">
               {[
                 "Executive, founder and leadership positioning",
                 "Distinctive personal and corporate visual identity",
@@ -732,10 +733,10 @@ export default function PersonalCorporateBrandStrategyPage() {
       {/* 10 CAPABILITIES */}
       <section
         id="capabilities"
-        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-[#E5E9E3] bg-[#F8F6F0] py-8"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Our Brand Strategy &amp; Development Capabilities
             </p>
@@ -749,25 +750,25 @@ export default function PersonalCorporateBrandStrategyPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {capabilities.map((cap) => {
               const Icon = cap.icon;
 
               return (
                 <article
                   key={cap.number}
-                  className="flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg sm:p-8"
+                  className="flex flex-col rounded-2xl border border-[#E5E9E3] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#075B3B]/30 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="inline-flex rounded-xl bg-[#F0F6F1] p-3 text-[#075B3B]">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-2xl font-black text-[#C6A052]">
                       {cap.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-extrabold text-[#263C50]">
+                  <h3 className="mt-4 text-xl font-extrabold text-[#263C50]">
                     {cap.title}
                   </h3>
 
@@ -779,7 +780,7 @@ export default function PersonalCorporateBrandStrategyPage() {
                     {cap.description}
                   </p>
 
-                  <ul className="mt-6 grid gap-x-4 gap-y-2.5 border-t border-[#E5E9E3] pt-5 sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-x-4 gap-y-2.5 border-t border-[#E5E9E3] pt-5 sm:grid-cols-2">
                     {cap.items.map((item) => (
                       <li
                         key={item}
@@ -798,9 +799,9 @@ export default function PersonalCorporateBrandStrategyPage() {
       </section>
 
       {/* WHO WE WORK WITH */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Who We Work With
             </p>
@@ -820,7 +821,7 @@ export default function PersonalCorporateBrandStrategyPage() {
               return (
                 <article
                   key={audience.title}
-                  className="flex flex-col rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6 transition hover:border-[#075B3B]/30 hover:bg-white hover:shadow-md"
+                  className="flex flex-col rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5 transition hover:border-[#075B3B]/30 hover:bg-white hover:shadow-md"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#075B3B]">
                     <Icon className="h-5 w-5" />
@@ -839,9 +840,9 @@ export default function PersonalCorporateBrandStrategyPage() {
       </section>
 
       {/* 7-STAGE STRATEGIC BRANDING FRAMEWORK */}
-      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-y border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Our Strategic Branding Framework
             </p>
@@ -853,7 +854,7 @@ export default function PersonalCorporateBrandStrategyPage() {
             </p>
           </div>
 
-          <figure className="mx-auto mb-10 max-w-3xl rounded-3xl border border-[#E5E9E3] bg-white p-3 shadow-sm sm:p-6">
+          <figure className="mx-auto mb-6 max-w-3xl rounded-3xl border border-[#E5E9E3] bg-white p-3 shadow-sm sm:p-5">
             <div className="sm:hidden">
               <div className="rounded-2xl bg-[#075B3B] px-4 py-3 text-center text-white">
                 <p className="text-sm font-extrabold">OPV AI</p>
@@ -985,7 +986,7 @@ export default function PersonalCorporateBrandStrategyPage() {
             {frameworkStages.map((stage) => (
               <li
                 key={stage.number}
-                className="rounded-2xl border border-[#E5E9E3] bg-white p-6"
+                className="rounded-2xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <span className="text-3xl font-black text-[#C6A052]">
                   {stage.number}
@@ -1003,9 +1004,9 @@ export default function PersonalCorporateBrandStrategyPage() {
       </section>
 
       {/* WHY CHOOSE OPV AI REALTY TECH */}
-      <section className="py-20 lg:py-24">
+      <section className="py-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Why Choose OPV AI Realty Tech?
             </p>
@@ -1018,7 +1019,7 @@ export default function PersonalCorporateBrandStrategyPage() {
             {whyChooseReasons.map((reason) => (
               <div
                 key={reason}
-                className="flex items-start gap-3 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-6"
+                className="flex items-start gap-3 rounded-2xl border border-[#E5E9E3] bg-[#F8F6F0] p-4 sm:p-5"
               >
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#075B3B]" />
                 <p className="text-sm font-semibold leading-7 text-[#263C50]">
@@ -1030,10 +1031,54 @@ export default function PersonalCorporateBrandStrategyPage() {
         </div>
       </section>
 
+      <SolutionProofSection
+        eyebrow="Strategic Clarity"
+        heading="Brand Strategy vs. Performance Digital Marketing"
+        subheading="Personal & Corporate Brand Strategy defines market authority, executive credibility, and narrative positioning—complementing rather than duplicating paid ads or technical SEO."
+        cards={[
+          {
+            number: "01",
+            badge: "Brand Strategy",
+            title: "Executive & Corporate Positioning",
+            description:
+              "Defines who your leadership and organization stand for before a single campaign or sales call begins.",
+            points: [
+              "Founder & CXO LinkedIn / speaking narrative architecture",
+              "Corporate visual identity, tone & pitch-deck alignment",
+              "Long-term reputation & stakeholder trust assets",
+            ],
+          },
+          {
+            number: "02",
+            badge: "Digital Growth",
+            title: "Performance Marketing & Search Capture",
+            description:
+              "Handled by our Digital Marketing & Revenue Growth practice to capture active demand.",
+            points: [
+              "Technical SEO, AEO, GEO & search landing pages",
+              "Google Ads, Meta Ads & funnel conversion testing",
+              "Direct CRM lead generation & cost-per-lead tracking",
+            ],
+          },
+          {
+            number: "03",
+            badge: "Combined Impact",
+            title: "Why Both Work Together",
+            description:
+              "Strong executive credibility lowers B2B sales friction when prospects research your founders after seeing a campaign.",
+            points: [
+              "Consistent entity signals across web, press & search",
+              "Higher enterprise buyer confidence in proposals",
+              "Unified brand voice across products and leadership",
+            ],
+          },
+        ]}
+      />
+
       {/* FAQs */}
-      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-20 lg:py-24">
+      <section className="border-t border-[#E5E9E3] bg-[#F8F6F0] py-8">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <div className="mb-12 text-center">
+          <div className="mb-5 text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#075B3B]">
               Frequently Asked Questions
             </p>
@@ -1046,7 +1091,7 @@ export default function PersonalCorporateBrandStrategyPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-xl border border-[#E5E9E3] bg-white p-6"
+                className="group rounded-xl border border-[#E5E9E3] bg-white p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {faq.question}
@@ -1067,20 +1112,20 @@ export default function PersonalCorporateBrandStrategyPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#075B3B] py-20 text-white lg:py-24">
+      <section className="bg-[#075B3B] py-8 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Sparkles className="h-7 w-7 text-[#E9CF91]" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+            <Sparkles className="h-5 w-5 text-[#E9CF91]" />
           </div>
 
-          <h2 className="mt-7 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             Your Reputation Deserves a Strategy.
             <span className="mt-2 block text-[#E9CF91]">
               Your Brand Deserves a Vision.
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white/80">
+          <p className="mx-auto mt-4 max-w-2xl leading-8 text-white/80">
             Whether you are building your first professional identity,
             strengthening your executive presence, expanding your business
             visibility or transforming your organization&apos;s public image,
@@ -1088,11 +1133,11 @@ export default function PersonalCorporateBrandStrategyPage() {
             consistency and purpose.
           </p>
 
-          <p className="mt-6 text-lg font-bold text-white">
+          <p className="mt-4 text-lg font-bold text-white">
             Let&apos;s Build a Brand That Represents You.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A052] px-7 py-4 text-sm font-bold text-[#263C50] transition hover:bg-[#D8B76C]"
@@ -1113,7 +1158,7 @@ export default function PersonalCorporateBrandStrategyPage() {
             </a>
           </div>
 
-          <p className="mt-10 text-xs tracking-widest text-white/65">
+          <p className="mt-4 text-xs tracking-widest text-white/65">
             OPV AI REALTY TECH PRIVATE LIMITED
           </p>
           <p className="mt-2 text-sm font-medium text-white/80">

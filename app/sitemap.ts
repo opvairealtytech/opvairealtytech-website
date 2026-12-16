@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/lib/site";
 import { insights } from "@/lib/content/articles";
-import { blogArticles, blogCategories } from "@/lib/content/blog";
 
 const routes = [
   "",
@@ -11,7 +10,6 @@ const routes = [
   "/products",
   "/case-studies",
   "/valued-clients",
-  "/blog",
   "/insights",
   "/services/seo-services",
   "/industries",
@@ -47,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_CONFIG.url}${route}`,
     lastModified: currentDate,
     changeFrequency:
-      route === "" || route === "/blog" || route === "/insights"
+      route === "" || route === "/insights"
         ? ("weekly" as const)
         : route === "/contact" || route === "/about"
           ? ("monthly" as const)
@@ -71,18 +69,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const dynamicPages = [
     ...insights.map((article) => ({
       url: `${SITE_CONFIG.url}/insights/${article.slug}`,
-      lastModified: currentDate,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...blogCategories.map((category) => ({
-      url: `${SITE_CONFIG.url}/blog/category/${category.slug}`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
-    ...blogArticles.map((article) => ({
-      url: `${SITE_CONFIG.url}/blog/${article.slug}`,
       lastModified: currentDate,
       changeFrequency: "monthly" as const,
       priority: 0.7,
