@@ -114,7 +114,7 @@ export default function ContactFormPanel({
       className={
         compact
           ? "flex h-full max-h-full flex-col overflow-hidden rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] shadow-sm"
-          : "scroll-mt-28 rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-6 shadow-sm sm:p-9 lg:p-10"
+          : "scroll-mt-28 flex flex-col rounded-3xl border border-[#E5E9E3] bg-[#F8F6F0] p-6 shadow-sm sm:p-9 lg:p-10"
       }
     >
       <div
@@ -172,7 +172,7 @@ export default function ContactFormPanel({
         className={
           compact
             ? "flex-1 overflow-hidden px-3 pb-2 pt-1.5 sm:px-4"
-            : ""
+            : "flex-1 overflow-hidden"
         }
       >
       {submitted ? (

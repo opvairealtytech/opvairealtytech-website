@@ -64,7 +64,7 @@ export default function EnquiryPopupModal({
       }}
       className="fixed inset-0 z-[10000] flex items-end justify-end bg-[#263C50]/25 p-3 pb-20 backdrop-blur-xs sm:p-5 sm:pb-24"
     >
-      <div className="h-[min(66vh,500px)] w-[min(calc(100vw-2rem),410px)] overflow-hidden rounded-3xl shadow-[0_24px_70px_rgba(38,60,80,0.22)]">
+      <div className="min-h-[500px] max-h-[80vh] w-[min(calc(100vw-2rem),410px)] overflow-hidden rounded-3xl shadow-[0_24px_70px_rgba(38,60,80,0.22)]">
         <ContactFormPanel
           idPrefix="popup-contact"
           compact
