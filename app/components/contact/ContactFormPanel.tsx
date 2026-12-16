@@ -36,8 +36,6 @@ const inputClass =
   "focus:border-[#075B3B] focus:ring-2 " +
   "focus:ring-[#075B3B]/10";
 
-const labelClass = "mb-2 block text-sm font-bold text-[#263C50]";
-
 export default function ContactFormPanel({
   idPrefix = "contact",
   compact = false,
@@ -51,14 +49,10 @@ export default function ContactFormPanel({
 
   const fieldInputClass = compact
     ? inputClass
-        .replace("px-4 py-3.5", "px-3.5 py-2")
-        .replace("text-sm", "text-[13px]")
-        .concat(" placeholder:text-[13px]")
+        .replace("px-4 py-3.5", "px-2.5 py-2")
+        .replace("text-sm", "text-[11px]")
+        .concat(" placeholder:text-[11px]")
     : inputClass;
-
-  const fieldLabelClass = compact
-    ? "mb-1 block text-[11px] font-bold text-[#263C50]"
-    : labelClass;
 
   const updateField = (field: keyof ContactForm, value: string) => {
     setForm((previous) => ({
@@ -126,28 +120,27 @@ export default function ContactFormPanel({
       <div
         className={
           compact
-            ? "shrink-0 border-b border-[#E5E9E3] bg-[#F8F6F0] px-4 pb-2.5 pt-3 sm:px-5 sm:pt-4"
+            ? "shrink-0 border-b border-[#E5E9E3] bg-[#F8F6F0] px-3 pb-1.5 pt-2 sm:px-4"
             : "mb-8"
         }
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#075B3B]">
+            <p className="text-[8px] font-bold uppercase tracking-wider text-[#075B3B]">
               {compact ? "Business Enquiry" : "Project Enquiry"}
             </p>
 
             <h2
-              className={`font-extrabold ${
-                compact ? "mt-1 text-lg" : "mt-3 text-2xl sm:text-3xl"
+              className={`font-extrabold leading-tight ${
+                compact ? "mt-0.5 text-[14px]" : "mt-3 text-2xl sm:text-3xl"
               }`}
             >
               {compact ? "Tell Us About Your Requirements" : "Tell Us About Your Project"}
             </h2>
 
             {compact && (
-              <p className="mt-1 text-[11px] leading-4 text-[#526577]">
-                Complete the form below and share your business or technology
-                requirements.
+              <p className="mt-0.5 text-[9px] leading-tight text-[#526577]">
+                Complete the form below
               </p>
             )}
           </div>
@@ -158,7 +151,7 @@ export default function ContactFormPanel({
               type="button"
               onClick={onClose}
               aria-label={compact ? "Close business enquiry form" : "Close project enquiry popup"}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E5E9E3] bg-white text-[#526577] transition hover:border-[#075B3B]/30 hover:bg-[#F0F6F1] hover:text-[#075B3B]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E5E9E3] bg-white text-[#526577] transition hover:border-[#075B3B]/30 hover:bg-[#F0F6F1] hover:text-[#075B3B]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -178,7 +171,7 @@ export default function ContactFormPanel({
       <div
         className={
           compact
-            ? "flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:px-5 sm:pb-4 sm:pt-3"
+            ? "flex-1 overflow-hidden px-3 pb-2 pt-1.5 sm:px-4"
             : ""
         }
       >
@@ -224,14 +217,10 @@ export default function ContactFormPanel({
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className={compact ? "space-y-2.5" : "space-y-6"}>
+        <form onSubmit={handleSubmit} className={compact ? "space-y-1.5" : "space-y-6"}>
           {/* NAME & EMAIL */}
-          <div className={`grid ${compact ? "gap-2" : "gap-5"} sm:grid-cols-2`}>
+          <div className={`grid ${compact ? "gap-1.5" : "gap-5"} grid-cols-1 sm:grid-cols-2`}>
             <div>
-              <label htmlFor={`${idPrefix}-name`} className={fieldLabelClass}>
-                Full Name *
-              </label>
-
               <input
                 suppressHydrationWarning
                 id={`${idPrefix}-name`}
@@ -240,6 +229,7 @@ export default function ContactFormPanel({
                 minLength={2}
                 maxLength={100}
                 autoComplete="name"
+                placeholder="Enter Full Name"
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
                 className={fieldInputClass}
@@ -247,10 +237,6 @@ export default function ContactFormPanel({
             </div>
 
             <div>
-              <label htmlFor={`${idPrefix}-email`} className={fieldLabelClass}>
-                Email Address *
-              </label>
-
               <input
                 suppressHydrationWarning
                 id={`${idPrefix}-email`}
@@ -258,6 +244,7 @@ export default function ContactFormPanel({
                 required
                 maxLength={150}
                 autoComplete="email"
+                placeholder="Email"
                 value={form.email}
                 onChange={(event) => updateField("email", event.target.value)}
                 className={fieldInputClass}
@@ -266,18 +253,15 @@ export default function ContactFormPanel({
           </div>
 
           {/* PHONE & COMPANY */}
-          <div className={`grid ${compact ? "gap-2" : "gap-5"} sm:grid-cols-2`}>
+          <div className={`grid ${compact ? "gap-1.5" : "gap-5"} grid-cols-1 sm:grid-cols-2`}>
             <div>
-              <label htmlFor={`${idPrefix}-phone`} className={fieldLabelClass}>
-                Phone Number
-              </label>
-
               <input
                 suppressHydrationWarning
                 id={`${idPrefix}-phone`}
                 type="tel"
                 maxLength={25}
                 autoComplete="tel"
+                placeholder="Phone Number"
                 value={form.phone}
                 onChange={(event) => updateField("phone", event.target.value)}
                 className={fieldInputClass}
@@ -285,16 +269,13 @@ export default function ContactFormPanel({
             </div>
 
             <div>
-              <label htmlFor={`${idPrefix}-company`} className={fieldLabelClass}>
-                Company Name
-              </label>
-
               <input
                 suppressHydrationWarning
                 id={`${idPrefix}-company`}
                 type="text"
                 maxLength={150}
                 autoComplete="organization"
+                placeholder="Company Name"
                 value={form.company}
                 onChange={(event) => updateField("company", event.target.value)}
                 className={fieldInputClass}
@@ -304,23 +285,22 @@ export default function ContactFormPanel({
 
           {/* SERVICE */}
           <div>
-            <label htmlFor={`${idPrefix}-service`} className={fieldLabelClass}>
-              Interested Service *
-            </label>
-
             <select
               suppressHydrationWarning
               id={`${idPrefix}-service`}
               required
               value={form.service}
               onChange={(event) => updateField("service", event.target.value)}
-              className={`${fieldInputClass} ${compact ? "text-[13px]!" : ""}`}
+              className={`${fieldInputClass} ${compact ? "text-[11px]!" : ""} ${!form.service ? 'text-[#84919C]' : ''}`}
             >
+              <option value="" disabled className={compact ? "text-[11px]" : ""}>
+                Select Interested Service *
+              </option>
               {CONTACT_SERVICES.map((service) => (
                 <option
                   key={service}
                   value={service}
-                  className={compact ? "text-[13px]" : ""}
+                  className={compact ? "text-[11px] text-[#263C50]" : "text-[#263C50]"}
                 >
                   {service}
                 </option>
@@ -330,17 +310,14 @@ export default function ContactFormPanel({
 
           {/* MESSAGE */}
           <div>
-            <label htmlFor={`${idPrefix}-message`} className={fieldLabelClass}>
-              {compact ? "Business Requirements *" : "Project Requirements *"}
-            </label>
-
             <textarea
               suppressHydrationWarning
               id={`${idPrefix}-message`}
               required
               minLength={5}
               maxLength={5000}
-              rows={compact ? 3 : 6}
+              rows={compact ? 2 : 6}
+              placeholder={compact ? "Business Requirements *" : "Project Requirements *"}
               value={form.message}
               onChange={(event) => updateField("message", event.target.value)}
               className={`${fieldInputClass} ${compact ? "resize-none" : "resize-y"}`}
@@ -353,7 +330,7 @@ export default function ContactFormPanel({
               role="alert"
               className={
                 compact
-                  ? "rounded-xl border border-red-200 bg-red-50 p-3 text-xs leading-5 text-red-700"
+                  ? "rounded-xl border border-red-200 bg-red-50 p-1.5 text-[9px] leading-tight text-red-700"
                   : "rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-700"
               }
             >
@@ -366,8 +343,8 @@ export default function ContactFormPanel({
             suppressHydrationWarning
             type="submit"
             disabled={loading}
-            className={`flex w-full items-center justify-center gap-3 rounded-xl bg-[#075B3B] px-7 font-bold text-white transition hover:bg-[#06472F] disabled:cursor-not-allowed disabled:opacity-60 ${
-              compact ? "py-2.5 text-xs" : "py-4 text-sm"
+            className={`flex w-full items-center justify-center gap-2 rounded-xl bg-[#075B3B] px-4 font-bold text-white transition hover:bg-[#06472F] disabled:cursor-not-allowed disabled:opacity-60 ${
+              compact ? "py-1.5 text-[10px]" : "py-4 text-sm"
             }`}
           >
             {loading ? (
@@ -386,8 +363,8 @@ export default function ContactFormPanel({
             )}
           </button>
 
-          <div className="flex flex-col gap-2">
-            <p className={`text-center text-[#647586] ${compact ? "text-[10px] leading-4" : "text-xs leading-6"}`}>
+          <div className="flex flex-col">
+            <p className={`text-center text-[#647586] ${compact ? "text-[8px] leading-tight" : "text-xs leading-6"}`}>
               By submitting this form, you agree to be contacted by OPV AI Realty
               Tech regarding your enquiry. See our{" "}
               <Link
