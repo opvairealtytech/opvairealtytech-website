@@ -105,6 +105,16 @@ const reviews = [
     text: "Open Plots and Villas (OPV) is one of the best real estate app which i found recently. I sold my properties very easily. OPV is an advanced AI powered real estate portal. It is giving very good market analysis and insights. I strongly recommend it to all real estate Builders, Promoters, Developers, Buyers, Sellers and Tenants. All the best OPV.",
     helpful: "1 person found this helpful",
   },
+  {
+    id: 10,
+    author: "Saikiran Yalavarthi",
+    rating: 5,
+    date: "2026-12-22",
+    dateDisplay: "22/12/2026",
+    platform: "Google Business",
+    text: "OPV AI REALTY TECH is bringing true innovation to the real estate industry with their AI-powered solutions. Their expertise in website development, mobile applications, CRM, automation, and digital marketing is impressive. The technology they provide is modern, forward-thinking, and exactly what businesses need for digital transformation and growth. Highly recommended for anyone looking to scale their business with cutting-edge technology.",
+    helpful: null,
+  },
 ];
 
 const MARQUEE_TRACKS = ["first", "second"] as const;

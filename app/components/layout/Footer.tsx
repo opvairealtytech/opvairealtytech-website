@@ -2,6 +2,7 @@ import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import {
   ArrowUpRight,
+  Calendar,
   Mail,
   Phone,
   MapPin,
@@ -176,9 +177,12 @@ export default function Footer() {
                 { label: "Digital Growth", href: "/solutions/digital-growth-marketing" },
                 { label: "OPV Connect", href: "/solutions/opv-connect" },
                 { label: "Brand Strategy", href: "/solutions/exclusive-branding" },
+                { label: "SEO", href: "/services/seo-services" },
+                { label: "GEO", href: "/services/seo-services" },
+                { label: "AEO", href: "/services/seo-services" },
               ].map((item) => (
                 <Link
-                  key={item.href}
+                  key={item.label}
                   href={item.href}
                   className="rounded-full border border-[#E5E9E3] bg-white px-2.5 py-1 text-[10px] font-medium text-[#526577] transition hover:border-[#075B3B] hover:bg-[#F0F6F1] hover:text-[#075B3B]"
                 >
@@ -190,7 +194,7 @@ export default function Footer() {
             {/* SOCIAL MEDIA ICONS */}
             <div className="mt-4">
               <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#647586]">
-                Connect With OPV
+                Connect With OPV AI
               </p>
 
               <div className="flex items-center gap-2">
