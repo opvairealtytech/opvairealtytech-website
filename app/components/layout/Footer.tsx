@@ -154,38 +154,39 @@ export default function Footer() {
 
             <p className="mt-3 max-w-sm text-[13px] font-bold leading-5 text-[#263C50]">
               Your End-to-End AI, Technology, Communication &amp; Business Growth
-              Partner.
+              Partner in Hyderabad, India.
             </p>
 
             <p className="mt-2.5 max-w-sm text-[13px] leading-6 text-[#526577]">
               OPV AI Realty Tech delivers artificial intelligence, custom
               software, SaaS, cloud, CRM, ERP, Data BI, cybersecurity, OPV
               Connect CPaaS, digital growth, and personal &amp; corporate brand
-              strategy.
+              strategy across Hyderabad, Telangana, and India.
             </p>
 
-            {/* BRAND KEYWORDS */}
-            <div className="mt-3 flex max-w-sm flex-wrap gap-1.5">
+            {/* BRAND KEYWORDS - SEO/GEO/AEO OPTIMIZED LINKS */}
+            <nav className="mt-3 flex max-w-sm flex-wrap gap-1.5" aria-label="Core services">
               {[
-                "AI & Agents",
-                "Software",
-                "SaaS & Cloud",
-                "CRM & ERP",
-                "Data & BI",
-                "Web & Mobile",
-                "Security",
-                "Digital Growth",
-                "OPV Connect",
-                "Brand Strategy",
+                { label: "AI & Agents", href: "/solutions/ai-intelligent-automation" },
+                { label: "Software", href: "/solutions/software-engineering" },
+                { label: "SaaS & Cloud", href: "/solutions/saas-cloud-devops" },
+                { label: "CRM & ERP", href: "/solutions/crm-erp-business-systems" },
+                { label: "Data & BI", href: "/solutions/data-business-intelligence" },
+                { label: "Web & Mobile", href: "/solutions/web-mobile-experiences" },
+                { label: "Security", href: "/solutions/cybersecurity-it-solutions" },
+                { label: "Digital Growth", href: "/solutions/digital-growth-marketing" },
+                { label: "OPV Connect", href: "/solutions/opv-connect" },
+                { label: "Brand Strategy", href: "/solutions/exclusive-branding" },
               ].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-[#E5E9E3] bg-white px-2.5 py-1 text-[10px] font-medium text-[#526577]"
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full border border-[#E5E9E3] bg-white px-2.5 py-1 text-[10px] font-medium text-[#526577] transition hover:border-[#075B3B] hover:bg-[#F0F6F1] hover:text-[#075B3B]"
                 >
-                  {item}
-                </span>
+                  {item.label}
+                </Link>
               ))}
-            </div>
+            </nav>
 
             {/* SOCIAL MEDIA ICONS */}
             <div className="mt-4">
