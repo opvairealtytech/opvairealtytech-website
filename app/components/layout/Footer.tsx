@@ -2,7 +2,6 @@ import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import {
   ArrowUpRight,
-  Calendar,
   Mail,
   Phone,
   MapPin,
@@ -203,16 +202,6 @@ export default function Footer() {
                   aria-label="WhatsApp"
                 >
                   <FaWhatsapp className="h-5 w-5" />
-                </a>
-
-                <a
-                  href={SITE_CONFIG.calendlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
-                  aria-label="Calendly"
-                >
-                  <Calendar className="h-5 w-5" />
                 </a>
 
                 <a
