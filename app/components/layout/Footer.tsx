@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Building2,
 } from "lucide-react";
+import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube, FaTwitter } from "react-icons/fa";
 import { SITE_CONFIG, getMapsUrl, getWhatsAppUrl } from "@/lib/site";
 import {
   CORE_SOLUTIONS,
@@ -210,6 +211,64 @@ export default function Footer() {
                   variant="pill-outline"
                   className="px-3.5! py-2! text-xs! font-semibold"
                 />
+              </div>
+
+              {/* SOCIAL MEDIA */}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <a
+                  href="https://www.instagram.com/opvai_realtytech/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                >
+                  <FaInstagram className="h-5 w-5" />
+                  Instagram
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="https://www.facebook.com/profile.php?id=61597857032642"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                >
+                  <FaFacebookF className="h-5 w-5" />
+                  Facebook
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="https://x.com/opvairealtytech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                >
+                  <FaTwitter className="h-5 w-5" />
+                  X
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/opv-ai-realty-tech-pvt-ltd-8b8a76449/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                >
+                  <FaLinkedinIn className="h-5 w-5" />
+                  LinkedIn
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="https://www.youtube.com/@OPVAIREALTYTECH"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                >
+                  <FaYoutube className="h-5 w-5" />
+                  YouTube
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
             </div>
           </div>
