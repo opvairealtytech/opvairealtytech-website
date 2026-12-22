@@ -1,6 +1,5 @@
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
-import CalendlyButton from "../contact/CalendlyButton";
 import {
   ArrowUpRight,
   Calendar,
@@ -10,10 +9,10 @@ import {
   ChevronRight,
   Sparkles,
   ShieldCheck,
-  MessageCircle,
   Building2,
 } from "lucide-react";
-import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube, FaTwitter } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube, FaWhatsapp } from "react-icons/fa";
+import { FaThreads, FaXTwitter } from "react-icons/fa6";
 import { SITE_CONFIG, getMapsUrl, getWhatsAppUrl } from "@/lib/site";
 import {
   CORE_SOLUTIONS,
@@ -188,86 +187,91 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* WHATSAPP & CALENDLY */}
+            {/* SOCIAL MEDIA ICONS */}
             <div className="mt-4">
               <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#647586]">
                 Connect With OPV
               </p>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-2">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#075B3B]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="WhatsApp"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  WhatsApp Us
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <FaWhatsapp className="h-5 w-5" />
                 </a>
 
-                <CalendlyButton
-                  label="Book via Calendly"
-                  variant="pill-outline"
-                  className="px-3.5! py-2! text-xs! font-semibold"
-                />
-              </div>
+                <a
+                  href={SITE_CONFIG.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="Calendly"
+                >
+                  <Calendar className="h-5 w-5" />
+                </a>
 
-              {/* SOCIAL MEDIA */}
-              <div className="mt-3 flex flex-wrap items-center gap-2">
                 <a
                   href="https://www.instagram.com/opvai_realtytech/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="Instagram"
                 >
                   <FaInstagram className="h-5 w-5" />
-                  Instagram
-                  <ArrowUpRight className="h-4 w-4" />
                 </a>
 
                 <a
                   href="https://www.facebook.com/profile.php?id=61597857032642"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="Facebook"
                 >
                   <FaFacebookF className="h-5 w-5" />
-                  Facebook
-                  <ArrowUpRight className="h-4 w-4" />
                 </a>
 
                 <a
                   href="https://x.com/opvairealtytech"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="X"
                 >
-                  <FaTwitter className="h-5 w-5" />
-                  X
-                  <ArrowUpRight className="h-4 w-4" />
+                  <FaXTwitter className="h-5 w-5" />
                 </a>
 
                 <a
                   href="https://www.linkedin.com/in/opv-ai-realty-tech-pvt-ltd-8b8a76449/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="LinkedIn"
                 >
                   <FaLinkedinIn className="h-5 w-5" />
-                  LinkedIn
-                  <ArrowUpRight className="h-4 w-4" />
                 </a>
 
                 <a
                   href="https://www.youtube.com/@OPVAIREALTYTECH"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#075B3B]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="YouTube"
                 >
                   <FaYoutube className="h-5 w-5" />
-                  YouTube
-                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="https://www.threads.com/@opvai_realtytech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-[#075B3B]/20 bg-white p-2.5 text-[#075B3B] transition hover:border-[#075B3B] hover:bg-[#F0F6F1]"
+                  aria-label="Threads"
+                >
+                  <FaThreads className="h-5 w-5" />
                 </a>
               </div>
             </div>
@@ -421,11 +425,15 @@ export default function Footer() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
 
-                  <CalendlyButton
-                    label="Schedule Call"
-                    variant="emerald"
-                    className="rounded-lg px-3 py-2 text-xs"
-                  />
+                  <a
+                    href={SITE_CONFIG.calendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#075B3B] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#06472F]"
+                  >
+                    Schedule Call
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
