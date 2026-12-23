@@ -365,6 +365,15 @@ export default function Footer() {
                   <span>{SITE_CONFIG.email}</span>
                 </a>
 
+                {/* CIN */}
+                <div className="flex items-start gap-2.5 text-[13px] leading-5 text-[#526577]">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />
+                  <span>
+                    <span className="font-semibold text-[#263C50]">CIN</span>{" "}
+                    {SITE_CONFIG.cin}
+                  </span>
+                </div>
+
                 {/* OFFICE ADDRESS */}
                 <div className="flex items-start gap-2.5 text-[13px] leading-5 text-[#526577]">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#075B3B]" />

@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   name: "OPV AI Realty Tech",
   legalName: "OPV AI Realty Tech Private Limited",
+  cin: "U62090TS2026PTC224834",
   tagline: "Build Smarter • Automate Better • Grow Faster",
   url: "https://www.opvairealtytech.com",
   email: "info@opvairealtytech.com",
