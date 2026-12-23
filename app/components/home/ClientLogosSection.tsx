@@ -6,6 +6,27 @@ import { CLIENT_PARTNERS } from "@/lib/content/clients";
 
 const MARQUEE_TRACKS = ["first", "second", "third"] as const;
 
+type MarqueeLogo = {
+  id: string | number;
+  name: string;
+  logo: string;
+  website?: string;
+};
+
+const SCROLLING_LOGOS: readonly MarqueeLogo[] = [
+  ...CLIENT_PARTNERS.map((client) => ({
+    id: client.id,
+    name: client.name,
+    logo: client.logo,
+    website: client.website,
+  })),
+  {
+    id: "rw-partner",
+    name: "RW Studio & Media Partner",
+    logo: "/clients/rw-partner.png",
+  },
+];
+
 // ==========================================
 // CLIENT LOGOS SECTION
 // ==========================================
@@ -50,7 +71,7 @@ export default function ClientLogosSection() {
                 aria-hidden={trackIndex > 0}
                 className="marquee-track flex shrink-0 animate-scroll-left items-center gap-12 pr-12"
               >
-                {CLIENT_PARTNERS.map((client) => {
+                {SCROLLING_LOGOS.map((client) => {
                   const cardClass =
                     "group flex h-24 w-52 shrink-0 items-center justify-center rounded-xl border border-[#E5E9E3] bg-white px-4 py-3 transition hover:border-[#075B3B]/30 hover:shadow-lg";
                   const logoContent = (
