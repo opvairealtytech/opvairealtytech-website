@@ -6,7 +6,7 @@ import { ArrowUpRight, Calendar, CheckCircle2, Send, X } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
 import {
   CONTACT_SERVICES,
-  isLeadDeliveryConfigured,
+  isEmailJsConfigured,
   submitContactEmail,
   validateContactInput,
 } from "@/lib/contact";
@@ -68,7 +68,7 @@ export default function ContactFormPanel({
 
     setError("");
 
-    if (!isLeadDeliveryConfigured()) {
+    if (!isEmailJsConfigured()) {
       setError(
         "Email service is not configured. Please BOOK A CALL via Calendly or contact us through WhatsApp or phone."
       );
@@ -98,7 +98,7 @@ export default function ContactFormPanel({
       setForm(initialForm);
       onSubmitted?.();
     } catch (err) {
-      console.warn("Enquiry submission warning:", err);
+      console.error("EmailJS submission error:", err);
 
       setError(
         "We could not send your enquiry. Please try again or contact us through WhatsApp."

@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   CONTACT_SERVICES,
-  isLeadDeliveryConfigured,
+  isEmailJsConfigured,
   submitContactEmail,
   validateContactInput,
 } from "@/lib/contact";
@@ -80,7 +80,7 @@ export default function ContactSection() {
   };
 
   // ==========================================
-  // CRM & DIRECT EMAIL FORM SUBMISSION
+  // EMAILJS FORM SUBMISSION
   // ==========================================
 
   const handleSubmit = async (
@@ -92,7 +92,7 @@ export default function ContactSection() {
 
     setFeedback("");
 
-    if (!isLeadDeliveryConfigured()) {
+    if (!isEmailJsConfigured()) {
       setFeedback(
         "The enquiry service is temporarily unavailable. Please BOOK A CALL via Calendly or contact our team by email or WhatsApp."
       );
@@ -122,7 +122,7 @@ export default function ContactSection() {
       setSubmitted(true);
       setForm(initialForm);
     } catch (error) {
-      console.warn("Enquiry submission warning:", error);
+      console.error("EmailJS submission failed:", error);
 
       setFeedback(
         "Your enquiry could not be sent. Please try again or contact us through WhatsApp."
@@ -582,9 +582,6 @@ export default function ContactSection() {
                     }
                     className={inputClass}
                   >
-                    <option value="" disabled>
-                      Select Interested Service *
-                    </option>
                     {CONTACT_SERVICES.map((service) => (
                       <option
                         key={service}
@@ -619,9 +616,6 @@ export default function ContactSection() {
                     }
                     className={inputClass}
                   >
-                    <option value="" disabled>
-                      Select Enquiry Type *
-                    </option>
                     {projectTypes.map((type) => (
                       <option
                         key={type}

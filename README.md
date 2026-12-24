@@ -9,11 +9,11 @@ The official website for OPV AI Realty Tech Private Limited - a Hyderabad-based 
 ## 🚀 Features
 
 - **AI-Powered Chatbot**: Website-grounded AI assistant using Google Gemini API
-- **Dynamic Content Management**: Structured content for services, industries, solutions, and OPV Insights articles
+- **Dynamic Content Management**: Structured content for services, industries, solutions, and blog articles
 - **SEO Optimized**: Comprehensive SEO with structured data, sitemap, and robots.txt
-- **Contact Forms**: Direct Gmail SMTP (`nodemailer`) and CRM webhook lead delivery
+- **Contact Forms**: EmailJS-powered contact and enquiry forms
 - **Responsive Design**: Mobile-first design with Tailwind CSS
-- **Insights Hub**: Categorized thought leadership and case study perspectives under `/insights`
+- **Blog System**: Dynamic blog with categories and article pages
 - **Client Showcase**: Featured clients and partners showcase
 - **Google Tag Manager**: Analytics integration
 
@@ -23,7 +23,7 @@ The official website for OPV AI Realty Tech Private Limited - a Hyderabad-based 
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4
 - **AI/ML**: Google Generative AI (Gemini)
-- **Email & CRM**: Nodemailer (Gmail SMTP) + CRM Webhook forwarding (`/api/crm-lead`)
+- **Email**: EmailJS
 - **Icons**: Lucide React, React Icons
 - **Markdown**: React Markdown with GFM support
 - **Fonts**: Manrope, Inter (Google Fonts)
@@ -58,15 +58,12 @@ cp .env.example .env.local
 Edit `.env.local` and add your environment variables:
 ```env
 # Google Gemini API
-GOOGLE_GEMINI_API_KEY=your_gemini_api_key
+NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
 
-# Direct Gmail SMTP Delivery
-GMAIL_USER=opvairealtytech@gmail.com
-GMAIL_APP_PASSWORD=your_google_app_password
-LEAD_TO_EMAIL=opvairealtytech@gmail.com
-
-# CRM Webhook
-CRM_WEBHOOK_URL=https://www.aarnainfradevelopers.in/api/hooks/web/opvairealtytech/e3f1aa24f34318b48751da7abea14a56f967be13d2168612
+# EmailJS Configuration
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
 ## 🏃 Development
@@ -124,7 +121,7 @@ pnpm lint
 ```
 opv-ai-realty-tech/
 ├── app/                    # Next.js app directory
-│   ├── api/               # API routes (/api/ai-chat, /api/crm-lead, /api/refresh-ai-knowledge)
+│   ├── api/               # API routes (AI chat endpoint)
 │   ├── components/        # React components
 │   │   ├── contact/       # Contact form components
 │   │   ├── home/          # Homepage sections
@@ -132,12 +129,13 @@ opv-ai-realty-tech/
 │   │   └── shared/        # Shared components
 │   ├── industries/        # Industry pages
 │   ├── solutions/         # Solution pages
-│   ├── insights/          # OPV Insights hub & article pages
+│   ├── blog/              # Blog pages
+│   ├── insights/          # Insights pages
 │   └── layout.tsx         # Root layout
 ├── lib/                   # Utility libraries
-│   ├── ai/               # AI client (Gemini) & dynamic knowledge base
+│   ├── ai/               # AI client (Gemini)
 │   ├── content/          # Content management
-│   ├── contact.ts        # Contact form validation & submission helper
+│   ├── contact.ts        # Contact form logic
 │   ├── schema.ts         # Schema definitions
 │   └── site.ts           # Site configuration
 ├── public/                # Static assets
@@ -150,20 +148,20 @@ opv-ai-realty-tech/
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `GOOGLE_GEMINI_API_KEY` | Google Gemini API key for AI chatbot | Yes |
-| `GMAIL_USER` | Gmail sender address for enquiries | Yes (for email) |
-| `GMAIL_APP_PASSWORD` | 16-character Google App Password | Yes (for email) |
-| `LEAD_TO_EMAIL` | Destination inbox for website enquiries | Optional |
-| `CRM_WEBHOOK_URL` | Server-side CRM webhook endpoint | Yes (for CRM) |
+| `NEXT_PUBLIC_GEMINI_API_KEY` | Google Gemini API key for AI chatbot | Yes |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service ID | Yes |
+| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template ID | Yes |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key | Yes |
 
 ## 📝 Content Management
 
-Content is managed through TypeScript files in the `lib/` directory:
+Content is managed through TypeScript files in the `lib/content/` directory:
 
-- `lib/content/navigation.ts` - Navigation, solutions, industries, and products
-- `lib/content/clients.ts` - Client and partner information
-- `lib/content/articles.ts` - OPV Insights articles and categories
-- `lib/ai/dynamic-knowledge.ts` - Dynamic AI assistant knowledge base
+- `navigation.ts` - Navigation menu items
+- `clients.ts` - Client and partner information
+- `blog.ts` - Blog articles and categories
+- `articles.ts` - Insights and articles
+- `ai-assistant.ts` - AI assistant knowledge base
 
 ## 🚀 Deployment
 
