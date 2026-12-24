@@ -11,7 +11,7 @@ The official website for OPV AI Realty Tech Private Limited - a Hyderabad-based 
 - **AI-Powered Chatbot**: Website-grounded AI assistant using Google Gemini API
 - **Dynamic Content Management**: Structured content for services, industries, solutions, and blog articles
 - **SEO Optimized**: Comprehensive SEO with structured data, sitemap, and robots.txt
-- **Contact Forms**: Direct Gmail SMTP (`nodemailer`) via `/api/contact`
+- **Contact Forms**: EmailJS-powered contact and enquiry forms (`opvairealtytech@gmail.com`)
 - **Responsive Design**: Mobile-first design with Tailwind CSS
 - **Insights Hub**: Categorized thought leadership under `/insights`
 - **Client Showcase**: Featured clients and partners showcase
@@ -23,7 +23,7 @@ The official website for OPV AI Realty Tech Private Limited - a Hyderabad-based 
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4
 - **AI/ML**: Google Generative AI (Gemini)
-- **Email**: Direct Gmail SMTP (`nodemailer`)
+- **Email**: EmailJS (`@emailjs/browser`)
 - **Icons**: Lucide React, React Icons
 - **Markdown**: React Markdown with GFM support
 - **Fonts**: Manrope, Inter (Google Fonts)
@@ -60,10 +60,10 @@ Edit `.env.local` and add your environment variables:
 # Google Gemini API
 GOOGLE_GEMINI_API_KEY=your_gemini_api_key
 
-# Direct Gmail SMTP Configuration
-GMAIL_USER=opvairealtytech@gmail.com
-GMAIL_APP_PASSWORD=your_google_app_password
-LEAD_TO_EMAIL=opvairealtytech@gmail.com
+# EmailJS Configuration (Recipient: opvairealtytech@gmail.com)
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
 ## 🏃 Development
@@ -121,7 +121,7 @@ pnpm lint
 ```
 opv-ai-realty-tech/
 ├── app/                    # Next.js app directory
-│   ├── api/               # API routes (/api/ai-chat, /api/contact, /api/refresh-ai-knowledge)
+│   ├── api/               # API routes (/api/ai-chat, /api/refresh-ai-knowledge)
 │   ├── components/        # React components
 │   │   ├── contact/       # Contact form components
 │   │   ├── home/          # Homepage sections
@@ -148,9 +148,9 @@ opv-ai-realty-tech/
 | Variable | Description | Required |
 |----------|-------------|----------|
 | `GOOGLE_GEMINI_API_KEY` | Google Gemini API key for AI chatbot | Yes |
-| `GMAIL_USER` | Gmail sender address (`opvairealtytech@gmail.com`) | Yes |
-| `GMAIL_APP_PASSWORD` | 16-character Google App Password | Yes |
-| `LEAD_TO_EMAIL` | Destination inbox (`opvairealtytech@gmail.com`) | Optional |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service ID (connected to `opvairealtytech@gmail.com`) | Yes |
+| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template ID | Yes |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key | Yes |
 
 ## 📝 Content Management
 

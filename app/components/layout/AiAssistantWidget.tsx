@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import ChatMarkdownMessage from "./ChatMarkdownMessage";
+import { useIsFestiveActive } from "@/lib/festive";
 
 type ChatMessage = {
   id: string;
@@ -45,6 +46,8 @@ export default function AiAssistantWidget({
 }: AiAssistantWidgetProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const isFestive = useIsFestiveActive();
+  const assistantIconSrc = isFestive ? "/icon.png" : "/icon-classic.png";
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
@@ -178,7 +181,7 @@ export default function AiAssistantWidget({
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 overflow-hidden">
                 <Image
-                  src="/icon.png"
+                  src={assistantIconSrc}
                   alt="OPV AI Assistant"
                   width={36}
                   height={36}
@@ -333,7 +336,7 @@ export default function AiAssistantWidget({
         ) : (
           <>
             <Image
-              src="/icon.png"
+              src={assistantIconSrc}
               alt="OPV AI Assistant"
               width={32}
               height={32}

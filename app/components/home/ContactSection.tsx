@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   CONTACT_SERVICES,
+  isEmailJsConfigured,
   submitContactEmail,
   validateContactInput,
 } from "@/lib/contact";
@@ -79,7 +80,7 @@ export default function ContactSection() {
   };
 
   // ==========================================
-  // DIRECT GMAIL FORM SUBMISSION
+  // EMAILJS FORM SUBMISSION
   // ==========================================
 
   const handleSubmit = async (
@@ -90,6 +91,13 @@ export default function ContactSection() {
     if (loading) return;
 
     setFeedback("");
+
+    if (!isEmailJsConfigured()) {
+      setFeedback(
+        "The enquiry service is temporarily unavailable. Please BOOK A CALL via Calendly or contact our team by email or WhatsApp."
+      );
+      return;
+    }
 
     const validationError = validateContactInput(form);
 
@@ -114,7 +122,7 @@ export default function ContactSection() {
       setSubmitted(true);
       setForm(initialForm);
     } catch (error) {
-      console.warn("Contact enquiry warning:", error);
+      console.error("EmailJS submission failed:", error);
 
       setFeedback(
         "Your enquiry could not be sent. Please try again or contact us through WhatsApp."
