@@ -5,6 +5,7 @@ export const SITE_CONFIG = {
   tagline: "Build Smarter • Automate Better • Grow Faster",
   url: "https://www.opvairealtytech.com",
   email: "info@opvairealtytech.com",
+  leadEmail: "opvairealtytech@gmail.com",
   phoneDigits: "919963513939",
   phoneHref: "tel:+919963513939",
   phoneSchema: "+91-9963513939",

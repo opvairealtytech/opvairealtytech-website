@@ -9,7 +9,7 @@ const EMAILJS_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
 export const CRM_WEBHOOK_URL =
   process.env.NEXT_PUBLIC_CRM_WEBHOOK_URL ||
-  "https://www.aarnainfradevelopers.in/api/hooks/web/opvairealtytech/0ac0fd255469c5c2d904f982412394f72c12674d6cd595fd";
+  "https://www.aarnainfradevelopers.in/api/hooks/web/opvairealtytech/e3f1aa24f34318b48751da7abea14a56f967be13d2168612";
 
 export const CONTACT_SERVICES = [
   "AI & Intelligent Automation",
@@ -111,7 +111,14 @@ export async function submitContactEmail(
         }),
       }).then(async (response) => {
         if (!response.ok) {
-          throw new Error(`CRM webhook failed with status ${response.status}`);
+          const data = (await response.json().catch(() => null)) as
+            | { error?: string; detail?: string }
+            | null;
+          throw new Error(
+            data?.detail ||
+              data?.error ||
+              `CRM webhook failed with status ${response.status}`
+          );
         }
       })
     );
@@ -138,7 +145,7 @@ export async function submitContactEmail(
             message,
             reply_to: email,
             subject: `New website enquiry from ${name}`,
-            to_email: SITE_CONFIG.email,
+            to_email: SITE_CONFIG.leadEmail,
             to_name: SITE_CONFIG.legalName,
           },
           {
@@ -156,7 +163,7 @@ export async function submitContactEmail(
   const results = await Promise.allSettled(tasks);
   for (const result of results) {
     if (result.status === "rejected") {
-      console.error("Lead delivery channel failed:", result.reason);
+      console.warn("Lead delivery channel warning:", result.reason);
     }
   }
 

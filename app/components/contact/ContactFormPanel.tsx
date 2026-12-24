@@ -98,7 +98,7 @@ export default function ContactFormPanel({
       setForm(initialForm);
       onSubmitted?.();
     } catch (err) {
-      console.error("EmailJS submission error:", err);
+      console.warn("Enquiry submission warning:", err);
 
       setError(
         "We could not send your enquiry. Please try again or contact us through WhatsApp."
