@@ -80,7 +80,7 @@ export default function ContactSection() {
   };
 
   // ==========================================
-  // EMAILJS FORM SUBMISSION
+  // CRM & DIRECT EMAIL FORM SUBMISSION
   // ==========================================
 
   const handleSubmit = async (
