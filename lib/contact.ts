@@ -2,11 +2,11 @@ import emailjs from "@emailjs/browser";
 import { SITE_CONFIG } from "./site";
 
 const EMAILJS_SERVICE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
+  (process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "").trim();
 const EMAILJS_TEMPLATE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
+  (process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "").trim();
 const EMAILJS_PUBLIC_KEY =
-  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
+  (process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "").trim();
 
 export const CONTACT_SERVICES = [
   "AI & Intelligent Automation",
@@ -77,29 +77,44 @@ export async function submitContactEmail(
   const name = payload.name.trim();
   const email = payload.email.trim();
 
-  await emailjs.send(
-    EMAILJS_SERVICE_ID,
-    EMAILJS_TEMPLATE_ID,
-    {
-      name,
-      email,
-      from_name: name,
-      from_email: email,
-      phone: payload.phone.trim(),
-      company: payload.company?.trim() || "Not provided",
-      service: payload.service,
-      ...(payload.project_type
-        ? { project_type: payload.project_type }
-        : {}),
-      ...(payload.budget ? { budget: payload.budget } : {}),
-      message: payload.message.trim(),
-      reply_to: email,
-      subject: `New website enquiry from ${name}`,
-      to_email: SITE_CONFIG.leadEmail,
-      to_name: SITE_CONFIG.legalName,
-    },
-    {
-      publicKey: EMAILJS_PUBLIC_KEY,
+  try {
+    await emailjs.send(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      {
+        name,
+        email,
+        from_name: name,
+        from_email: email,
+        phone: payload.phone.trim(),
+        company: payload.company?.trim() || "Not provided",
+        service: payload.service,
+        ...(payload.project_type
+          ? { project_type: payload.project_type }
+          : {}),
+        ...(payload.budget ? { budget: payload.budget } : {}),
+        message: payload.message.trim(),
+        reply_to: email,
+        subject: `New website enquiry from ${name}`,
+        to_email: SITE_CONFIG.leadEmail,
+        to_name: SITE_CONFIG.legalName,
+      },
+      {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      }
+    );
+  } catch (error) {
+    if (error instanceof Error) {
+      throw error;
     }
-  );
+    const status =
+      typeof error === "object" && error !== null && "status" in error
+        ? String((error as { status: unknown }).status)
+        : "unknown";
+    const text =
+      typeof error === "object" && error !== null && "text" in error
+        ? String((error as { text: unknown }).text)
+        : "EmailJS request failed";
+    throw new Error(`EmailJS failed (${status}): ${text}`);
+  }
 }

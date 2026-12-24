@@ -98,10 +98,12 @@ export default function ContactFormPanel({
       setForm(initialForm);
       onSubmitted?.();
     } catch (err) {
-      console.error("EmailJS submission error:", err);
+      const detail =
+        err instanceof Error ? err.message : "EmailJS request failed";
+      console.warn("EmailJS submission warning:", detail);
 
       setError(
-        "We could not send your enquiry. Please try again or contact us through WhatsApp."
+        `We could not send your enquiry (${detail}). Please try again or contact us through WhatsApp.`
       );
     } finally {
       setLoading(false);

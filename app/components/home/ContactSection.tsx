@@ -122,10 +122,12 @@ export default function ContactSection() {
       setSubmitted(true);
       setForm(initialForm);
     } catch (error) {
-      console.error("EmailJS submission failed:", error);
+      const detail =
+        error instanceof Error ? error.message : "EmailJS request failed";
+      console.warn("EmailJS submission warning:", detail);
 
       setFeedback(
-        "Your enquiry could not be sent. Please try again or contact us through WhatsApp."
+        `Your enquiry could not be sent (${detail}). Please try again or contact us through WhatsApp.`
       );
     } finally {
       setLoading(false);
