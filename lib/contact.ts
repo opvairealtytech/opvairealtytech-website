@@ -1,13 +1,3 @@
-import emailjs from "@emailjs/browser";
-import { SITE_CONFIG } from "./site";
-
-const EMAILJS_SERVICE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
-const EMAILJS_TEMPLATE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
-const EMAILJS_PUBLIC_KEY =
-  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
-
 export const CONTACT_SERVICES = [
   "AI & Intelligent Automation",
   "CRM, ERP & Business Systems",
@@ -63,28 +53,17 @@ interface ContactEmailPayload {
   budget?: string;
 }
 
-export function isEmailJsConfigured(): boolean {
-  return Boolean(
-    EMAILJS_SERVICE_ID &&
-      EMAILJS_TEMPLATE_ID &&
-      EMAILJS_PUBLIC_KEY
-  );
-}
-
 export async function submitContactEmail(
   payload: ContactEmailPayload
 ): Promise<void> {
-  const name = payload.name.trim();
-  const email = payload.email.trim();
-
-  await emailjs.send(
-    EMAILJS_SERVICE_ID,
-    EMAILJS_TEMPLATE_ID,
-    {
-      name,
-      email,
-      from_name: name,
-      from_email: email,
+  const response = await fetch("/api/contact", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name: payload.name.trim(),
+      email: payload.email.trim(),
       phone: payload.phone.trim(),
       company: payload.company?.trim() || "Not provided",
       service: payload.service,
@@ -93,13 +72,15 @@ export async function submitContactEmail(
         : {}),
       ...(payload.budget ? { budget: payload.budget } : {}),
       message: payload.message.trim(),
-      reply_to: email,
-      subject: `New website enquiry from ${name}`,
-      to_email: SITE_CONFIG.email,
-      to_name: SITE_CONFIG.legalName,
-    },
-    {
-      publicKey: EMAILJS_PUBLIC_KEY,
-    }
-  );
+    }),
+  });
+
+  if (!response.ok) {
+    const data = (await response.json().catch(() => null)) as
+      | { error?: string }
+      | null;
+    throw new Error(
+      data?.error || `Email enquiry failed with status ${response.status}`
+    );
+  }
 }

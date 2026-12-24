@@ -11,9 +11,9 @@ The official website for OPV AI Realty Tech Private Limited - a Hyderabad-based 
 - **AI-Powered Chatbot**: Website-grounded AI assistant using Google Gemini API
 - **Dynamic Content Management**: Structured content for services, industries, solutions, and blog articles
 - **SEO Optimized**: Comprehensive SEO with structured data, sitemap, and robots.txt
-- **Contact Forms**: EmailJS-powered contact and enquiry forms
+- **Contact Forms**: Direct Gmail SMTP (`nodemailer`) via `/api/contact`
 - **Responsive Design**: Mobile-first design with Tailwind CSS
-- **Blog System**: Dynamic blog with categories and article pages
+- **Insights Hub**: Categorized thought leadership under `/insights`
 - **Client Showcase**: Featured clients and partners showcase
 - **Google Tag Manager**: Analytics integration
 
@@ -23,7 +23,7 @@ The official website for OPV AI Realty Tech Private Limited - a Hyderabad-based 
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4
 - **AI/ML**: Google Generative AI (Gemini)
-- **Email**: EmailJS
+- **Email**: Direct Gmail SMTP (`nodemailer`)
 - **Icons**: Lucide React, React Icons
 - **Markdown**: React Markdown with GFM support
 - **Fonts**: Manrope, Inter (Google Fonts)
@@ -58,12 +58,12 @@ cp .env.example .env.local
 Edit `.env.local` and add your environment variables:
 ```env
 # Google Gemini API
-NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
+GOOGLE_GEMINI_API_KEY=your_gemini_api_key
 
-# EmailJS Configuration
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+# Direct Gmail SMTP Configuration
+GMAIL_USER=opvairealtytech@gmail.com
+GMAIL_APP_PASSWORD=your_google_app_password
+LEAD_TO_EMAIL=opvairealtytech@gmail.com
 ```
 
 ## 🏃 Development
@@ -121,7 +121,7 @@ pnpm lint
 ```
 opv-ai-realty-tech/
 ├── app/                    # Next.js app directory
-│   ├── api/               # API routes (AI chat endpoint)
+│   ├── api/               # API routes (/api/ai-chat, /api/contact, /api/refresh-ai-knowledge)
 │   ├── components/        # React components
 │   │   ├── contact/       # Contact form components
 │   │   ├── home/          # Homepage sections
@@ -129,11 +129,10 @@ opv-ai-realty-tech/
 │   │   └── shared/        # Shared components
 │   ├── industries/        # Industry pages
 │   ├── solutions/         # Solution pages
-│   ├── blog/              # Blog pages
 │   ├── insights/          # Insights pages
 │   └── layout.tsx         # Root layout
 ├── lib/                   # Utility libraries
-│   ├── ai/               # AI client (Gemini)
+│   ├── ai/               # AI client (Gemini) & dynamic knowledge base
 │   ├── content/          # Content management
 │   ├── contact.ts        # Contact form logic
 │   ├── schema.ts         # Schema definitions
@@ -148,20 +147,19 @@ opv-ai-realty-tech/
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `NEXT_PUBLIC_GEMINI_API_KEY` | Google Gemini API key for AI chatbot | Yes |
-| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service ID | Yes |
-| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS template ID | Yes |
-| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key | Yes |
+| `GOOGLE_GEMINI_API_KEY` | Google Gemini API key for AI chatbot | Yes |
+| `GMAIL_USER` | Gmail sender address (`opvairealtytech@gmail.com`) | Yes |
+| `GMAIL_APP_PASSWORD` | 16-character Google App Password | Yes |
+| `LEAD_TO_EMAIL` | Destination inbox (`opvairealtytech@gmail.com`) | Optional |
 
 ## 📝 Content Management
 
-Content is managed through TypeScript files in the `lib/content/` directory:
+Content is managed through TypeScript files in the `lib/` directory:
 
-- `navigation.ts` - Navigation menu items
-- `clients.ts` - Client and partner information
-- `blog.ts` - Blog articles and categories
-- `articles.ts` - Insights and articles
-- `ai-assistant.ts` - AI assistant knowledge base
+- `lib/content/navigation.ts` - Navigation menu items
+- `lib/content/clients.ts` - Client and partner information
+- `lib/content/articles.ts` - Insights and articles
+- `lib/ai/dynamic-knowledge.ts` - AI assistant knowledge base
 
 ## 🚀 Deployment
 
