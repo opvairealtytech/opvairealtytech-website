@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const CRM_WEBHOOK_URL =
   process.env.CRM_WEBHOOK_URL ||
-  "https://www.aarnainfradevelopers.in/api/hooks/web/opv/30c108690837bdfe23d43d446d734b31b41fa099850cfd5d";
+  "https://www.aarnainfradevelopers.in/api/hooks/web/opvairealtytech/0ac0fd255469c5c2d904f982412394f72c12674d6cd595fd";
 
 interface LeadPayload {
   name?: string;

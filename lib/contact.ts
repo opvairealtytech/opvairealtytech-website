@@ -9,7 +9,7 @@ const EMAILJS_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
 export const CRM_WEBHOOK_URL =
   process.env.NEXT_PUBLIC_CRM_WEBHOOK_URL ||
-  "https://www.aarnainfradevelopers.in/api/hooks/web/opv/30c108690837bdfe23d43d446d734b31b41fa099850cfd5d";
+  "https://www.aarnainfradevelopers.in/api/hooks/web/opvairealtytech/0ac0fd255469c5c2d904f982412394f72c12674d6cd595fd";
 
 export const CONTACT_SERVICES = [
   "AI & Intelligent Automation",
