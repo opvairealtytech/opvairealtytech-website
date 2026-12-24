@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   CONTACT_SERVICES,
-  isEmailJsConfigured,
+  isLeadDeliveryConfigured,
   submitContactEmail,
   validateContactInput,
 } from "@/lib/contact";
@@ -92,7 +92,7 @@ export default function ContactSection() {
 
     setFeedback("");
 
-    if (!isEmailJsConfigured()) {
+    if (!isLeadDeliveryConfigured()) {
       setFeedback(
         "The enquiry service is temporarily unavailable. Please BOOK A CALL via Calendly or contact our team by email or WhatsApp."
       );
