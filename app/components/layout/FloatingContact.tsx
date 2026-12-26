@@ -6,7 +6,6 @@ import { FaWhatsapp } from "react-icons/fa";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/site";
 import EnquiryPopupModal from "../contact/EnquiryPopupModal";
 import AiAssistantWidget from "./AiAssistantWidget";
-import FestiveFaviconSync from "./FestiveFaviconSync";
 
 export default function FloatingContact() {
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
@@ -17,7 +16,6 @@ export default function FloatingContact() {
 
   return (
     <>
-      <FestiveFaviconSync />
       <EnquiryPopupModal isAssistantOpen={isAssistantOpen} />
 
       {/* BOTTOM LEFT: WHATSAPP & CALL BUTTONS */}
